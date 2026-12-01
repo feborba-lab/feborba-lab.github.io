@@ -15,6 +15,53 @@
   <meta property="og:title" content="Fernando Borba · CRM, RevOps e automação com IA">
   <meta property="og:description" content="Mais de 100 implantações de CRM e CPQ em empresas B2B, automação com n8n e API REST, e projetos de IA e SQL que rodam no navegador.">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fernando Borba">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <!--
+    Endereço público do site. Se ele mudar (domínio próprio, outro nome de
+    repositório), troque nas linhas com "feborba-lab.github.io" aqui, no
+    robots.txt e no sitemap.xml. O LinkedIn exige endereço completo na imagem.
+  -->
+  <link rel="canonical" href="https://feborba-lab.github.io/fernandoborba.github.io/">
+  <link rel="alternate" hreflang="pt-BR" href="https://feborba-lab.github.io/fernandoborba.github.io/">
+  <link rel="alternate" hreflang="en" href="https://feborba-lab.github.io/fernandoborba.github.io/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://feborba-lab.github.io/fernandoborba.github.io/">
+  <meta property="og:url" content="https://feborba-lab.github.io/fernandoborba.github.io/">
+  <!-- A imagem que aparece no card do link (1200x630, a proporção que LinkedIn e WhatsApp usam) -->
+  <meta property="og:image" content="https://feborba-lab.github.io/fernandoborba.github.io/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fernando Borba: CRM, RevOps e automação com IA. Mais de 100 implantações de CRM e CPQ.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Ícone da aba e cor da barra do navegador no celular -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#fcfcfd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a1e25" media="(prefers-color-scheme: dark)">
+
+  <!--
+    Dados estruturados (JSON-LD): dizem ao Google, numa linguagem que ele lê,
+    que esta página é sobre uma pessoa, o que ela faz e onde mais ela está.
+    Só entra aqui o que a página mostra de verdade.
+  -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": "https://feborba-lab.github.io/fernandoborba.github.io/",
+    "inLanguage": ["pt-BR", "en"],
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Fernando Borba",
+      "jobTitle": "Consultor de Implantação de CRM, RevOps e automação",
+      "description": "Implantação de CRM e CPQ do discovery ao go-live, RevOps e automação com n8n, API REST e IA, em empresas B2B.",
+      "address": { "@type": "PostalAddress", "addressLocality": "São Paulo", "addressCountry": "BR" },
+      "knowsAbout": ["Implantação de CRM", "CPQ", "Ploomes", "Revenue Operations", "Customer Success", "Onboarding de clientes", "n8n", "API REST", "Webhooks", "SQL", "Automação com IA"],
+      "sameAs": ["https://www.linkedin.com/in/fernandoborba97"]
+    }
+  }
+  </script>
 
   <!-- Fontes do Google Fonts. "preconnect" abre a conexão antes, para carregar mais rápido -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -124,7 +171,7 @@
             <span id="etapa-atual">aguardando execução</span>
             <span class="console__tempo" id="tempo-exec"></span>
           </div>
-          <pre id="payload"><code></code></pre>
+          <pre id="payload" tabindex="0" aria-label="Dados da etapa atual" data-t-label="fluxo.payload"><code></code></pre>
         </div>
       </figure>
     </section>
@@ -178,7 +225,7 @@
         </div>
         <div class="cartao cartao--codigo">
           <h3 data-t="trecho.titulo">Um trecho real</h3>
-          <pre><code><span class="c" data-t="trecho.comentario">// validador.js · nó Code do n8n</span>
+          <pre tabindex="0" aria-label="Trecho do validador.js" data-t-label="trecho.label"><code><span class="c" data-t="trecho.comentario">// validador.js · nó Code do n8n</span>
 <span class="k">for</span> (<span class="k">const</span> o <span class="k">of</span> origem) {
   <span class="k">const</span> trecho = normalizar(o.trecho);
   <span class="k">if</span> (trecho.length &lt; <span class="s">8</span>)
@@ -266,7 +313,7 @@
               <button class="botao botao--mini" id="sql-restaurar" type="button" data-t="sql.restaurar">Restaurar</button>
               <span class="sql-dica" data-t="sql.dica"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> também roda</span>
             </div>
-            <div class="sql-resultado" id="sql-resultado">
+            <div class="sql-resultado" id="sql-resultado" tabindex="0" role="region" aria-label="Resultado da consulta" data-t-label="sql.resultado">
               <!-- tabela do resultado -->
             </div>
             <p class="sql-rodape" id="sql-rodape" aria-live="polite"></p>
@@ -287,7 +334,7 @@
                 <h2 data-t="metodo.titulo">Do discovery ao go-live, com o funil do próprio projeto</h2>
         <p class="secao__lead" data-t="metodo.lead">Role a página e acompanhe o cartão do projeto andando pelas etapas.</p>
       </div>
-      <div class="funil" id="funil">
+      <div class="funil" id="funil" tabindex="0" role="region" aria-label="Etapas do projeto, do discovery ao go-live" data-t-label="metodo.funil">
         <div class="funil__pista" id="pista">
           <!-- colunas e o cartão, preenchidos pelo JavaScript -->
         </div>
@@ -364,8 +411,8 @@
   <!-- ============ PALETA DE COMANDOS (Ctrl+K) ============ -->
   <div class="paleta" id="paleta" hidden>
     <div class="paleta__caixa" role="dialog" aria-modal="true" aria-label="Paleta de comandos" data-t-label="paleta.label">
-      <input id="paleta-busca" type="text" placeholder="Para onde você quer ir?" autocomplete="off" aria-label="Buscar comando" data-t-ph="paleta.busca" data-t-label="paleta.buscar">
-      <ul id="paleta-lista" role="listbox"></ul>
+      <input id="paleta-busca" type="text" role="combobox" aria-expanded="true" aria-controls="paleta-lista" aria-autocomplete="list" placeholder="Para onde você quer ir?" autocomplete="off" aria-label="Buscar comando" data-t-ph="paleta.busca" data-t-label="paleta.buscar">
+      <ul id="paleta-lista" role="listbox" aria-label="Comandos" data-t-label="paleta.lista"></ul>
       <p class="paleta__dica" data-t="paleta.dica"><kbd>↑</kbd><kbd>↓</kbd> navegar · <kbd>Enter</kbd> abrir · <kbd>Esc</kbd> fechar</p>
     </div>
   </div>

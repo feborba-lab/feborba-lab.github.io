@@ -310,6 +310,11 @@ window.DADOS = {
       'paleta.label': 'Command palette',
       'paleta.busca': 'Where do you want to go?',
       'paleta.buscar': 'Search commands',
+      'paleta.lista': 'Commands',
+      'fluxo.payload': 'Data at the current step',
+      'trecho.label': 'Excerpt from validador.js',
+      'sql.resultado': 'Query result',
+      'metodo.funil': 'Project stages, from discovery to go-live',
       'paleta.dica': '<kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close'
     },
 

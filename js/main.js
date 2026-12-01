@@ -759,8 +759,13 @@
     filtrados = D().comandos.filter((c) => normal(c.nome).includes(q));
     sel = Math.min(sel, Math.max(filtrados.length - 1, 0));
     listaCmd.innerHTML = filtrados.length
-      ? filtrados.map((c, i) => `<li role="option" aria-selected="${i === sel}" data-i="${i}"><span>${esc(c.nome)}</span><small>${esc(c.dica)}</small></li>`).join('')
+      ? filtrados.map((c, i) => `<li role="option" id="cmd-${i}" aria-selected="${i === sel}" data-i="${i}"><span>${esc(c.nome)}</span><small>${esc(c.dica)}</small></li>`).join('')
       : `<li class="vazio">${esc(U().paletaVazia)}</li>`;
+    // O foco fica no campo de busca; aria-activedescendant diz ao leitor de tela qual opção está marcada
+    if (filtrados.length) busca.setAttribute('aria-activedescendant', `cmd-${sel}`);
+    else busca.removeAttribute('aria-activedescendant');
+    const marcado = listaCmd.querySelector('[aria-selected="true"]');
+    if (marcado) marcado.scrollIntoView({ block: 'nearest' });
   }
   function abrirPaleta() {
     focoAnterior = document.activeElement;
@@ -777,6 +782,8 @@
     if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') { ev.preventDefault(); paleta.hidden ? abrirPaleta() : fecharPaleta(); return; }
     if (paleta.hidden) return;
     if (ev.key === 'Escape') fecharPaleta();
+    // Janela modal: o Tab não pode levar o foco para a página que está atrás
+    else if (ev.key === 'Tab') { ev.preventDefault(); busca.focus(); }
     else if (ev.key === 'ArrowDown') { ev.preventDefault(); sel = (sel + 1) % Math.max(filtrados.length, 1); renderPaleta(); }
     else if (ev.key === 'ArrowUp') { ev.preventDefault(); sel = (sel - 1 + filtrados.length) % Math.max(filtrados.length, 1); renderPaleta(); }
     else if (ev.key === 'Enter') { ev.preventDefault(); rodarComando(sel); }
