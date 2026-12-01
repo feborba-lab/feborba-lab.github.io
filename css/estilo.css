@@ -307,7 +307,7 @@ pre { margin: 0; font: 400 .82rem/1.6 var(--f-mono); overflow-x: auto; }
 .demo__cabeca p:not(.rotulo) { color: var(--texto-2); max-width: 62ch; font-size: var(--t-sm); }
 .chips { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
 .chips::before { content: attr(data-rotulo); font: 600 var(--t-sm) var(--f-texto); color: var(--texto-2); margin-right: .3rem; }
-.chip { font: 600 var(--t-sm) var(--f-texto); padding: .5em .9em; border-radius: 6px; border: 1px solid var(--linha); background: var(--fundo); color: var(--texto-2); cursor: pointer; transition: all .2s; }
+.chip { font: 600 var(--t-sm) var(--f-texto); padding: .5em .9em; border-radius: 6px; border: 1px solid var(--linha); background: var(--fundo); color: var(--texto-2); cursor: pointer; transition: color .15s ease-out, background-color .15s ease-out, border-color .15s ease-out; }
 .chip:hover { color: var(--texto); border-color: var(--erro); }
 .chip[aria-pressed="true"] { background: var(--erro); color: var(--acento-tinta); border-color: var(--erro); }
 .chip--limpar { border-style: dashed; }
@@ -536,4 +536,27 @@ pre { margin: 0; font: 400 .82rem/1.6 var(--f-mono); overflow-x: auto; }
 /* Quem pediu menos movimento no sistema não vê animações */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- acabamento (v4) ----------
+   Detalhes pequenos que somam: quebra de linha mais bonita nos textos curtos,
+   alvos de toque maiores no celular e um retorno ao apertar os botões. */
+.secao__lead, .heroi__lead, .contexto, .cargo li, .lista-regras li, .nota, .detalhe p { text-wrap: pretty; }
+
+/* Áreas que rolam para o lado também recebem foco pelo teclado (para rolar com as setas) */
+#payload:focus-visible, .cartao--codigo pre:focus-visible, .sql-resultado:focus-visible, .funil:focus-visible { outline-offset: -2px; }
+
+/* Apertar um botão afunda um pouco. Quem pediu menos movimento não vê isso. */
+@media (prefers-reduced-motion: no-preference) {
+  .botao, .botao-icone, .chip { transition-property: color, background-color, border-color, transform; transition-duration: .15s; transition-timing-function: ease-out; }
+  .botao:active:not(:disabled), .botao-icone:active, .chip:active { transform: scale(.97); }
+}
+
+/* Tela de toque: alvos com pelo menos 40 a 44px, como pedem as guias de acessibilidade */
+@media (pointer: coarse) {
+  .botao-icone { height: 44px; min-width: 44px; justify-content: center; }
+  .lingua { height: 44px; }
+  .lingua button { min-width: 40px; }
+  .botao--mini, .chip { min-height: 40px; }
+  .frente__prova { display: inline-flex; align-items: center; min-height: 40px; }
 }
