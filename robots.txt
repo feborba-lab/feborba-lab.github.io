@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://feborba-lab.github.io/fernandoborba.github.io/sitemap.xml
+Sitemap: https://feborba-lab.github.io/sitemap.xml
