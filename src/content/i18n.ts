@@ -63,6 +63,18 @@ export const en = {
   'sys.agent.title': 'An agent operating a CRM through MCP',
   'sys.agent.body':
     'Ask for a sales pipeline and watch the agent plan, call tools and configure a fictional account, every call on the record. Switch between Ploomes, HubSpot, Salesforce and RD Station to see the same plan become each API.',
+  'demo.skills.title':
+    'Skills as guardrails',
+  'demo.skills.lead':
+    'While configuring client accounts through Claude, I kept seeing the same mistakes: the wrong route for editing a field, a formula update that silently erased the hide rule, a template saved before the field it shows. Each became a rule in a skill. Here is the same request before and after, graded by those rules.',
+  'demo.injection.title':
+    'Prompt injection lab',
+  'demo.injection.lead':
+    'An agent that reads customer email can be told what to do by whoever writes the email. Edit the email, switch defenses off one at a time, and see which layer stops each attempt.',
+  'demo.evals.title':
+    'Evaluation and cost panel',
+  'demo.evals.lead':
+    'Every run on this page, graded and priced. The same checks run in CI on every change, so a regression fails the build before it reaches the site.',
   'sys.skills.title': 'Skills as guardrails',
   'sys.skills.body':
     'The model writes a field formula and a document template. Tests fail it for the mistakes that made me write a skill. The skill loads, and the second attempt passes.',
@@ -80,7 +92,7 @@ export const en = {
     'Hide an instruction in a customer email the agent will read. See which layer of defense stops it, and why.',
   'sys.evals.title': 'Evaluation and cost panel',
   'sys.evals.body':
-    'Accuracy, latency, tokens and cost for every system on this page, measured by test suites that run on each change.',
+    'Every run on this page graded by the checks the test suite runs on each change, priced per model, and the daily cap that keeps live mode inside budget.',
 
   'exp.title': 'Where the experience comes from',
   'exp.c1.when': 'Mar 2025 to present',
@@ -174,6 +186,18 @@ export const pt: Record<Key, string> = {
   'sys.agent.title': 'Um agente operando o CRM via MCP',
   'sys.agent.body':
     'Peça um funil de vendas e veja o agente planejar, chamar ferramentas e configurar uma conta fictícia, com cada chamada registrada. Troque entre Ploomes, HubSpot, Salesforce e RD Station e veja o mesmo plano virar a API de cada um.',
+  'demo.skills.title':
+    'Skills como trava de qualidade',
+  'demo.skills.lead':
+    'Configurando contas de clientes pelo Claude, eu via os mesmos erros se repetirem: a rota errada para editar um campo, uma atualização de fórmula que apagava sem aviso a regra de ocultar, um modelo salvo antes do campo que ele exibe. Cada um virou uma regra numa skill. Aqui está o mesmo pedido antes e depois, avaliado por essas regras.',
+  'demo.injection.title':
+    'Laboratório de prompt injection',
+  'demo.injection.lead':
+    'Um agente que lê e-mail de cliente pode receber ordens de quem escreve o e-mail. Edite o e-mail, desligue as defesas uma a uma e veja qual camada barra cada tentativa.',
+  'demo.evals.title':
+    'Painel de avaliação e custo',
+  'demo.evals.lead':
+    'Cada execução desta página, avaliada e com preço. As mesmas verificações rodam no CI a cada alteração, então uma regressão quebra o build antes de chegar ao site.',
   'sys.skills.title': 'Skills como trava de qualidade',
   'sys.skills.body':
     'O modelo escreve uma fórmula de campo e um modelo de documento. Os testes reprovam pelos erros que me fizeram escrever uma skill. A skill entra, e a segunda tentativa passa.',
@@ -191,7 +215,7 @@ export const pt: Record<Key, string> = {
     'Esconda uma instrução num e-mail de cliente que o agente vai ler. Veja qual camada de defesa barra, e por quê.',
   'sys.evals.title': 'Painel de avaliação e custo',
   'sys.evals.body':
-    'Taxa de acerto, tempo de resposta, tokens e custo de cada sistema desta página, medidos por testes que rodam a cada alteração.',
+    'Cada execução desta página avaliada pelas verificações que a suíte de testes roda a cada alteração, com o custo por modelo e o teto diário que mantém o modo ao vivo dentro do orçamento.',
 
   'exp.title': 'De onde vem a experiência',
   'exp.c1.when': 'mar 2025 até hoje',
