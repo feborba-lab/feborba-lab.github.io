@@ -71,7 +71,9 @@ p { margin: 0; }
   padding: 0.7rem var(--gutter) 0.4rem;
 }
 .top__name { font-family: var(--font-drawing); font-size: var(--step-1); font-weight: 500; text-decoration: none; letter-spacing: 0.01em; }
-.top__lang { margin-left: auto;
+.top__contact { margin-left: auto; font-size: var(--step--1); color: var(--ink-dim); text-decoration: none; }
+.top__contact:hover { color: var(--ink); }
+.top__lang {
   font: 500 var(--step--1) var(--font); color: var(--ink);
   background: none; border: var(--line); padding: 0.3rem 0.7rem; cursor: pointer;
 }
@@ -592,3 +594,12 @@ mark.fact.is-bad { color: var(--redline); border-bottom-color: var(--redline); b
 .gdetail__title.is-pass { color: var(--signal); }
 .gtasks { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; font-size: var(--step--1); }
 .gtasks small { color: var(--ink-faint); font-family: 'JetBrains Mono', monospace; }
+
+/* ---------- in one minute ---------- */
+.brief__list { margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2.5rem; }
+@media (max-width: 860px) { .brief__list { grid-template-columns: minmax(0, 1fr); } }
+.brief__list dt { font-family: var(--font-drawing); font-size: var(--step-0); color: var(--signal); }
+.brief__list dd { margin: 0.4rem 0 0; line-height: 1.5; max-width: var(--measure); }
+.brief__contact { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; }
+.brief__contact a { text-decoration-color: var(--signal); }
+.built { display: grid; gap: 0.9rem; margin-top: 1.25rem; max-width: var(--measure); color: var(--ink-dim); line-height: 1.55; }

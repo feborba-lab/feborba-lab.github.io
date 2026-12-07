@@ -14,6 +14,10 @@ function prerender(): Plugin {
   return {
     name: 'prerender-sections',
     transformIndexHtml(html) {
+      // Static text comes from the English dictionary, so the HTML never drifts from it.
+      const dict = en as Record<string, string>;
+      html = html.replace(/(<(\w+)[^>]*\sdata-i18n="([^"]+)"[^>]*>)([^<]*)(<\/\2>)/g, (all, open: string, _tag: string, key: string, _text: string, close: string) =>
+        key in dict ? `${open}${dict[key]!.replace(/&/g, '&amp;').replace(/</g, '&lt;')}${close}` : all);
       return html
         .replace('<!--hero-drawing-->', renderHeroDrawing('en', en['hero.drawing.caption']))
         .replace('<!--systems-->', renderSystems('en'))

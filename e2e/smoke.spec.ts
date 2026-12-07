@@ -9,7 +9,9 @@ test('opens in English with every section and no console errors', async ({ page 
   await expect(page.locator('h1')).toHaveText('AI Solutions Engineer');
   await expect(page.locator('#hero-drawing svg:visible')).toHaveCount(1);
   await expect(page.locator('.sheet')).toHaveCount(9);
-  for (const id of ['#systems', '#experience', '#contact']) await expect(page.locator(id)).toBeAttached();
+  for (const id of ['#systems', '#experience', '#contact', '#built']) await expect(page.locator(id)).toBeAttached();
+  await expect(page.locator('#brief .brief__contact a').first()).toBeVisible();
+  await expect(page.locator('main')).not.toContainText('100+');
   expect(errors).toEqual([]);
 });
 
@@ -17,10 +19,10 @@ test('switches to Portuguese and remembers it', async ({ page }) => {
   await page.goto('/');
   await page.locator('#lang-toggle').click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
-  await expect(page.locator('#systems-title')).toHaveText('O conjunto de pranchas');
+  await expect(page.locator('#systems-title')).toHaveText('Os sistemas');
   await expect(page).toHaveURL(/lang=pt/);
   await page.goto('/');
-  await expect(page.locator('#systems-title')).toHaveText('O conjunto de pranchas');
+  await expect(page.locator('#systems-title')).toHaveText('Os sistemas');
 });
 
 test('works without JavaScript: the build already holds the drawing and the sheets', async ({ browser }) => {
@@ -120,6 +122,9 @@ test('documents: a reviewer correcting the CNPJ posts the invoice', async ({ pag
 });
 
 test('tabs: one sheet at a time, reachable by tab, link and keyboard', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.top__contact').click();
+  await expect(page.locator('#contact')).toBeVisible();
   await page.goto('/');
   await expect(page.locator('#tabs [role="tab"]')).toHaveCount(11);
   await expect(page.locator('#panel-overview')).toBeVisible();

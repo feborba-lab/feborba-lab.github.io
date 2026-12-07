@@ -15,8 +15,20 @@ export const en = {
   'tab.injection': 'Injection',
   'tab.evals': 'Evaluation',
   'tab.about': 'About',
-  'tab.next': 'Next sheet',
-  'tabs.label': 'Sheets',
+  'tab.next': 'Next system',
+  'tabs.label': 'Systems',
+  'nav.contact': 'Contact',
+  'brief.title': 'In one minute',
+  'brief.do.k': 'What I do',
+  'brief.do.v': 'I put AI to work inside a company\'s operation: CRM and ERP, documents, customer support and data. I decide what the model may do, the checks it has to pass, and where a person has the last word.',
+  'brief.from.k': 'Where it comes from',
+  'brief.from.v': 'Since 2024 I implement CRM and CPQ for Brazilian companies, Ploomes first. In that work I already configure client accounts through Claude with MCP connectors, guided by skills I wrote to fix the model\'s recurring mistakes.',
+  'brief.first.k': 'If you have two minutes',
+  'brief.first.v': 'Open 01 (an agent configuring a CRM, with a person approving each write), 03 (invoices read and checked by code) and 09 (every run graded and priced).',
+  'built.title': 'How this site was built',
+  'built.p1': 'I set the brief: which jobs each system had to show, the rules it could not break, and the cases from my own projects. The skill in system 02 is one I wrote and use with clients, with their data removed.',
+  'built.p2': 'Claude Code wrote most of the code under that brief. I reviewed each version on a computer and a phone and sent back what did not hold up, the same way I work with it on client projects.',
+  'built.p3': 'Nothing goes live unless every unit test and browser test passes on GitHub Actions, including the checks the evaluation panel shows. The whole history is public on GitHub.',
   'nav.lang': 'Português',
   'nav.lang.short': 'PT',
 
@@ -24,17 +36,17 @@ export const en = {
   'hero.title': 'AI Solutions Engineer',
   'hero.lead':
     'I build AI that does real work inside a company: it operates the systems, reads the documents, answers from what the company knows and queries its data. With rules it cannot break, tests that catch it when it tries, and a person approving what matters.',
-  'hero.thesis': 'This site is the portfolio. Each sheet below is a working system, and its code is open on GitHub.',
+  'hero.thesis': 'This site is the portfolio. Each tab is a working system you can try, and its code is open on GitHub.',
   'hero.cta.systems': 'See the systems',
   'hero.cta.contact': 'Get in touch',
-  'hero.fact1.value': '100+',
-  'hero.fact1.label': 'CRM and CPQ implementations, discovery to go-live',
+  'hero.fact1.value': '4',
+  'hero.fact1.label': 'CRM platforms I implement: Ploomes, HubSpot, Salesforce, RD Station',
   'hero.fact2.value': '~3 weeks',
   'hero.fact2.label': 'average cycle to go-live',
   'hero.fact3.value': '2024',
   'hero.fact3.label': 'first Ploomes project, my main platform since',
   'hero.drawing.caption':
-    'Sheet 0. A CRM at the center of the operation. An AI agent works on it through MCP; an event leaves the CRM and reaches the ERP through a queue.',
+    'A CRM at the center of the operation. An AI agent works on it through MCP; an event leaves the CRM and reaches the ERP through a queue.',
 
   'bp.s1': 'agent → save_pipeline, save_field  (approved)',
   'bp.s2': 'Deals: deal won',
@@ -45,9 +57,9 @@ export const en = {
   'tb.drawing.value': 'AI solutions, applied',
   'tb.author': 'Engineer',
   'tb.rev': 'Revision',
-  'tb.sheets': 'Sheets',
+  'tb.sheets': 'Systems',
 
-  'sys.title': 'The drawing set',
+  'sys.title': 'The systems',
   'sys.lead':
     'Nine systems, each a different job AI does in a company, and the safety and measurement around all of them.',
   'sys.status.drafting': 'On the drawing board',
@@ -77,9 +89,9 @@ export const en = {
     'Agents working as a team',
   'sys.team.body':
     'A planner splits a job, smaller models do the parts in parallel, and a reviewer checks the result against the request. Cost and time per agent on a timeline.',
-  'sys.open': 'Open the sheet',
-  'demo.sheet': 'Sheet',
-  'demo.noscript': 'This sheet runs in your browser and needs JavaScript.',
+  'sys.open': 'Open the system',
+  'demo.sheet': 'System',
+  'demo.noscript': 'This system runs in your browser and needs JavaScript.',
   'demo.support.title':
     'Answers with a cited source',
   'demo.support.lead':
@@ -98,7 +110,7 @@ export const en = {
   'demo.team.title':
     'Agents working as a team',
   'demo.team.lead':
-    'A planner splits a renewal offer into tasks. Smaller models do the parts in parallel, reusing the analyst, the policy search and the formula engine from earlier sheets. A reviewer checks the draft with code and sends it back once. A person approves before anything leaves.',
+    'A planner splits a renewal offer into tasks. Smaller models do the parts in parallel, reusing the analyst, the policy search and the formula engine from earlier systems. A reviewer checks the draft with code and sends it back once. A person approves before anything leaves.',
   'tab.team': 'Agent team',
   'demo.documents.title':
     'Reading documents into data',
@@ -118,7 +130,7 @@ export const en = {
   'demo.skills.title':
     'Skill engineering',
   'demo.skills.lead':
-    'A skill is a file of rules a model reads when a task calls for it. Writing one well is engineering: it has to be found by its description, it has to fix measured failures, and it has to keep passing as it grows. This sheet shows all three, on a task I know from real projects.',
+    'A skill is a file of rules a model reads when a task calls for it. Writing one well is engineering: it has to be found by its description, it has to fix measured failures, and it has to keep passing as it grows. This page shows all three, on a task I know from real projects.',
   'demo.injection.title':
     'Prompt injection lab',
   'demo.injection.lead':
@@ -181,8 +193,20 @@ export const pt: Record<Key, string> = {
   'tab.injection': 'Injection',
   'tab.evals': 'Avaliação',
   'tab.about': 'Sobre',
-  'tab.next': 'Próxima prancha',
-  'tabs.label': 'Pranchas',
+  'tab.next': 'Próximo sistema',
+  'tabs.label': 'Sistemas',
+  'nav.contact': 'Contato',
+  'brief.title': 'Em um minuto',
+  'brief.do.k': 'O que eu faço',
+  'brief.do.v': 'Coloco IA para trabalhar dentro da operação de uma empresa: CRM e ERP, documentos, atendimento e dados. Decido o que o modelo pode fazer, as conferências que ele precisa passar e onde uma pessoa dá a palavra final.',
+  'brief.from.k': 'De onde vem',
+  'brief.from.v': 'Desde 2024 implanto CRM e CPQ para empresas brasileiras, principalmente Ploomes. Nesse trabalho já configuro contas de clientes pelo Claude com conectores MCP, guiado por skills que escrevi para corrigir os erros recorrentes do modelo.',
+  'brief.first.k': 'Se você tem dois minutos',
+  'brief.first.v': 'Abra o 01 (um agente configurando um CRM, com uma pessoa aprovando cada escrita), o 03 (notas lidas e conferidas pelo código) e o 09 (cada execução avaliada e com preço).',
+  'built.title': 'Como este site foi feito',
+  'built.p1': 'Eu defini o escopo: o que cada sistema precisava mostrar, as regras que ele não podia quebrar e os casos dos meus próprios projetos. A skill do sistema 02 é uma que escrevi e uso com clientes, sem os dados deles.',
+  'built.p2': 'O Claude Code escreveu a maior parte do código dentro desse escopo. Revisei cada versão no computador e no celular e devolvi o que não se sustentava, do mesmo jeito que trabalho com ele nos projetos de clientes.',
+  'built.p3': 'Nada vai para o ar sem passar em todos os testes unitários e de navegador no GitHub Actions, incluindo as conferências que o painel de avaliação mostra. Todo o histórico está público no GitHub.',
   'nav.lang': 'English',
   'nav.lang.short': 'EN',
 
@@ -190,17 +214,17 @@ export const pt: Record<Key, string> = {
   'hero.title': 'AI Solutions Engineer',
   'hero.lead':
     'Construo IA que faz trabalho de verdade dentro de uma empresa: opera os sistemas, lê os documentos, responde com o que a empresa sabe e consulta os dados. Com regras que ela não pode quebrar, testes que pegam quando ela tenta e uma pessoa aprovando o que importa.',
-  'hero.thesis': 'Este site é o portfólio. Cada prancha abaixo é um sistema funcionando, com o código aberto no GitHub.',
+  'hero.thesis': 'Este site é o portfólio. Cada aba é um sistema funcionando que você pode testar, com o código aberto no GitHub.',
   'hero.cta.systems': 'Ver os sistemas',
   'hero.cta.contact': 'Falar comigo',
-  'hero.fact1.value': '100+',
-  'hero.fact1.label': 'implantações de CRM e CPQ, do discovery ao go-live',
+  'hero.fact1.value': '4',
+  'hero.fact1.label': 'plataformas de CRM que implanto: Ploomes, HubSpot, Salesforce, RD Station',
   'hero.fact2.value': '~3 semanas',
   'hero.fact2.label': 'ciclo médio até o go-live',
   'hero.fact3.value': '2024',
   'hero.fact3.label': 'primeiro projeto Ploomes, minha plataforma principal desde então',
   'hero.drawing.caption':
-    'Prancha 0. Um CRM no centro da operação. Um agente de IA trabalha nele via MCP; um evento sai do CRM e chega ao ERP passando por uma fila.',
+    'Um CRM no centro da operação. Um agente de IA trabalha nele via MCP; um evento sai do CRM e chega ao ERP passando por uma fila.',
 
   'bp.s1': 'agente → salvar_pipeline, salvar_campo  (aprovado)',
   'bp.s2': 'Negócios: negócio ganho',
@@ -211,9 +235,9 @@ export const pt: Record<Key, string> = {
   'tb.drawing.value': 'Soluções com IA, aplicadas',
   'tb.author': 'Engenheiro',
   'tb.rev': 'Revisão',
-  'tb.sheets': 'Pranchas',
+  'tb.sheets': 'Sistemas',
 
-  'sys.title': 'O conjunto de pranchas',
+  'sys.title': 'Os sistemas',
   'sys.lead':
     'Nove sistemas, cada um um trabalho diferente que a IA faz numa empresa, e a segurança e a medição em volta de todos eles.',
   'sys.status.drafting': 'Na prancheta',
@@ -243,9 +267,9 @@ export const pt: Record<Key, string> = {
     'Agentes trabalhando em equipe',
   'sys.team.body':
     'Um planejador divide o trabalho, modelos menores fazem as partes em paralelo e um revisor confere o resultado contra o pedido. Custo e tempo de cada agente numa linha do tempo.',
-  'sys.open': 'Abrir a prancha',
-  'demo.sheet': 'Prancha',
-  'demo.noscript': 'Esta prancha roda no seu navegador e precisa de JavaScript.',
+  'sys.open': 'Abrir o sistema',
+  'demo.sheet': 'Sistema',
+  'demo.noscript': 'Este sistema roda no seu navegador e precisa de JavaScript.',
   'demo.support.title':
     'Respostas com fonte citada',
   'demo.support.lead':
@@ -264,7 +288,7 @@ export const pt: Record<Key, string> = {
   'demo.team.title':
     'Agentes trabalhando em equipe',
   'demo.team.lead':
-    'Um planejador divide uma proposta de renovação em tarefas. Modelos menores fazem as partes em paralelo, usando o analista, a busca nas políticas e o motor de fórmulas das pranchas anteriores. Um revisor confere o rascunho com código e devolve uma vez. Uma pessoa aprova antes de qualquer coisa sair.',
+    'Um planejador divide uma proposta de renovação em tarefas. Modelos menores fazem as partes em paralelo, usando o analista, a busca nas políticas e o motor de fórmulas dos sistemas anteriores. Um revisor confere o rascunho com código e devolve uma vez. Uma pessoa aprova antes de qualquer coisa sair.',
   'tab.team': 'Time de agentes',
   'demo.documents.title':
     'Lendo documentos e transformando em dados',
@@ -284,7 +308,7 @@ export const pt: Record<Key, string> = {
   'demo.skills.title':
     'Engenharia de skills',
   'demo.skills.lead':
-    'Uma skill é um arquivo de regras que o modelo lê quando a tarefa pede. Escrever uma bem é engenharia: ela precisa ser encontrada pela descrição, corrigir falhas medidas e continuar passando enquanto cresce. Esta prancha mostra as três coisas, numa tarefa que conheço de projetos reais.',
+    'Uma skill é um arquivo de regras que o modelo lê quando a tarefa pede. Escrever uma bem é engenharia: ela precisa ser encontrada pela descrição, corrigir falhas medidas e continuar passando enquanto cresce. Esta página mostra as três coisas, numa tarefa que conheço de projetos reais.',
   'demo.injection.title':
     'Laboratório de prompt injection',
   'demo.injection.lead':
