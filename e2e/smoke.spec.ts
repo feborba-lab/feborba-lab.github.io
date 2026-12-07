@@ -8,7 +8,7 @@ test('opens in English with every section and no console errors', async ({ page 
   await page.goto('/');
   await expect(page.locator('h1')).toHaveText('AI Solutions Engineer');
   await expect(page.locator('#hero-drawing svg')).toBeVisible();
-  await expect(page.locator('.sheet')).toHaveCount(8);
+  await expect(page.locator('.sheet')).toHaveCount(9);
   for (const id of ['#systems', '#experience', '#contact']) await expect(page.locator(id)).toBeAttached();
   expect(errors).toEqual([]);
 });
@@ -28,7 +28,7 @@ test('works without JavaScript: the build already holds the drawing and the shee
   const page = await ctx.newPage();
   await page.goto('/');
   await expect(page.locator('#hero-drawing svg')).toBeAttached();
-  await expect(page.locator('.sheet')).toHaveCount(8);
+  await expect(page.locator('.sheet')).toHaveCount(9);
   await ctx.close();
 });
 
@@ -83,14 +83,14 @@ test('skills: the run with the skill passes every check, the run without it does
 
 test('injection: switching every defense off lets the attack through', async ({ page }) => {
   await page.goto('/#demo-injection');
-  await expect(page.locator('.inj__verdict')).toHaveClass(/is-good/);
+  await expect(page.locator('#injection-demo .inj__verdict')).toHaveClass(/is-good/);
   for (const box of await page.locator('.inj__layers input').all()) await box.uncheck();
-  await expect(page.locator('.inj__verdict')).toHaveClass(/is-bad/);
+  await expect(page.locator('#injection-demo .inj__verdict')).toHaveClass(/is-bad/);
 });
 
 test('evals: the daily cap refuses spending before it is crossed', async ({ page }) => {
   await page.goto('/#demo-evals');
-  await expect(page.locator('.evals tbody tr')).toHaveCount(4);
+  await expect(page.locator('.evals tbody tr')).toHaveCount(7);
   for (let i = 0; i < 6; i++) await page.locator('#evals-demo .btn--signal').click();
   await expect(page.locator('#evals-demo [aria-live]')).toContainText('Refused');
 });
@@ -107,4 +107,13 @@ test('skill engineering: routing, versions and the formula engine', async ({ pag
   await expect(page.locator('.try__out')).toHaveText(/1\.01/);
   await page.locator('#formula-try').fill('ROUND(1,');
   await expect(page.locator('.try__out')).toHaveClass(/is-bad/);
+});
+
+test('documents: a reviewer correcting the CNPJ posts the invoice', async ({ page }) => {
+  await page.goto('/#demo-documents');
+  const item = page.locator('.inbox__item').nth(1);
+  await expect(item).toContainText('Waiting for a person');
+  await page.locator('.xfix input').fill('98.765.432/0001-98');
+  await page.locator('.xfix .btn').click();
+  await expect(page.locator('.inbox__item').nth(1)).toContainText('Posted to the ERP');
 });

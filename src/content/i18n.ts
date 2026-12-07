@@ -17,7 +17,7 @@ export const en = {
   'hero.name': 'Fernando Borba',
   'hero.title': 'AI Solutions Engineer',
   'hero.lead':
-    'I put AI to work inside the systems a company already runs: the CRM, the ERP and every integration between them. With rules it cannot break, tests that catch it when it tries, and a person approving what matters.',
+    'I build AI that does real work inside a company: it operates the systems, reads the documents, answers from what the company knows and queries its data. With rules it cannot break, tests that catch it when it tries, and a person approving what matters.',
   'hero.thesis': 'This site is the portfolio. Each sheet below is a working system, and its code is open on GitHub.',
   'hero.cta.systems': 'See the systems',
   'hero.cta.contact': 'Get in touch',
@@ -43,13 +43,45 @@ export const en = {
 
   'sys.title': 'The drawing set',
   'sys.lead':
-    'Eight systems, in the order a real project meets them: the platform, the agent working on it, the rules that hold it, scale, safety and measurement.',
+    'Nine systems, each a different job AI does in a company, and the safety and measurement around all of them.',
   'sys.status.drafting': 'On the drawing board',
   'sys.status.live': 'Working',
   'sys.phase': 'Phase',
+  'sys.enterprise.title':
+    'Operating business systems: CRM, ERP and an agent over MCP',
+  'sys.enterprise.body':
+    'Every module of a CRM and the integrations around it, an event delivered to the ERP exactly once, and an agent configuring an account through MCP with a person approving each write.',
+  'sys.documents.title':
+    'Reading documents into data',
+  'sys.documents.body':
+    'Supplier invoices become structured data. Code checks every value against the text it came from, the tax id check digits, the arithmetic, duplicates and the purchase order, and routes each invoice to the ERP, a person or back to the supplier.',
+  'sys.support.title':
+    'Answers with a cited source',
+  'sys.support.body':
+    'Customer questions answered from company policies. Search runs in your browser, every answer points to its passage, and no passage means no answer.',
+  'sys.analyst.title':
+    'A data analyst that shows its query',
+  'sys.analyst.body':
+    'A business question in plain language becomes read-only SQL over a database running in your browser, with the query, the result and a chart.',
+  'sys.triage.title':
+    'Sorting thousands of messages',
+  'sys.triage.body':
+    'Tickets classified by topic and urgency with a small model, measured against a labelled set: accuracy, cost per thousand and where it gets confused.',
+  'sys.team.title':
+    'Agents working as a team',
+  'sys.team.body':
+    'A planner splits a job, smaller models do the parts in parallel, and a reviewer checks the result against the request. Cost and time per agent on a timeline.',
   'sys.open': 'Open the sheet',
   'demo.sheet': 'Sheet',
   'demo.noscript': 'This sheet runs in your browser and needs JavaScript.',
+  'demo.documents.title':
+    'Reading documents into data',
+  'demo.documents.lead':
+    'The model reads; code decides. Each value the model extracts carries the position it read it from, so a made-up value is caught by code, not by hope. Pick an invoice, hover a field to see where it came from, and correct what a reviewer would.',
+  'demo.enterprise.a':
+    'CRM and integrations map',
+  'demo.enterprise.b':
+    'An agent operating a CRM through MCP',
   'demo.map.title': 'CRM and integrations map',
   'demo.map.lead':
     'A won deal has to become a sales order in the ERP exactly once, even when the ERP is down or answers too late. Choose how the ERP behaves and watch the delivery: retries with growing waits, an idempotency key so a repeat never creates a second order, and a dead-letter queue when it is time for a person to look.',
@@ -57,12 +89,6 @@ export const en = {
   'demo.agent.lead':
     'A consultant asks for a pipeline in plain language. The agent reads the account, plans, and calls tools on an MCP server modelled on the Ploomes connector I use every day. Writes wait for your approval. One call fails on purpose, so you can see how the server explains the error and how the agent recovers.',
 
-  'sys.map.title': 'CRM and integrations map',
-  'sys.map.body':
-    'Every module of the CRM and the systems around it. An event travels from a won deal to the ERP; inject a failure and watch retries, idempotency and the dead-letter queue.',
-  'sys.agent.title': 'An agent operating a CRM through MCP',
-  'sys.agent.body':
-    'Ask for a sales pipeline and watch the agent plan, call tools and configure a fictional account, every call on the record. Switch between Ploomes, HubSpot, Salesforce and RD Station to see the same plan become each API.',
   'demo.skills.title':
     'Skill engineering',
   'demo.skills.lead':
@@ -78,15 +104,6 @@ export const en = {
   'sys.skills.title': 'Skill engineering',
   'sys.skills.body':
     'A library of skills chosen by their descriptions, and a skill grown version by version against a test set: printable proposals with calculated fields, graded live.',
-  'sys.multi.title': 'Agents working as a team',
-  'sys.multi.body':
-    'A planner splits an implementation, smaller models build the parts in parallel, and a reviewer checks the result against the request. Cost and time per agent on a timeline.',
-  'sys.rag.title': 'Answers with a cited source',
-  'sys.rag.body':
-    'Questions over a set of business documents. Semantic search runs in your browser, every answer points to its passage, and no passage means no answer.',
-  'sys.discovery.title': 'Discovery validator',
-  'sys.discovery.body':
-    'A meeting transcript becomes a CRM blueprint, and code rejects every item the meeting does not support word for word.',
   'sys.injection.title': 'Prompt injection lab',
   'sys.injection.body':
     'Hide an instruction in a customer email the agent will read. See which layer of defense stops it, and why.',
@@ -140,7 +157,7 @@ export const pt: Record<Key, string> = {
   'hero.name': 'Fernando Borba',
   'hero.title': 'AI Solutions Engineer',
   'hero.lead':
-    'Coloco a IA para trabalhar dentro dos sistemas que a empresa já usa: o CRM, o ERP e cada integração entre eles. Com regras que ela não pode quebrar, testes que pegam quando ela tenta e uma pessoa aprovando o que importa.',
+    'Construo IA que faz trabalho de verdade dentro de uma empresa: opera os sistemas, lê os documentos, responde com o que a empresa sabe e consulta os dados. Com regras que ela não pode quebrar, testes que pegam quando ela tenta e uma pessoa aprovando o que importa.',
   'hero.thesis': 'Este site é o portfólio. Cada prancha abaixo é um sistema funcionando, com o código aberto no GitHub.',
   'hero.cta.systems': 'Ver os sistemas',
   'hero.cta.contact': 'Falar comigo',
@@ -166,13 +183,45 @@ export const pt: Record<Key, string> = {
 
   'sys.title': 'O conjunto de pranchas',
   'sys.lead':
-    'Oito sistemas, na ordem em que um projeto real encontra cada um: a plataforma, o agente trabalhando nela, as regras que o seguram, a escala, a segurança e a medição.',
+    'Nove sistemas, cada um um trabalho diferente que a IA faz numa empresa, e a segurança e a medição em volta de todos eles.',
   'sys.status.drafting': 'Na prancheta',
   'sys.status.live': 'Funcionando',
   'sys.phase': 'Fase',
+  'sys.enterprise.title':
+    'Operando sistemas de negócio: CRM, ERP e um agente via MCP',
+  'sys.enterprise.body':
+    'Todos os módulos de um CRM e as integrações em volta, um evento entregue ao ERP exatamente uma vez, e um agente configurando uma conta via MCP com uma pessoa aprovando cada gravação.',
+  'sys.documents.title':
+    'Lendo documentos e transformando em dados',
+  'sys.documents.body':
+    'Notas de fornecedores viram dados estruturados. O código confere cada valor contra o texto de onde saiu, os dígitos do CNPJ, as contas, a duplicidade e o pedido de compra, e manda cada nota para o ERP, para uma pessoa ou de volta ao fornecedor.',
+  'sys.support.title':
+    'Respostas com fonte citada',
+  'sys.support.body':
+    'Perguntas de clientes respondidas a partir das políticas da empresa. A busca roda no seu navegador, cada resposta aponta o trecho de origem, e sem trecho não há resposta.',
+  'sys.analyst.title':
+    'Um analista de dados que mostra a consulta',
+  'sys.analyst.body':
+    'Uma pergunta de negócio em português vira SQL só de leitura sobre um banco rodando no seu navegador, com a consulta, o resultado e um gráfico.',
+  'sys.triage.title':
+    'Triagem de milhares de mensagens',
+  'sys.triage.body':
+    'Chamados classificados por assunto e urgência com um modelo pequeno, medidos contra um conjunto rotulado: acerto, custo por mil e onde ele se confunde.',
+  'sys.team.title':
+    'Agentes trabalhando em equipe',
+  'sys.team.body':
+    'Um planejador divide o trabalho, modelos menores fazem as partes em paralelo e um revisor confere o resultado contra o pedido. Custo e tempo de cada agente numa linha do tempo.',
   'sys.open': 'Abrir a prancha',
   'demo.sheet': 'Prancha',
   'demo.noscript': 'Esta prancha roda no seu navegador e precisa de JavaScript.',
+  'demo.documents.title':
+    'Lendo documentos e transformando em dados',
+  'demo.documents.lead':
+    'O modelo lê; o código decide. Cada valor extraído carrega a posição de onde foi lido, então um valor inventado é pego pelo código, e não pela sorte. Escolha uma nota, passe o mouse num campo para ver de onde ele veio e corrija o que um revisor corrigiria.',
+  'demo.enterprise.a':
+    'Mapa do CRM e das integrações',
+  'demo.enterprise.b':
+    'Um agente operando o CRM via MCP',
   'demo.map.title': 'Mapa do CRM e das integrações',
   'demo.map.lead':
     'Um negócio ganho precisa virar pedido no ERP exatamente uma vez, mesmo com o ERP fora do ar ou respondendo tarde demais. Escolha como o ERP se comporta e acompanhe a entrega: novas tentativas com esperas crescentes, uma chave de idempotência para que a repetição nunca crie um segundo pedido, e uma fila de mensagens mortas quando é hora de uma pessoa olhar.',
@@ -180,12 +229,6 @@ export const pt: Record<Key, string> = {
   'demo.agent.lead':
     'Um consultor pede um funil em linguagem natural. O agente lê a conta, planeja e chama ferramentas num servidor MCP modelado a partir do conector do Ploomes que uso todo dia. Gravações esperam a sua aprovação. Uma chamada falha de propósito, para você ver como o servidor explica o erro e como o agente se corrige.',
 
-  'sys.map.title': 'Mapa do CRM e das integrações',
-  'sys.map.body':
-    'Todos os módulos do CRM e os sistemas ao redor. Um evento sai de um negócio ganho e chega ao ERP; injete uma falha e veja a nova tentativa, a proteção contra duplicidade e a fila de mensagens mortas.',
-  'sys.agent.title': 'Um agente operando o CRM via MCP',
-  'sys.agent.body':
-    'Peça um funil de vendas e veja o agente planejar, chamar ferramentas e configurar uma conta fictícia, com cada chamada registrada. Troque entre Ploomes, HubSpot, Salesforce e RD Station e veja o mesmo plano virar a API de cada um.',
   'demo.skills.title':
     'Engenharia de skills',
   'demo.skills.lead':
@@ -201,15 +244,6 @@ export const pt: Record<Key, string> = {
   'sys.skills.title': 'Engenharia de skills',
   'sys.skills.body':
     'Uma biblioteca de skills escolhidas pela descrição, e uma skill que cresce versão a versão contra um conjunto de testes: propostas imprimíveis com campos calculados, avaliadas ao vivo.',
-  'sys.multi.title': 'Agentes trabalhando em equipe',
-  'sys.multi.body':
-    'Um planejador divide a implantação, modelos menores constroem as partes em paralelo e um revisor confere o resultado contra o pedido. Custo e tempo de cada agente numa linha do tempo.',
-  'sys.rag.title': 'Respostas com fonte citada',
-  'sys.rag.body':
-    'Perguntas sobre um conjunto de documentos de negócio. A busca por significado roda no seu navegador, cada resposta aponta o trecho de origem, e sem trecho não há resposta.',
-  'sys.discovery.title': 'Validador de discovery',
-  'sys.discovery.body':
-    'A transcrição de uma reunião vira o desenho de um CRM, e o código recusa todo item que a reunião não sustenta palavra por palavra.',
   'sys.injection.title': 'Laboratório de prompt injection',
   'sys.injection.body':
     'Esconda uma instrução num e-mail de cliente que o agente vai ler. Veja qual camada de defesa barra, e por quê.',
