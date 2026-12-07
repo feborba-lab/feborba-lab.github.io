@@ -10,6 +10,7 @@ export const tabs: readonly Tab[] = [
   { id: 'documents', no: '03', label: 'tab.documents' },
   { id: 'support', no: '04', label: 'tab.support' },
   { id: 'analyst', no: '05', label: 'tab.analyst' },
+  { id: 'triage', no: '06', label: 'tab.triage' },
   { id: 'injection', no: '08', label: 'tab.injection' },
   { id: 'evals', no: '09', label: 'tab.evals' },
   { id: 'about', no: '', label: 'tab.about' },

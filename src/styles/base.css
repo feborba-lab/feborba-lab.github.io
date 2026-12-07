@@ -542,3 +542,31 @@ mark.fact.is-bad { color: var(--redline); border-bottom-color: var(--redline); b
 .schema dt code { font: 500 0.8125rem 'JetBrains Mono', monospace; }
 .schema dd { margin: 0.15rem 0 0; font-size: var(--step--1); color: var(--ink-dim); }
 .schema .is-pii dt code, .schema .is-pii dd { color: var(--redline); }
+
+/* ---------- sheet 06: triage ---------- */
+.range-row { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: end; justify-content: space-between; }
+.range-wrap { display: flex; align-items: center; gap: 0.8rem; }
+.range { width: min(22rem, 70vw); accent-color: var(--signal); }
+.range__value { font: 500 var(--step-1) var(--font-drawing); color: var(--signal); min-width: 3ch; }
+.tstats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: 0; margin: 0; border-top: var(--line); }
+.tstats div { padding: 0.8rem 1rem 0.8rem 0; border-bottom: var(--line); }
+.tstats dt { font: 500 var(--step-2) var(--font-drawing); line-height: 1.1; }
+.tstats dd { margin: 0.2rem 0 0; font-size: var(--step--1); color: var(--ink-dim); }
+.tstats .is-bad dt { color: var(--redline); }
+.tstats .is-key dt { color: var(--signal); }
+.tlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.tlist li { padding: 0.65rem 0 0.65rem 0.8rem; border-bottom: var(--line); border-left: 3px solid transparent; }
+.tlist li.is-auto { border-left-color: var(--ink-faint); }
+.tlist li.is-review { border-left-color: var(--signal); }
+.tlist li.is-wrong { border-left-color: var(--redline); background: rgb(255 138 122 / 0.06); }
+.tlist__text { font-size: var(--step-0); }
+.tlist__meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin-top: 0.25rem; font-size: var(--step--1); color: var(--ink-dim); }
+.tlist__model { font: 400 0.75rem 'JetBrains Mono', monospace; padding-top: 0.1rem; }
+.tlist li.is-wrong .tlist__model { color: var(--redline); }
+.tlist__where { color: var(--ink); }
+.cmatrix { border-collapse: collapse; font: 400 0.8125rem 'JetBrains Mono', monospace; }
+.cmatrix th, .cmatrix td { width: 2.8rem; height: 2.2rem; text-align: center; border: var(--line); }
+.cmatrix th { color: var(--ink-dim); font-weight: 500; }
+.cmatrix td { color: var(--ink-faint); }
+.cmatrix td.is-hit { color: var(--ink); background: rgb(220 235 248 / 0.06); }
+.cmatrix td.is-miss { color: var(--redline); background: rgb(255 138 122 / 0.1); font-weight: 500; }

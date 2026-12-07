@@ -90,6 +90,11 @@ export const en = {
   'demo.analyst.lead':
     'A question about the business becomes a query plan, not SQL text. Code checks the plan against the schema and the company\'s rules, sends refusals back to the model, runs what passes, and checks every number in the summary against the rows.',
   'tab.analyst': 'Data analyst',
+  'demo.triage.title':
+    'Sorting thousands of messages',
+  'demo.triage.lead':
+    'Tickets sorted into queues by a model, measured against labels a person gave. Move the confidence line and see what it costs: tokens, wrong queues, urgent tickets missed, and the team\'s minutes. Then try the cascade, where the larger model only reads what the small one is unsure of.',
+  'tab.triage': 'Triage',
   'demo.documents.title':
     'Reading documents into data',
   'demo.documents.lead':
@@ -246,6 +251,11 @@ export const pt: Record<Key, string> = {
   'demo.analyst.lead':
     'Uma pergunta sobre o negócio vira um plano de consulta, não um texto SQL. O código confere o plano contra o esquema e as regras da empresa, devolve as recusas ao modelo, roda o que passa e confere cada número do resumo contra as linhas.',
   'tab.analyst': 'Analista de dados',
+  'demo.triage.title':
+    'Triagem de milhares de mensagens',
+  'demo.triage.lead':
+    'Chamados separados em filas por um modelo, medidos contra os rótulos de uma pessoa. Mova a linha de confiança e veja o custo: tokens, filas erradas, urgentes perdidos e os minutos da equipe. Depois teste a cascata, em que o modelo maior só lê o que o pequeno não tem certeza.',
+  'tab.triage': 'Triagem',
   'demo.documents.title':
     'Lendo documentos e transformando em dados',
   'demo.documents.lead':

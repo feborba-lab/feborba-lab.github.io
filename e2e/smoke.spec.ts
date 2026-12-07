@@ -121,7 +121,7 @@ test('documents: a reviewer correcting the CNPJ posts the invoice', async ({ pag
 
 test('tabs: one sheet at a time, reachable by tab, link and keyboard', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#tabs [role="tab"]')).toHaveCount(9);
+  await expect(page.locator('#tabs [role="tab"]')).toHaveCount(10);
   await expect(page.locator('#panel-overview')).toBeVisible();
   await expect(page.locator('#panel-skills')).toBeHidden();
 
@@ -152,7 +152,7 @@ test('no sheet scrolls sideways on a phone-sized screen', async ({ browser }) =>
   const ctx = await browser.newContext({ viewport: { width: 360, height: 780 }, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   await page.goto('/');
-  for (const id of ['overview', 'enterprise', 'skills', 'documents', 'support', 'analyst', 'injection', 'evals', 'about']) {
+  for (const id of ['overview', 'enterprise', 'skills', 'documents', 'support', 'analyst', 'triage', 'injection', 'evals', 'about']) {
     await page.goto(`/#panel-${id}`);
     await expect(page.locator(`#panel-${id}`)).toBeVisible();
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -188,4 +188,15 @@ test('analyst: refuses revenue with cancelled orders, retries, and checks the su
   await page.locator('#analyst-demo .chip-btn', { hasText: 'Delete' }).click();
   await expect(page.locator('#analyst-demo .qstep.is-bad code')).toHaveText('read-only');
   await expect(page.locator('#analyst-demo .qcode--sql')).toHaveCount(0);
+});
+
+test('triage: raising the confidence line sends fewer tickets to the wrong queue', async ({ page }) => {
+  await page.goto('/#demo-triage');
+  const wrong = page.locator('#triage-demo .tstats div').nth(2).locator('dt');
+  await expect(wrong).toHaveText('7');
+  await page.locator('#triage-demo .range-row .btn').click();
+  await expect(page.locator('#triage-demo .range__value')).toHaveText('0.80');
+  await expect(wrong).toHaveText('1');
+  await page.locator('#triage-demo .segmented__opt', { hasText: 'Sonnet 5.5' }).first().click();
+  await expect(page.locator('#triage-demo .tstats div').nth(3).locator('dt')).toHaveText('0');
 });
