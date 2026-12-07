@@ -121,7 +121,7 @@ test('documents: a reviewer correcting the CNPJ posts the invoice', async ({ pag
 
 test('tabs: one sheet at a time, reachable by tab, link and keyboard', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#tabs [role="tab"]')).toHaveCount(10);
+  await expect(page.locator('#tabs [role="tab"]')).toHaveCount(11);
   await expect(page.locator('#panel-overview')).toBeVisible();
   await expect(page.locator('#panel-skills')).toBeHidden();
 
@@ -152,7 +152,7 @@ test('no sheet scrolls sideways on a phone-sized screen', async ({ browser }) =>
   const ctx = await browser.newContext({ viewport: { width: 360, height: 780 }, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   await page.goto('/');
-  for (const id of ['overview', 'enterprise', 'skills', 'documents', 'support', 'analyst', 'triage', 'injection', 'evals', 'about']) {
+  for (const id of ['overview', 'enterprise', 'skills', 'documents', 'support', 'analyst', 'triage', 'team', 'injection', 'evals', 'about']) {
     await page.goto(`/#panel-${id}`);
     await expect(page.locator(`#panel-${id}`)).toBeVisible();
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -199,4 +199,20 @@ test('triage: raising the confidence line sends fewer tickets to the wrong queue
   await expect(wrong).toHaveText('1');
   await page.locator('#triage-demo .segmented__opt', { hasText: 'Sonnet 5.5' }).first().click();
   await expect(page.locator('#triage-demo .tstats div').nth(3).locator('dt')).toHaveText('0');
+});
+
+test('team: the reviewer sends the first draft back, and nothing is sent without a person', async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  await page.goto('/#demo-team');
+  await page.locator('#team-demo .gantt__bar.is-fail').click();
+  await expect(page.locator('#team-demo .checks .is-fail')).toHaveCount(4);
+  await page.locator('#team-demo .gantt__bar.is-pass').click();
+  await expect(page.locator('#team-demo .checks .is-fail')).toHaveCount(0);
+  await page.locator('#team-demo .gantt__bar--person').click();
+  await page.locator('#team-demo .gdetail .btn--signal').click();
+  await expect(page.locator('#team-demo .gdetail .btn--signal')).toHaveText('Approved by a person. Sent.');
+  await page.locator('#team-demo .demo-controls .btn').click();
+  await expect(page.locator('#team-demo .gdetail .btn--signal')).toHaveText('Approve and send');
+  await ctx.close();
 });

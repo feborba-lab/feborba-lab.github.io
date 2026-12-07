@@ -95,6 +95,11 @@ export const en = {
   'demo.triage.lead':
     'Tickets sorted into queues by a model, measured against labels a person gave. Move the confidence line and see what it costs: tokens, wrong queues, urgent tickets missed, and the team\'s minutes. Then try the cascade, where the larger model only reads what the small one is unsure of.',
   'tab.triage': 'Triage',
+  'demo.team.title':
+    'Agents working as a team',
+  'demo.team.lead':
+    'A planner splits a renewal offer into tasks. Smaller models do the parts in parallel, reusing the analyst, the policy search and the formula engine from earlier sheets. A reviewer checks the draft with code and sends it back once. A person approves before anything leaves.',
+  'tab.team': 'Agent team',
   'demo.documents.title':
     'Reading documents into data',
   'demo.documents.lead':
@@ -256,6 +261,11 @@ export const pt: Record<Key, string> = {
   'demo.triage.lead':
     'Chamados separados em filas por um modelo, medidos contra os rótulos de uma pessoa. Mova a linha de confiança e veja o custo: tokens, filas erradas, urgentes perdidos e os minutos da equipe. Depois teste a cascata, em que o modelo maior só lê o que o pequeno não tem certeza.',
   'tab.triage': 'Triagem',
+  'demo.team.title':
+    'Agentes trabalhando em equipe',
+  'demo.team.lead':
+    'Um planejador divide uma proposta de renovação em tarefas. Modelos menores fazem as partes em paralelo, usando o analista, a busca nas políticas e o motor de fórmulas das pranchas anteriores. Um revisor confere o rascunho com código e devolve uma vez. Uma pessoa aprova antes de qualquer coisa sair.',
+  'tab.team': 'Time de agentes',
   'demo.documents.title':
     'Lendo documentos e transformando em dados',
   'demo.documents.lead':
