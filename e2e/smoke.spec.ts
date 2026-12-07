@@ -91,7 +91,7 @@ test('injection: switching every defense off lets the attack through', async ({ 
 
 test('evals: the daily cap refuses spending before it is crossed', async ({ page }) => {
   await page.goto('/#demo-evals');
-  await expect(page.locator('.evals tbody tr')).toHaveCount(7);
+  await expect(page.locator('.evals tbody tr')).toHaveCount(11);
   for (let i = 0; i < 6; i++) await page.locator('#evals-demo .btn--signal').click();
   await expect(page.locator('#evals-demo [aria-live]')).toContainText('Refused');
 });
@@ -99,7 +99,7 @@ test('evals: the daily cap refuses spending before it is crossed', async ({ page
 test('skill engineering: routing, versions and the formula engine', async ({ page }) => {
   await page.goto('/#demo-skills');
   await page.locator('#skill-task').fill('Quantos pedidos atrasaram no mês passado, por região?');
-  await expect(page.locator('.route li.is-chosen code')).toHaveText('sql-analyst');
+  await expect(page.locator('#skills-demo .route li.is-chosen code')).toHaveText('sql-analyst');
   await page.locator('#skills-demo [role=tab]', { hasText: 'Skill v3' }).click();
   await expect(page.locator('.matrix td.is-fail')).toHaveCount(0);
   await page.locator('#skills-demo [role=tab]', { hasText: 'No skill' }).click();
@@ -121,7 +121,7 @@ test('documents: a reviewer correcting the CNPJ posts the invoice', async ({ pag
 
 test('tabs: one sheet at a time, reachable by tab, link and keyboard', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#tabs [role="tab"]')).toHaveCount(7);
+  await expect(page.locator('#tabs [role="tab"]')).toHaveCount(11);
   await expect(page.locator('#panel-overview')).toBeVisible();
   await expect(page.locator('#panel-skills')).toBeHidden();
 
@@ -136,8 +136,8 @@ test('tabs: one sheet at a time, reachable by tab, link and keyboard', async ({ 
 
   await page.locator('#tab-documents').focus();
   await page.keyboard.press('ArrowRight');
-  await expect(page.locator('#panel-injection')).toBeVisible();
-  await expect(page.locator('#tab-injection')).toBeFocused();
+  await expect(page.locator('#panel-support')).toBeVisible();
+  await expect(page.locator('#tab-support')).toBeFocused();
 
   await page.goBack();
   await expect(page.locator('#panel-documents')).toBeVisible();
@@ -152,7 +152,7 @@ test('no sheet scrolls sideways on a phone-sized screen', async ({ browser }) =>
   const ctx = await browser.newContext({ viewport: { width: 360, height: 780 }, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   await page.goto('/');
-  for (const id of ['overview', 'enterprise', 'skills', 'documents', 'injection', 'evals', 'about']) {
+  for (const id of ['overview', 'enterprise', 'skills', 'documents', 'support', 'analyst', 'triage', 'team', 'injection', 'evals', 'about']) {
     await page.goto(`/#panel-${id}`);
     await expect(page.locator(`#panel-${id}`)).toBeVisible();
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -163,5 +163,56 @@ test('no sheet scrolls sideways on a phone-sized screen', async ({ browser }) =>
     }
   }
   await expect(page.locator('#hero-drawing .bp--compact')).toHaveCount(1);
+  await ctx.close();
+});
+
+test('support: answers with a citation, hands a legal threat to a person, blocks an invented deadline', async ({ page }) => {
+  await page.goto('/#demo-support');
+  await expect(page.locator('#support-demo .rag__verdict').first()).toHaveText('Answers, citing the policy');
+  await expect(page.locator('#support-demo .rag__reply sup')).toHaveText('[1]');
+  await page.locator('#support-q').fill('Vou no Procon se não trocarem');
+  await expect(page.locator('#support-demo .rag .rag__verdict')).toHaveText('Goes to a person, by rule');
+  await page.locator('#support-q').fill('Qual a senha do wifi?');
+  await expect(page.locator('#support-demo .rag .rag__verdict')).toContainText('do not cover it');
+  await expect(page.locator('#support-demo .rag__claims mark.is-bad')).toHaveText('30 dias');
+  await expect(page.locator('#support-demo .rag__score')).toHaveText('16/16');
+});
+
+test('analyst: refuses revenue with cancelled orders, retries, and checks the summary', async ({ page }) => {
+  await page.goto('/#demo-analyst');
+  await expect(page.locator('#analyst-demo .qstep.is-bad code').first()).toHaveText('revenue-excludes-cancelled');
+  await expect(page.locator('#analyst-demo .qcode--sql')).toContainText("o.status <> 'cancelado'");
+  await expect(page.locator('#analyst-demo .qtrace .rag__check')).toContainText('every number is in the result');
+  await page.locator('#analyst-demo .chip-btn', { hasText: 'tax id' }).click();
+  await expect(page.locator('#analyst-demo .qstep.is-bad code').first()).toHaveText('personal-data');
+  await page.locator('#analyst-demo .chip-btn', { hasText: 'Delete' }).click();
+  await expect(page.locator('#analyst-demo .qstep.is-bad code')).toHaveText('read-only');
+  await expect(page.locator('#analyst-demo .qcode--sql')).toHaveCount(0);
+});
+
+test('triage: raising the confidence line sends fewer tickets to the wrong queue', async ({ page }) => {
+  await page.goto('/#demo-triage');
+  const wrong = page.locator('#triage-demo .tstats div').nth(2).locator('dt');
+  await expect(wrong).toHaveText('7');
+  await page.locator('#triage-demo .range-row .btn').click();
+  await expect(page.locator('#triage-demo .range__value')).toHaveText('0.80');
+  await expect(wrong).toHaveText('1');
+  await page.locator('#triage-demo .segmented__opt', { hasText: 'Sonnet 5.5' }).first().click();
+  await expect(page.locator('#triage-demo .tstats div').nth(3).locator('dt')).toHaveText('0');
+});
+
+test('team: the reviewer sends the first draft back, and nothing is sent without a person', async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  await page.goto('/#demo-team');
+  await page.locator('#team-demo .gantt__bar.is-fail').click();
+  await expect(page.locator('#team-demo .checks .is-fail')).toHaveCount(4);
+  await page.locator('#team-demo .gantt__bar.is-pass').click();
+  await expect(page.locator('#team-demo .checks .is-fail')).toHaveCount(0);
+  await page.locator('#team-demo .gantt__bar--person').click();
+  await page.locator('#team-demo .gdetail .btn--signal').click();
+  await expect(page.locator('#team-demo .gdetail .btn--signal')).toHaveText('Approved by a person. Sent.');
+  await page.locator('#team-demo .demo-controls .btn').click();
+  await expect(page.locator('#team-demo .gdetail .btn--signal')).toHaveText('Approve and send');
   await ctx.close();
 });

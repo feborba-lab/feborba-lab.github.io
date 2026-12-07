@@ -38,7 +38,7 @@ describe('evaluation panel', () => {
 
   it('grades every recorded run', () => {
     const by = Object.fromEntries(results.map((r) => [r.id, `${r.passed}/${r.total}`]));
-    expect(by).toEqual({ agent: '6/6', 'proposal-v0': '0/6', 'proposal-v3': '6/6', 'skills-without': '1/8', 'skills-with': '8/8', documents: '6/6', injection: '4/4' });
+    expect(by).toEqual({ agent: '6/6', 'proposal-v0': '0/6', 'proposal-v3': '6/6', 'skills-without': '1/8', 'skills-with': '8/8', documents: '6/6', support: '19/19', analyst: '6/6', triage: '39/40', team: '3/3', injection: '4/4' });
   });
 
   it('prices are applied per million tokens', () => {

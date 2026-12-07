@@ -17,6 +17,13 @@ import { versions, skillAt } from '../docgen/versions.ts';
 import { cases as quoteCases } from '../docgen/cases.ts';
 import { evaluateVersion } from '../docgen/checks.ts';
 import { inbox, processInbox } from '../extract/pipeline.ts';
+import { answer, check as checkAnswer, drafts as supportDrafts, runEval as runSupportEval } from '../rag/answer.ts';
+import { corpus } from '../rag/corpus.ts';
+import { questions as analystQuestions } from '../analyst/questions.ts';
+import { checkSummary, execute, validate } from '../analyst/plan.ts';
+import { bestThreshold, evaluate as evaluateTriage, TOKENS as TRIAGE_TOKENS } from '../triage/metrics.ts';
+import { tickets as triageTickets } from '../triage/tickets.ts';
+import { drafts as teamDrafts, gather, review, steps as teamSteps } from '../team/run.ts';
 
 export const tokens = (text: string): number => Math.ceil(text.length / 4);
 
@@ -138,8 +145,68 @@ function documentsCase(): CaseResult {
   return { id: 'documents', sheet: 3, name: bi('Six supplier invoices, routed', 'Seis notas de fornecedor, encaminhadas'), passed: got.filter((o, i) => o === expected[i]).length, total: expected.length, turns: inbox.length, usage, cachedUsage };
 }
 
+const zero = (): Usage => ({ input: 0, output: 0, cacheRead: 0, cacheWrite: 0 });
+
+/** One call per question: instructions cached, the retrieved passages and the question not. */
+function supportCase(): CaseResult {
+  const r = runSupportEval();
+  const blocked = supportDrafts.filter((d) => !checkAnswer(d.sentences).ok).length;
+  const prefix = 700;
+  const usage = zero(), cachedUsage = zero();
+  r.rows.forEach((row, i) => {
+    const hits = answer(row.question).hits;
+    const inp = tokens(row.question) + hits.reduce((a, x) => a + tokens(x.passage.text), 0);
+    usage.input += prefix + inp; usage.output += 90;
+    cachedUsage.input += inp; cachedUsage.output += 90;
+    if (i === 0) cachedUsage.cacheWrite += prefix; else cachedUsage.cacheRead += prefix;
+  });
+  void corpus;
+  return { id: 'support', sheet: 4, name: bi('Support questions, plus invented drafts blocked', 'Perguntas de atendimento, e rascunhos inventados bloqueados'), passed: r.passed + blocked, total: r.total + supportDrafts.length, turns: r.total, usage, cachedUsage };
+}
+
+/** Each plan is one tool call; a refused plan costs a second turn. */
+function analystCase(): CaseResult {
+  const exchanges: Array<{ call: number; result: number }> = [];
+  let passed = 0;
+  for (const q of analystQuestions) {
+    const final = q.plans.at(-1)!;
+    const firstRefused = q.plans.length > 1 ? validate(q.plans[0]!).length > 0 : true;
+    let ok = firstRefused || q.plans.length === 1;
+    if (q.refusal) ok = validate(final).some((v) => v.rule === 'read-only');
+    else ok = ok && validate(final).length === 0 && (!q.summary || checkSummary(q.summary.en, execute(final)).ok);
+    if (ok) passed++;
+    for (const p of q.plans) {
+      const v = validate(p);
+      exchanges.push({ call: tokens(JSON.stringify(p)), result: v.length ? 40 : tokens(JSON.stringify(execute(p))) });
+    }
+  }
+  return { id: 'analyst', sheet: 5, name: bi('Business questions over the orders data', 'Perguntas de negócio sobre os pedidos'), passed, total: analystQuestions.length, turns: exchanges.length + analystQuestions.length, ...loopUsage(900, 40, exchanges) };
+}
+
+/** Haiku at the line that costs the team least; one short call per ticket. */
+function triageCase(): CaseResult {
+  const r = evaluateTriage('haiku', bestThreshold('haiku'));
+  const n = triageTickets.length;
+  const usage: Usage = { input: (TRIAGE_TOKENS.prefix + TRIAGE_TOKENS.message) * n, output: TRIAGE_TOKENS.output * n, cacheRead: 0, cacheWrite: 0 };
+  const cachedUsage: Usage = { input: TRIAGE_TOKENS.message * n, output: TRIAGE_TOKENS.output * n, cacheRead: TRIAGE_TOKENS.prefix * (n - 1), cacheWrite: TRIAGE_TOKENS.prefix };
+  return { id: 'triage', sheet: 6, name: bi('Forty tickets, routed or sent to a person', 'Quarenta chamados, encaminhados ou para uma pessoa'), passed: n - r.misrouted, total: n, turns: n, usage, cachedUsage };
+}
+
+/** Recorded token counts per agent; the checks are the reviewer's. */
+function teamCase(): CaseResult {
+  const f = gather();
+  const first = review(teamDrafts[0]!.en, f).some((x) => !x.ok);
+  const second = review(teamDrafts[1]!.en, f).every((x) => x.ok);
+  const order = teamSteps.every((s) => s.deps.every((d) => s.start >= teamSteps.find((x) => x.id === d)!.end));
+  const usage = zero();
+  for (const s of teamSteps) { usage.input += s.input; usage.output += s.output; }
+  const cachedUsage = { ...usage, input: Math.round(usage.input * 0.6), cacheRead: Math.round(usage.input * 0.4) };
+  const checks = [first, second, order];
+  return { id: 'team', sheet: 7, name: bi('Renewal offer by an agent team', 'Proposta de renovação por um time de agentes'), passed: checks.filter(Boolean).length, total: checks.length, turns: teamSteps.length - 1, usage, cachedUsage };
+}
+
 export function runAll(skillText: string): CaseResult[] {
-  return [agentCase(), proposalCase('v0'), proposalCase('v3'), skillsCase('without', skillText), skillsCase('with', skillText), documentsCase(), injectionCase()];
+  return [agentCase(), proposalCase('v0'), proposalCase('v3'), skillsCase('without', skillText), skillsCase('with', skillText), documentsCase(), supportCase(), analystCase(), triageCase(), teamCase(), injectionCase()];
 }
 
 export const costs = (r: CaseResult): Array<{ label: string; plain: number; cached: number }> =>
