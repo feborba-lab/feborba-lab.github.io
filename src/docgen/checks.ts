@@ -19,7 +19,7 @@ export function produce(v: Version, q: Quote): Output {
 
 export function check(v: Version, q: Quote, out: Output = produce(v, q)): CheckResult[] {
   const { html, computed } = out;
-  const known = new Set(['qty', 'unit_price', 'discount', 'freight', 'tax_rate', 'tons', 'lines', ...v.calc.line.map(([n]) => n), ...v.calc.doc.map(([n]) => n)]);
+  const known = new Set([...Object.keys(q), ...Object.keys(q.lines[0] ?? {}), ...v.calc.line.map(([n]) => n), ...v.calc.doc.map(([n]) => n)]);
   let parseErr = '';
   for (const [name, f] of [...v.calc.line, ...v.calc.doc]) {
     try {
@@ -31,16 +31,22 @@ export function check(v: Version, q: Quote, out: Output = produce(v, q)): CheckR
   const nums = [...computed.lines.map((l) => l.total), ...Object.values(computed.doc)].filter((x): x is number => typeof x === 'number');
   const linesOk = computed.lines.every((l) => typeof l.total === 'number' && l.total >= 0 && l.total <= l.qty * l.unit_price + 0.0051);
 
-  // Reconcile what a reader sees: the printed line totals, tax and freight must add up to the printed total.
-  const rows = [...html.matchAll(/<tr><td>\d+<\/td>[\s\S]*?<\/tr>/g)].map((m) => m[0]);
+  // Reconcile what a reader sees: the printed line totals add up to the products total, the totals block
+  // adds up to the grand total, and the installments add up to it as well.
+  const rows = [...html.matchAll(/<tr><td class="i">\d+<\/td>[\s\S]*?<\/tr>/g)].map((m) => m[0]);
   const shownLine = rows.map((r) => [...r.matchAll(MONEY)].at(-1)?.[0]);
-  const totals = /<table class="totals">([\s\S]*?)<\/table>/.exec(html)?.[1] ?? '';
-  const shownTotals = [...totals.matchAll(MONEY)].map((m) => parseMoney(m[0]));
+  const shown = (k: string): number | null => {
+    const m = new RegExp(`<tr data-k="${k}"[^>]*>[\\s\\S]*?(R\\$ -?[\\d.]+,\\d{2})`).exec(html);
+    return m ? parseMoney(m[1]!) : null;
+  };
+  const planned = [...(/<table class="plan">([\s\S]*?)<\/table>/.exec(html)?.[1] ?? '').matchAll(MONEY)].map((m) => parseMoney(m[0]));
   let reconciles = false;
-  if (shownLine.every(Boolean) && shownTotals.length >= 4) {
-    const [subtotal, tax, freight, total] = shownTotals as [number, number, number, number];
+  const [subtotal, ipi, freight, finance, total] = ['subtotal', 'ipi', 'freight', 'finance', 'total'].map(shown);
+  if (shownLine.length && shownLine.every(Boolean) && [subtotal, ipi, freight, finance, total].every((x) => x !== null) && planned.length >= 2) {
+    const n = Number(q.installments) || 1;
     const sumLines = shownLine.reduce((s, x) => s + parseMoney(x!), 0);
-    reconciles = Math.abs(sumLines - subtotal) < 0.005 && Math.abs(subtotal + tax + freight - total) < 0.005;
+    const near = (a: number, b: number): boolean => Math.abs(a - b) < 0.005;
+    reconciles = near(sumLines, subtotal!) && near(subtotal! + ipi! + freight! + finance!, total!) && near(planned[0]! * (n - 1) + planned[1]!, total!);
   }
 
   const moneyCells = [...html.matchAll(/<td class="n">([^<]*)<\/td>/g)].map((m) => m[1]!).filter((t) => !/^\d+(?:\.\d{3})*$/.test(t) && !t.endsWith('%'));

@@ -58,8 +58,13 @@ export function render(tpl: string, scope: Scope): string {
   return out;
 }
 
-export interface Line { sku: string; description: string; qty: number; unit_price: number; discount: number }
-export interface Quote { id: string; client: string; lines: Line[]; freight: number; tax_rate: number; tons: number }
+export interface Line { sku: string; description: string; qty: number; unit_price: number; discount: number; ipi: number; cost: number }
+export interface Quote {
+  id: string; client: string; city: string; date: string; seller: string;
+  lines: Line[];
+  freight_mode: 'CIF' | 'FOB'; freight_per_ton: number; min_freight: number; tons: number;
+  installments: number; monthly_rate: number;
+}
 export interface Calc { line: Array<[string, string]>; doc: Array<[string, string]> }
 
 export interface Computed { lines: Array<Line & Record<string, unknown>>; doc: Record<string, unknown>; error: string | null }

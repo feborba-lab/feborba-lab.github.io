@@ -80,7 +80,7 @@ test('skills: the run with the skill passes every check, the run without it does
   await page.locator('.skills__col--with .btn').click();
   await expect(page.locator('.skills__col--with .checks .is-fail')).toHaveCount(0);
   await expect(page.locator('.skills__col--with .checks .is-pass')).toHaveCount(8);
-  await expect(page.locator('.skills__col--without .checks .is-fail')).toHaveCount(7);
+  await expect(page.locator('.skills__col--without .checks .is-fail')).toHaveCount(8);
   await ctx.close();
 });
 
