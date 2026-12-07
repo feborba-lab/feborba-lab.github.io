@@ -19,8 +19,8 @@ const T = {
   tasks: bi('Tasks and what each waits for', 'Tarefas e do que cada uma depende'),
   cap: bi('cap', 'teto'),
   note: bi(
-    'Plans and drafts are recorded model output. The queries, the policy search, the price formulas and every reviewer check run here, on the data of sheets 04 and 05.',
-    'Planos e rascunhos são saída gravada do modelo. As consultas, a busca na política, as fórmulas de preço e cada conferência do revisor rodam aqui, com os dados das pranchas 04 e 05.',
+    'Plans and drafts are recorded model output. The queries, the policy search, the price formulas and every reviewer check run here, on the data of systems 04 and 05.',
+    'Planos e rascunhos são saída gravada do modelo. As consultas, a busca na política, as fórmulas de preço e cada conferência do revisor rodam aqui, com os dados dos sistemas 04 e 05.',
   ),
 };
 
