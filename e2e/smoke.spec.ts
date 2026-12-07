@@ -99,7 +99,7 @@ test('evals: the daily cap refuses spending before it is crossed', async ({ page
 test('skill engineering: routing, versions and the formula engine', async ({ page }) => {
   await page.goto('/#demo-skills');
   await page.locator('#skill-task').fill('Quantos pedidos atrasaram no mês passado, por região?');
-  await expect(page.locator('.route li.is-chosen code')).toHaveText('sql-analyst');
+  await expect(page.locator('#skills-demo .route li.is-chosen code')).toHaveText('sql-analyst');
   await page.locator('#skills-demo [role=tab]', { hasText: 'Skill v3' }).click();
   await expect(page.locator('.matrix td.is-fail')).toHaveCount(0);
   await page.locator('#skills-demo [role=tab]', { hasText: 'No skill' }).click();
@@ -121,7 +121,7 @@ test('documents: a reviewer correcting the CNPJ posts the invoice', async ({ pag
 
 test('tabs: one sheet at a time, reachable by tab, link and keyboard', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#tabs [role="tab"]')).toHaveCount(7);
+  await expect(page.locator('#tabs [role="tab"]')).toHaveCount(8);
   await expect(page.locator('#panel-overview')).toBeVisible();
   await expect(page.locator('#panel-skills')).toBeHidden();
 
@@ -136,8 +136,8 @@ test('tabs: one sheet at a time, reachable by tab, link and keyboard', async ({ 
 
   await page.locator('#tab-documents').focus();
   await page.keyboard.press('ArrowRight');
-  await expect(page.locator('#panel-injection')).toBeVisible();
-  await expect(page.locator('#tab-injection')).toBeFocused();
+  await expect(page.locator('#panel-support')).toBeVisible();
+  await expect(page.locator('#tab-support')).toBeFocused();
 
   await page.goBack();
   await expect(page.locator('#panel-documents')).toBeVisible();
@@ -152,7 +152,7 @@ test('no sheet scrolls sideways on a phone-sized screen', async ({ browser }) =>
   const ctx = await browser.newContext({ viewport: { width: 360, height: 780 }, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   await page.goto('/');
-  for (const id of ['overview', 'enterprise', 'skills', 'documents', 'injection', 'evals', 'about']) {
+  for (const id of ['overview', 'enterprise', 'skills', 'documents', 'support', 'injection', 'evals', 'about']) {
     await page.goto(`/#panel-${id}`);
     await expect(page.locator(`#panel-${id}`)).toBeVisible();
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -164,4 +164,16 @@ test('no sheet scrolls sideways on a phone-sized screen', async ({ browser }) =>
   }
   await expect(page.locator('#hero-drawing .bp--compact')).toHaveCount(1);
   await ctx.close();
+});
+
+test('support: answers with a citation, hands a legal threat to a person, blocks an invented deadline', async ({ page }) => {
+  await page.goto('/#demo-support');
+  await expect(page.locator('#support-demo .rag__verdict').first()).toHaveText('Answers, citing the policy');
+  await expect(page.locator('#support-demo .rag__reply sup')).toHaveText('[1]');
+  await page.locator('#support-q').fill('Vou no Procon se não trocarem');
+  await expect(page.locator('#support-demo .rag .rag__verdict')).toHaveText('Goes to a person, by rule');
+  await page.locator('#support-q').fill('Qual a senha do wifi?');
+  await expect(page.locator('#support-demo .rag .rag__verdict')).toContainText('do not cover it');
+  await expect(page.locator('#support-demo .rag__claims mark.is-bad')).toHaveText('30 dias');
+  await expect(page.locator('#support-demo .rag__score')).toHaveText('16/16');
 });

@@ -488,3 +488,29 @@ p { margin: 0; }
 .xfix__row .btn--small { margin-left: 0; white-space: nowrap; }
 .xfields small.conf__n { color: var(--ink-faint); }
 [hidden] { display: none !important; }
+
+/* ---------- sheet 04: support answers ---------- */
+.rag { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.5rem; }
+@media (max-width: 860px) { .rag { grid-template-columns: minmax(0, 1fr); } }
+.rag__verdict { font-family: var(--font-drawing); font-size: var(--step-1); margin-bottom: 1rem; }
+.rag__verdict.is-ok { color: var(--signal); }
+.rag__verdict.is-hand { color: var(--ink); }
+.rag__verdict.is-bad { color: var(--redline); }
+.rag__reply { padding: 1rem; border: var(--line); border-left: 3px solid var(--signal); background: var(--paper-deep); display: grid; gap: 0.6rem; }
+.rag__reply sup { color: var(--signal); font: 500 0.75rem 'JetBrains Mono', monospace; }
+.rag__check { font-size: var(--step--1); color: var(--signal); }
+.rag__ticket { margin: 0; font: 400 0.75rem/1.6 'JetBrains Mono', monospace; color: var(--ink-dim); white-space: pre-wrap; overflow-wrap: anywhere; }
+mark.fact { background: none; color: var(--signal); border-bottom: 1px solid var(--signal); }
+mark.fact.is-bad { color: var(--redline); border-bottom-color: var(--redline); background: rgb(255 138 122 / 0.1); }
+.rag__claims { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.rag__claims li { padding: 0.7rem 0.9rem; border: var(--line); }
+.rag__claims li.is-bad { border-color: var(--redline); }
+.rag__claims small { display: block; margin-top: 0.3rem; color: var(--redline); font-size: var(--step--1); }
+.rag__draft { display: grid; gap: 0.9rem; }
+.rag__source { padding: 0.7rem 0.9rem; background: var(--paper-deep); border: var(--line); color: var(--ink-dim); font-size: var(--step--1); }
+.rag__score { font-family: var(--font-drawing); font-size: var(--step-2); color: var(--signal); }
+.rag__eval { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; font-size: var(--step--1); }
+.rag__eval li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1rem; padding: 0.55rem 0; border-bottom: var(--line); }
+.rag__eval code { font: 400 0.75rem 'JetBrains Mono', monospace; color: var(--signal); }
+.rag__eval li.is-fail code { color: var(--redline); }
+@media (max-width: 560px) { .rag__eval li { grid-template-columns: minmax(0, 1fr); } }

@@ -80,6 +80,11 @@ export const en = {
   'sys.open': 'Open the sheet',
   'demo.sheet': 'Sheet',
   'demo.noscript': 'This sheet runs in your browser and needs JavaScript.',
+  'demo.support.title':
+    'Answers with a cited source',
+  'demo.support.lead':
+    'A help desk that answers only from the company\'s own policies. Retrieval finds the passages, the reply quotes them with citations, code checks every number against its source, and some messages go to a person whatever the policies say.',
+  'tab.support': 'Support',
   'demo.documents.title':
     'Reading documents into data',
   'demo.documents.lead':
@@ -226,6 +231,11 @@ export const pt: Record<Key, string> = {
   'sys.open': 'Abrir a prancha',
   'demo.sheet': 'Prancha',
   'demo.noscript': 'Esta prancha roda no seu navegador e precisa de JavaScript.',
+  'demo.support.title':
+    'Respostas com fonte citada',
+  'demo.support.lead':
+    'Um atendimento que só responde com as políticas da própria empresa. A busca encontra os trechos, a resposta os cita, o código confere cada número contra a fonte, e algumas mensagens vão para uma pessoa, diga a política o que disser.',
+  'tab.support': 'Atendimento',
   'demo.documents.title':
     'Lendo documentos e transformando em dados',
   'demo.documents.lead':

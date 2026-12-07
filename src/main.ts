@@ -18,6 +18,7 @@ import { mountSkillEng } from './demos/skilleng.ts';
 import { mountInjection } from './demos/injection.ts';
 import { mountEvals } from './demos/evals.ts';
 import { mountDocuments } from './demos/documents.ts';
+import { mountSupport } from './demos/support.ts';
 
 const STORAGE_KEY = 'lang';
 
@@ -162,7 +163,7 @@ const mapRoot = document.getElementById('map-demo');
 if (mapRoot) demoRenders.push(mountMap(mapRoot, () => lang));
 const agentRoot = document.getElementById('agent-demo');
 if (agentRoot) demoRenders.push(mountAgent(agentRoot, () => lang));
-for (const [id, mount] of [['skills-demo', mountSkillEng], ['documents-demo', mountDocuments], ['injection-demo', mountInjection], ['evals-demo', mountEvals]] as const) {
+for (const [id, mount] of [['skills-demo', mountSkillEng], ['documents-demo', mountDocuments], ['support-demo', mountSupport], ['injection-demo', mountInjection], ['evals-demo', mountEvals]] as const) {
   const el = document.getElementById(id);
   if (el) demoRenders.push(mount(el, () => lang));
 }
