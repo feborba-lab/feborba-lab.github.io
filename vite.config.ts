@@ -2,6 +2,7 @@
 import { defineConfig, type Plugin } from 'vite';
 import { renderHeroDrawing } from './src/blueprint/render.ts';
 import { renderSystems } from './src/sections/systems.ts';
+import { renderTabs } from './src/sections/tabs.ts';
 import { en } from './src/content/i18n.ts';
 
 /**
@@ -16,6 +17,7 @@ function prerender(): Plugin {
       return html
         .replace('<!--hero-drawing-->', renderHeroDrawing('en', en['hero.drawing.caption']))
         .replace('<!--systems-->', renderSystems('en'))
+        .replace('<!--tabs-->', renderTabs('en', 'overview'))
         .replace('<!--revision-->', new Date().toISOString().slice(0, 10));
     },
   };

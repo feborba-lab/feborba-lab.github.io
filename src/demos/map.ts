@@ -55,26 +55,41 @@ const modules: Array<{ name: Bi; holds: Bi; talks: string }> = [
   { name: bi('Fields', 'Campos'), holds: bi('custom data and JavaScript-style formulas', 'dados próprios e fórmulas'), talks: 'every module' },
 ];
 
-function diagram(): SVGSVGElement {
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('viewBox', '0 0 1000 230');
-  svg.setAttribute('class', 'bp flow');
-  svg.setAttribute('aria-hidden', 'true');
-  const st = [
-    { id: 'crm', x: 20, label: 'CRM · deal.won' },
-    { id: 'queue', x: 260, label: 'Queue' },
-    { id: 'worker', x: 500, label: 'Worker' },
-    { id: 'erp', x: 740, label: 'ERP' },
-  ];
+const marker = (id: string): string =>
+  `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="bp-arrow" d="M0 0 L10 5 L0 10 z"/></marker></defs>`;
+
+const stations = [
+  { id: 'crm', label: 'CRM · deal.won' },
+  { id: 'queue', label: 'Queue' },
+  { id: 'worker', label: 'Worker' },
+  { id: 'erp', label: 'ERP' },
+];
+
+/** Left to right, for wide screens. */
+function wideDiagram(): string {
   let html = '';
-  for (let i = 0; i < st.length - 1; i++) html += `<path class="bp-route bp-route-event" d="M${st[i]!.x + 220} 70 H${st[i + 1]!.x}" marker-end="url(#flow-arrow)"/>`;
-  html += `<path class="bp-route" d="M370 106 V170" stroke-dasharray="4 4" marker-end="url(#flow-arrow)"/>`;
-  html += st.map((s) => `<g class="bp-box" data-st="${s.id}"><rect x="${s.x}" y="34" width="220" height="72"/><text class="bp-label" x="${s.x + 110}" y="78" text-anchor="middle">${s.label}</text></g>`).join('');
+  for (let i = 0; i < 3; i++) html += `<path class="bp-route bp-route-event" d="M${20 + i * 240 + 220} 70 H${20 + (i + 1) * 240}" marker-end="url(#flow-arrow-w)"/>`;
+  html += `<path class="bp-route" d="M370 106 V170" stroke-dasharray="4 4" marker-end="url(#flow-arrow-w)"/>`;
+  html += stations.map((s, i) => `<g class="bp-box" data-st="${s.id}"><rect x="${20 + i * 240}" y="34" width="220" height="72"/><text class="bp-label" x="${130 + i * 240}" y="78" text-anchor="middle">${s.label}</text></g>`).join('');
   html += `<g class="bp-box bp-queue" data-st="dlq"><rect x="260" y="170" width="220" height="52"/><text class="bp-label" x="370" y="203" text-anchor="middle">Dead-letter queue</text></g>`;
-  html += `<defs><marker id="flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="bp-arrow" d="M0 0 L10 5 L0 10 z"/></marker></defs>`;
-  svg.innerHTML = html;
-  return svg;
+  return `<svg class="bp flow flow--wide" viewBox="0 0 1000 230" aria-hidden="true">${html}${marker('flow-arrow-w')}</svg>`;
+}
+
+/** Top to bottom, so it fits a phone without scrolling sideways. */
+function tallDiagram(): string {
+  let html = '';
+  for (let i = 0; i < 3; i++) html += `<path class="bp-route bp-route-event" d="M125 ${10 + i * 96 + 64} V${10 + (i + 1) * 96}" marker-end="url(#flow-arrow-t)"/>`;
+  html += `<path class="bp-route" d="M230 138 H272" stroke-dasharray="4 4" marker-end="url(#flow-arrow-t)"/>`;
+  html += stations.map((s, i) => `<g class="bp-box" data-st="${s.id}"><rect x="20" y="${10 + i * 96}" width="210" height="64"/><text class="bp-label" x="125" y="${50 + i * 96}" text-anchor="middle">${s.label}</text></g>`).join('');
+  html += `<g class="bp-box bp-queue" data-st="dlq"><rect x="272" y="96" width="128" height="84"/><text class="bp-label" x="336" y="132" text-anchor="middle">Dead-letter</text><text class="bp-label" x="336" y="160" text-anchor="middle">queue</text></g>`;
+  return `<svg class="bp flow flow--tall" viewBox="0 0 420 390" aria-hidden="true">${html}${marker('flow-arrow-t')}</svg>`;
+}
+
+function diagram(): HTMLElement {
+  const wrap = document.createElement('div');
+  wrap.className = 'flow-wrap';
+  wrap.innerHTML = wideDiagram() + tallDiagram();
+  return wrap;
 }
 
 export function mountMap(root: HTMLElement, getLang: () => Lang): () => void {
@@ -147,7 +162,7 @@ export function mountMap(root: HTMLElement, getLang: () => Lang): () => void {
 
   root.replaceChildren(
     h('div', { class: 'demo-controls' }, h('div', {}, legend, radios), runBtn),
-    h('div', { class: 'flow-wrap' }, svg),
+    svg,
     h('div', { class: 'demo-split' }, log, summary),
     modulesTitle,
     moduleList,

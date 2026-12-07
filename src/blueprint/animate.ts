@@ -1,4 +1,4 @@
-import { routes, type Route } from './model.ts';
+import { wide, compact, type Route } from './model.ts';
 
 const sleep = (ms: number, signal: AbortSignal): Promise<void> =>
   new Promise((resolve, reject) => {
@@ -50,6 +50,7 @@ export interface StepTexts { s1: string; s2: string; s3: string; s4: string }
 export async function runStory(svg: SVGSVGElement, status: HTMLElement, texts: () => StepTexts, signal: AbortSignal): Promise<void> {
   const agentDot = svg.querySelector<SVGCircleElement>('.bp-pulse-agent');
   const eventDot = svg.querySelector<SVGCircleElement>('.bp-pulse-event');
+  const routes = (svg.classList.contains('bp--compact') ? compact : wide).routes;
   const agentRoute = routes.find((r) => r.kind === 'agent');
   const eventRoutes = routes.filter((r) => r.kind === 'event');
   if (!agentDot || !eventDot || !agentRoute || eventRoutes.length !== 2) return;

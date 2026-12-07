@@ -1,22 +1,26 @@
 import { describe, expect, it } from 'vitest';
-import { VIEW, boxes, byId, inside, modules, overlaps, routes } from '../src/blueprint/model.ts';
+import { byIdIn, compact, inside, modules, overlaps, wide } from '../src/blueprint/model.ts';
 import { pointAt } from '../src/blueprint/animate.ts';
 import { renderHeroDrawing } from '../src/blueprint/render.ts';
 
-const outer = boxes.filter((b) => b.kind !== 'module');
+describe.each([['wide', wide], ['compact', compact]] as const)('hero drawing geometry, %s layout', (_name, layout) => {
+  const { view, boxes: all, routes: lines } = layout;
+  const outer = all.filter((b) => b.kind !== 'module');
+  const mods = all.filter((b) => b.kind === 'module');
+  const find = (id: string) => byIdIn(layout, id);
 
-describe('hero drawing geometry', () => {
   it('keeps every box inside the sheet', () => {
-    for (const b of boxes) {
-      expect(b.x >= 0 && b.y >= 0 && b.x + b.w <= VIEW.w && b.y + b.h <= VIEW.h, b.id).toBe(true);
+    for (const b of all) {
+      expect(b.x >= 0 && b.y >= 0 && b.x + b.w <= view.w && b.y + b.h <= view.h, b.id).toBe(true);
     }
   });
 
   it('places the modules inside the CRM without touching each other', () => {
-    const crm = byId('crm');
-    for (const m of modules) expect(inside(m, crm), m.id).toBe(true);
-    for (let i = 0; i < modules.length; i++)
-      for (let j = i + 1; j < modules.length; j++) expect(overlaps(modules[i]!, modules[j]!)).toBe(false);
+    const crm = find('crm');
+    expect(mods.length).toBe(modules.length);
+    for (const m of mods) expect(inside(m, crm), m.id).toBe(true);
+    for (let i = 0; i < mods.length; i++)
+      for (let j = i + 1; j < mods.length; j++) expect(overlaps(mods[i]!, mods[j]!)).toBe(false);
   });
 
   it('keeps the outer systems apart', () => {
@@ -26,9 +30,11 @@ describe('hero drawing geometry', () => {
   });
 
   it('draws routes only between boxes that exist, with straight segments', () => {
-    for (const r of routes) {
-      expect(() => byId(r.from)).not.toThrow();
-      expect(() => byId(r.to)).not.toThrow();
+    expect(lines.filter((r) => r.kind === 'agent').length).toBe(1);
+    expect(lines.filter((r) => r.kind === 'event').length).toBe(2);
+    for (const r of lines) {
+      expect(() => find(r.from)).not.toThrow();
+      expect(() => find(r.to)).not.toThrow();
       for (let i = 1; i < r.points.length; i++) {
         const [a, b] = [r.points[i - 1]!, r.points[i]!];
         expect(a[0] === b[0] || a[1] === b[1], `${r.from}→${r.to} segment ${i}`).toBe(true);
@@ -37,7 +43,7 @@ describe('hero drawing geometry', () => {
   });
 
   it('routes never cut through a box they do not connect', () => {
-    for (const r of routes) {
+    for (const r of lines) {
       for (const b of outer) {
         if (b.id === r.from || b.id === r.to || b.id === 'queue') continue;
         for (let i = 1; i < r.points.length; i++) {
@@ -49,7 +55,9 @@ describe('hero drawing geometry', () => {
       }
     }
   });
+});
 
+describe('hero drawing', () => {
   it('walks a polyline end to end', () => {
     const pts = [[0, 0], [10, 0], [10, 10]] as const;
     expect(pointAt(pts, 0)).toEqual([0, 0]);
@@ -60,5 +68,15 @@ describe('hero drawing geometry', () => {
   it('renders both languages and escapes text', () => {
     expect(renderHeroDrawing('en', 'a < b')).toContain('a &lt; b');
     expect(renderHeroDrawing('pt', 'x')).toContain('Negócios');
+  });
+});
+
+describe('two drawings, one page', () => {
+  it('ships both layouts with ids that do not collide', () => {
+    const html = renderHeroDrawing('en', 'x');
+    expect(html).toContain('bp--wide');
+    expect(html).toContain('bp--compact');
+    const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 });

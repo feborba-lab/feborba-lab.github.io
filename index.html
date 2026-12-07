@@ -39,19 +39,19 @@
 <body>
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
+  <div class="chrome">
   <header class="top">
     <a class="top__name" href="#main">Fernando Borba</a>
-    <nav class="top__nav" aria-label="Primary">
-      <a href="#systems" data-i18n="nav.systems">Systems</a>
-      <a href="#experience" data-i18n="nav.experience">Experience</a>
-      <a href="#contact" data-i18n="nav.contact">Contact</a>
-    </nav>
     <button class="top__lang" type="button" id="lang-toggle" data-i18n-attr="aria-label:nav.lang">
       <span data-i18n="nav.lang.short">PT</span>
     </button>
   </header>
 
+  <nav class="tabs" data-i18n-attr="aria-label:tabs.label" aria-label="Sheets"><div class="tabs__list" role="tablist" id="tabs"><!--tabs--></div></nav>
+  </div>
+
   <main id="main">
+    <div class="panel" id="panel-overview" data-panel="overview" role="tabpanel" aria-labelledby="tab-overview">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__text">
         <p class="hero__name" data-i18n="hero.name">Fernando Borba</p>
@@ -89,8 +89,10 @@
       <p class="section__lead" data-i18n="sys.lead">Nine systems, each a different job AI does in a company, and the safety and measurement around all of them.</p>
       <ol class="sheets" id="systems-list"><!--systems--></ol>
     </section>
+    </div>
 
 
+    <div class="panel" id="panel-enterprise" data-panel="enterprise" role="tabpanel" aria-labelledby="tab-enterprise">
     <section class="section demo" id="demo-map" aria-labelledby="demo-map-title">
       <p class="demo__no"><span data-i18n="demo.sheet">Sheet</span> 01 · A</p>
       <h2 id="demo-map-title" data-i18n="demo.map.title">CRM and integrations map</h2>
@@ -104,35 +106,45 @@
       <p class="section__lead" data-i18n="demo.agent.lead">A consultant asks for a pipeline in plain language. The agent reads the account, plans, and calls tools on an MCP server modelled on the Ploomes connector I use every day. Writes wait for your approval. One call fails on purpose, so you can see how the server explains the error and how the agent recovers.</p>
       <div class="demo__stage" id="agent-demo"><noscript><p class="demo-note" data-i18n="demo.noscript">This sheet runs in your browser and needs JavaScript.</p></noscript></div>
     </section>
+    </div>
 
+    <div class="panel" id="panel-skills" data-panel="skills" role="tabpanel" aria-labelledby="tab-skills">
     <section class="section demo" id="demo-skills" aria-labelledby="demo-skills-title">
       <p class="demo__no"><span data-i18n="demo.sheet">Sheet</span> 02</p>
       <h2 id="demo-skills-title" data-i18n="demo.skills.title">Skill engineering</h2>
       <p class="section__lead" data-i18n="demo.skills.lead">A skill is a file of rules a model reads when a task calls for it. Writing one well is engineering: it has to be found by its description, it has to fix measured failures, and it has to keep passing as it grows. This sheet shows all three, on a task I know from real projects.</p>
       <div class="demo__stage" id="skills-demo"><noscript><p class="demo-note" data-i18n="demo.noscript">This sheet runs in your browser and needs JavaScript.</p></noscript></div>
     </section>
+    </div>
 
+    <div class="panel" id="panel-documents" data-panel="documents" role="tabpanel" aria-labelledby="tab-documents">
     <section class="section demo" id="demo-documents" aria-labelledby="demo-documents-title">
       <p class="demo__no"><span data-i18n="demo.sheet">Sheet</span> 03</p>
       <h2 id="demo-documents-title" data-i18n="demo.documents.title">Reading documents into data</h2>
       <p class="section__lead" data-i18n="demo.documents.lead">The model reads; code decides. Each value the model extracts carries the position it read it from, so a made-up value is caught by code, not by hope. Pick an invoice, hover a field to see where it came from, and correct what a reviewer would.</p>
       <div class="demo__stage" id="documents-demo"><noscript><p class="demo-note" data-i18n="demo.noscript">This sheet runs in your browser and needs JavaScript.</p></noscript></div>
     </section>
+    </div>
 
+    <div class="panel" id="panel-injection" data-panel="injection" role="tabpanel" aria-labelledby="tab-injection">
     <section class="section demo" id="demo-injection" aria-labelledby="demo-injection-title">
       <p class="demo__no"><span data-i18n="demo.sheet">Sheet</span> 08</p>
       <h2 id="demo-injection-title" data-i18n="demo.injection.title">Prompt injection lab</h2>
       <p class="section__lead" data-i18n="demo.injection.lead">An agent that reads customer email can be told what to do by whoever writes the email. Edit the email, switch defenses off one at a time, and see which layer stops each attempt.</p>
       <div class="demo__stage" id="injection-demo"><noscript><p class="demo-note" data-i18n="demo.noscript">This sheet runs in your browser and needs JavaScript.</p></noscript></div>
     </section>
+    </div>
 
+    <div class="panel" id="panel-evals" data-panel="evals" role="tabpanel" aria-labelledby="tab-evals">
     <section class="section demo" id="demo-evals" aria-labelledby="demo-evals-title">
       <p class="demo__no"><span data-i18n="demo.sheet">Sheet</span> 09</p>
       <h2 id="demo-evals-title" data-i18n="demo.evals.title">Evaluation and cost panel</h2>
       <p class="section__lead" data-i18n="demo.evals.lead">Every run on this page, graded and priced. The same checks run in CI on every change, so a regression fails the build before it reaches the site.</p>
       <div class="demo__stage" id="evals-demo"><noscript><p class="demo-note" data-i18n="demo.noscript">This sheet runs in your browser and needs JavaScript.</p></noscript></div>
     </section>
+    </div>
 
+    <div class="panel" id="panel-about" data-panel="about" role="tabpanel" aria-labelledby="tab-about">
     <section class="section" id="experience" aria-labelledby="exp-title">
       <h2 id="exp-title" data-i18n="exp.title">Where the experience comes from</h2>
       <div class="roles">
@@ -189,6 +201,7 @@
       </dl>
       <p class="toast" id="toast" role="status" aria-live="polite"></p>
     </section>
+    </div>
   </main>
 
   <footer class="foot">
