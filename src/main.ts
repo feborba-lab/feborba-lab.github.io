@@ -13,6 +13,9 @@ import { runStory } from './blueprint/animate.ts';
 import { renderSystems } from './sections/systems.ts';
 import { mountMap } from './demos/map.ts';
 import { mountAgent } from './demos/agent.ts';
+import { mountSkills } from './demos/skills.ts';
+import { mountInjection } from './demos/injection.ts';
+import { mountEvals } from './demos/evals.ts';
 
 const STORAGE_KEY = 'lang';
 
@@ -104,6 +107,10 @@ const mapRoot = document.getElementById('map-demo');
 if (mapRoot) demoRenders.push(mountMap(mapRoot, () => lang));
 const agentRoot = document.getElementById('agent-demo');
 if (agentRoot) demoRenders.push(mountAgent(agentRoot, () => lang));
+for (const [id, mount] of [['skills-demo', mountSkills], ['injection-demo', mountInjection], ['evals-demo', mountEvals]] as const) {
+  const el = document.getElementById(id);
+  if (el) demoRenders.push(mount(el, () => lang));
+}
 
 applyLang(lang);
 document.documentElement.classList.add('js');

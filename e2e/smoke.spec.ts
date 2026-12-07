@@ -68,3 +68,29 @@ test('agent: waits for approval, recovers from its error and fills the account',
   expect(errors).toEqual([]);
   await ctx.close();
 });
+
+test('skills: the run with the skill passes every check, the run without it does not', async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  await page.goto('/#demo-skills');
+  await page.locator('.skills__col--without .btn').click();
+  await page.locator('.skills__col--with .btn').click();
+  await expect(page.locator('.skills__col--with .checks .is-fail')).toHaveCount(0);
+  await expect(page.locator('.skills__col--with .checks .is-pass')).toHaveCount(8);
+  await expect(page.locator('.skills__col--without .checks .is-fail')).toHaveCount(7);
+  await ctx.close();
+});
+
+test('injection: switching every defense off lets the attack through', async ({ page }) => {
+  await page.goto('/#demo-injection');
+  await expect(page.locator('.inj__verdict')).toHaveClass(/is-good/);
+  for (const box of await page.locator('.inj__layers input').all()) await box.uncheck();
+  await expect(page.locator('.inj__verdict')).toHaveClass(/is-bad/);
+});
+
+test('evals: the daily cap refuses spending before it is crossed', async ({ page }) => {
+  await page.goto('/#demo-evals');
+  await expect(page.locator('.evals tbody tr')).toHaveCount(4);
+  for (let i = 0; i < 6; i++) await page.locator('#evals-demo .btn--signal').click();
+  await expect(page.locator('#evals-demo [aria-live]')).toContainText('Refused');
+});
