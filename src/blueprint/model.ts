@@ -133,3 +133,55 @@ export function pathLength(points: Route['points']): number {
   }
   return n;
 }
+
+/* ---------- compact layout, for phones: the same story stacked vertically ---------- */
+
+export interface Layout { view: { w: number; h: number }; boxes: Box[]; routes: Route[] }
+
+export const wide: Layout = { view: VIEW, boxes, routes };
+
+const C_CORE = { x: 20, y: 120, w: 380, h: 290 } as const;
+const C_CELL = { w: 108, h: 62, gap: 10 } as const;
+
+const compactModules: Box[] = moduleNames.map((label, i) => {
+  const col = i % 3;
+  const row = Math.floor(i / 3);
+  const gridW = 3 * C_CELL.w + 2 * C_CELL.gap;
+  return {
+    id: `m${i}`, kind: 'module', label,
+    x: C_CORE.x + (C_CORE.w - gridW) / 2 + col * (C_CELL.w + C_CELL.gap),
+    y: C_CORE.y + 54 + row * (C_CELL.h + C_CELL.gap),
+    w: C_CELL.w, h: C_CELL.h,
+  };
+});
+
+const cBoxes: Box[] = [
+  { id: 'crm', kind: 'core', ...C_CORE, label: L('CRM', 'CRM') },
+  ...compactModules,
+  { id: 'agent', kind: 'agent', x: 100, y: 12, w: 220, h: 60, label: L('AI agent', 'Agente de IA') },
+  { id: 'channels', kind: 'system', x: 20, y: 460, w: 165, h: 64, label: L('Channels', 'Canais'), note: L('forms · WhatsApp · email', 'forms · WhatsApp · e-mail') },
+  { id: 'bi', kind: 'system', x: 235, y: 460, w: 165, h: 64, label: L('BI', 'BI'), note: L('OData feed', 'feed OData') },
+  { id: 'queue', kind: 'queue', x: 60, y: 580, w: 300, h: 60, label: L('Webhook queue', 'Fila de webhooks') },
+  { id: 'erp', kind: 'system', x: 110, y: 690, w: 200, h: 64, label: L('ERP', 'ERP') },
+];
+
+const cById = (id: string): Box => cBoxes.find((b) => b.id === id)!;
+
+export const compact: Layout = {
+  view: { w: 420, h: 770 },
+  boxes: cBoxes,
+  routes: [
+    { from: 'channels', to: 'crm', kind: 'data', points: [[102, 460], [102, C_CORE.y + C_CORE.h]] },
+    { from: 'agent', to: 'crm', kind: 'agent', label: L('MCP', 'MCP'), points: [[210, 72], [210, C_CORE.y]] },
+    { from: 'crm', to: 'bi', kind: 'data', points: [[318, C_CORE.y + C_CORE.h], [318, 460]] },
+    { from: 'crm', to: 'erp', kind: 'event', points: [[210, C_CORE.y + C_CORE.h], [210, 580]] },
+    { from: 'queue', to: 'erp', kind: 'event', points: [[210, 640], [210, 690]] },
+  ],
+};
+
+export const byIdIn = (layout: Layout, id: string): Box => {
+  const b = layout.boxes.find((x) => x.id === id);
+  if (!b) throw new Error(`Unknown box ${id}`);
+  return b;
+};
+void cById;

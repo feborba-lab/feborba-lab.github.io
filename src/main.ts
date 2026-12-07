@@ -11,6 +11,7 @@ import { dictionaries, pickLang, t, type Key, type Lang } from './content/i18n.t
 import { renderHeroDrawing } from './blueprint/render.ts';
 import { runStory } from './blueprint/animate.ts';
 import { renderSystems } from './sections/systems.ts';
+import { renderTabs, panelForHash, tabs } from './sections/tabs.ts';
 import { mountMap } from './demos/map.ts';
 import { mountAgent } from './demos/agent.ts';
 import { mountSkillEng } from './demos/skilleng.ts';
@@ -22,6 +23,7 @@ const STORAGE_KEY = 'lang';
 
 let lang: Lang = pickLang(location.search, safeGet(STORAGE_KEY));
 let story: AbortController | null = null;
+let activePanel = panelForHash(location.hash, (id) => document.getElementById(id));
 
 function safeGet(key: string): string | null {
   try { return localStorage.getItem(key); } catch { return null; }
@@ -50,15 +52,66 @@ function applyLang(next: Lang): void {
   if (list) list.innerHTML = renderSystems(next);
 
   for (const r of demoRenders) r();
+  renderChrome();
   startStory();
 }
+
+/* ---------- sheets as tabs ---------- */
+
+const tabList = document.getElementById('tabs');
+
+function renderChrome(): void {
+  if (tabList) tabList.innerHTML = renderTabs(lang, activePanel);
+  tabs.forEach((tab, i) => {
+    const panel = document.getElementById(`panel-${tab.id}`);
+    if (!panel) return;
+    panel.classList.toggle('is-active', tab.id === activePanel);
+    panel.querySelector('.panel__next')?.remove();
+    const next = tabs[i + 1];
+    if (!next) return;
+    const p = document.createElement('p');
+    p.className = 'panel__next';
+    const a = document.createElement('a');
+    a.href = `#panel-${next.id}`;
+    a.className = 'btn';
+    a.textContent = `${t(lang, 'tab.next')}: ${next.no ? `${next.no} ` : ''}${t(lang, next.label)}`;
+    p.append(a);
+    panel.append(p);
+  });
+}
+
+/** Shows the panel the hash points at, then scrolls to the target inside it, or to the top. */
+function route(focusTab = false): void {
+  const next = panelForHash(location.hash, (id) => document.getElementById(id));
+  const changed = next !== activePanel;
+  activePanel = next;
+  renderChrome();
+  const id = decodeURIComponent(location.hash.slice(1));
+  const target = id && !id.startsWith('panel-') ? document.getElementById(id) : null;
+  if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+  else if (changed || id.startsWith('panel-')) window.scrollTo({ top: 0, behavior: 'instant' });
+  if (focusTab) document.getElementById(`tab-${activePanel}`)?.focus();
+  document.getElementById(`tab-${activePanel}`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+
+addEventListener('hashchange', () => route());
+tabList?.addEventListener('keydown', (e) => {
+  const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+  if (!step && e.key !== 'Home' && e.key !== 'End') return;
+  e.preventDefault();
+  const i = tabs.findIndex((tab) => tab.id === activePanel);
+  const j = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (i + step + tabs.length) % tabs.length;
+  history.pushState(null, '', `#panel-${tabs[j]!.id}`);
+  route(true);
+});
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 function startStory(): void {
   story?.abort();
   story = null;
-  const svg = document.querySelector<SVGSVGElement>('#hero-drawing svg');
+  // Two drawings ship (wide and compact); CSS shows one. Animate that one.
+  const svg = [...document.querySelectorAll<SVGSVGElement>('#hero-drawing svg')].find((el) => el.getClientRects().length > 0);
   const status = document.getElementById('bp-status');
   if (!svg || !status || reducedMotion.matches || document.hidden || !drawingVisible) {
     if (status) status.textContent = '';
@@ -80,6 +133,7 @@ if (holder) {
   }).observe(holder);
 }
 document.addEventListener('visibilitychange', startStory);
+matchMedia('(max-width: 760px)').addEventListener('change', startStory);
 reducedMotion.addEventListener('change', startStory);
 
 document.getElementById('lang-toggle')?.addEventListener('click', () => {
@@ -115,3 +169,4 @@ for (const [id, mount] of [['skills-demo', mountSkillEng], ['documents-demo', mo
 
 applyLang(lang);
 document.documentElement.classList.add('js');
+if (location.hash) route();

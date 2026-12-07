@@ -7,7 +7,7 @@ test('opens in English with every section and no console errors', async ({ page 
 
   await page.goto('/');
   await expect(page.locator('h1')).toHaveText('AI Solutions Engineer');
-  await expect(page.locator('#hero-drawing svg')).toBeVisible();
+  await expect(page.locator('#hero-drawing svg:visible')).toHaveCount(1);
   await expect(page.locator('.sheet')).toHaveCount(9);
   for (const id of ['#systems', '#experience', '#contact']) await expect(page.locator(id)).toBeAttached();
   expect(errors).toEqual([]);
@@ -27,7 +27,8 @@ test('works without JavaScript: the build already holds the drawing and the shee
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
   await page.goto('/');
-  await expect(page.locator('#hero-drawing svg')).toBeAttached();
+  await expect(page.locator('#hero-drawing svg').first()).toBeAttached();
+  await expect(page.locator('#demo-evals')).toBeVisible();
   await expect(page.locator('.sheet')).toHaveCount(9);
   await ctx.close();
 });
@@ -116,4 +117,51 @@ test('documents: a reviewer correcting the CNPJ posts the invoice', async ({ pag
   await page.locator('.xfix input').fill('98.765.432/0001-98');
   await page.locator('.xfix .btn').click();
   await expect(page.locator('.inbox__item').nth(1)).toContainText('Posted to the ERP');
+});
+
+test('tabs: one sheet at a time, reachable by tab, link and keyboard', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#tabs [role="tab"]')).toHaveCount(7);
+  await expect(page.locator('#panel-overview')).toBeVisible();
+  await expect(page.locator('#panel-skills')).toBeHidden();
+
+  await page.locator('#tab-skills').click();
+  await expect(page.locator('#panel-skills')).toBeVisible();
+  await expect(page.locator('#panel-overview')).toBeHidden();
+  await expect(page.locator('#tab-skills')).toHaveAttribute('aria-selected', 'true');
+  await expect(page).toHaveURL(/#panel-skills$/);
+
+  await page.locator('#panel-skills .panel__next a').click();
+  await expect(page.locator('#panel-documents')).toBeVisible();
+
+  await page.locator('#tab-documents').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#panel-injection')).toBeVisible();
+  await expect(page.locator('#tab-injection')).toBeFocused();
+
+  await page.goBack();
+  await expect(page.locator('#panel-documents')).toBeVisible();
+
+  await page.locator('#tab-overview').click();
+  await page.locator('#sheet-evals a').click();
+  await expect(page.locator('#demo-evals')).toBeVisible();
+  await expect(page.locator('#tab-evals')).toHaveAttribute('aria-selected', 'true');
+});
+
+test('no sheet scrolls sideways on a phone-sized screen', async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 360, height: 780 }, reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  await page.goto('/');
+  for (const id of ['overview', 'enterprise', 'skills', 'documents', 'injection', 'evals', 'about']) {
+    await page.goto(`/#panel-${id}`);
+    await expect(page.locator(`#panel-${id}`)).toBeVisible();
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(wide, id).toBeLessThanOrEqual(0);
+    for (const svg of await page.locator(`#panel-${id} svg:visible`).all()) {
+      const box = await svg.boundingBox();
+      expect(box && box.x >= 0 && box.x + box.width <= 360, `${id} drawing fits`).toBe(true);
+    }
+  }
+  await expect(page.locator('#hero-drawing .bp--compact')).toHaveCount(1);
+  await ctx.close();
 });
