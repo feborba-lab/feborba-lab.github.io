@@ -109,8 +109,8 @@ export const steps: Step[] = [
   {
     kind: 'say',
     text: bi(
-      'Done, and checked against the account: 6 stages, 2 fields, 1 automation. Formulas recalculate when a deal is saved; the crop field is required from the first stage.',
-      'Pronto, e conferido na conta: 6 etapas, 2 campos, 1 automação. As fórmulas recalculam quando o negócio é salvo; o campo de cultura é obrigatório desde a primeira etapa.',
+      'Done, and checked against the account: 6 stages, 2 fields, 1 automation. The crop field is required from the first stage.',
+      'Pronto, e conferido na conta: 6 etapas, 2 campos, 1 automação. O campo de cultura é obrigatório desde a primeira etapa.',
     ),
   },
 ];

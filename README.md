@@ -23,9 +23,9 @@ npm run build && npm run e2e
 
 ## Roadmap
 
-1. Foundation: blueprint visual, hero, sheet index, experience, contact, CI/CD ← this release
-2. CRM and integrations map; agent operating a CRM through MCP with Ploomes, HubSpot, Salesforce and RD Station adapters
-3. Skills as guardrails, prompt injection lab, evaluation and cost panel
+1. Foundation: blueprint visual, hero, sheet index, experience, contact, CI/CD ✓
+2. CRM and integrations map; agent operating a CRM through MCP with Ploomes, HubSpot, Salesforce and RD Station adapters ✓
+3. Skills as guardrails, prompt injection lab, evaluation and cost panel ✓
 4. Multi-agent team, retrieval with citations, discovery validator
 5. Live mode through a rate-limited Cloudflare Worker
 6. How this site was built
