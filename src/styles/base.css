@@ -1,0 +1,230 @@
+/*
+ * Blueprint. Prussian-blue paper, chalk-white linework, one amber signal for
+ * anything live: data moving, the agent acting, a button that does something.
+ */
+:root {
+  --paper: #0f2d4d;
+  --paper-deep: #0b2340;
+  --grid-minor: rgb(170 205 240 / 0.07);
+  --grid-major: rgb(170 205 240 / 0.14);
+  --ink: #dcebf8;
+  --ink-dim: #9dbbd8;
+  --ink-faint: #5f84a8;
+  --signal: #f2b544;
+  --redline: #ff8a7a;
+
+  --font: 'Barlow', system-ui, sans-serif;
+  --font-drawing: 'Barlow Condensed', 'Barlow', sans-serif;
+
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.6rem;
+  --step-3: 2.25rem;
+  --step-5: clamp(2.75rem, 6vw, 4.75rem);
+
+  --measure: 64ch;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --line: 1px solid rgb(220 235 248 / 0.28);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 400 var(--step-0) / 1.55 var(--font);
+  background-color: var(--paper);
+  /* The drawing paper: 8px minor grid, 64px major grid. */
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size: 64px 64px, 64px 64px, 8px 8px, 8px 8px;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration-color: var(--ink-faint); text-underline-offset: 0.2em; }
+a:hover { text-decoration-color: var(--signal); }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+
+h1, h2, h3 { font-weight: 500; line-height: 1.1; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+
+.skip { position: absolute; left: -999px; top: 0.5rem; background: var(--signal); color: var(--paper-deep); padding: 0.5rem 1rem; z-index: 10; }
+.skip:focus { left: 0.5rem; }
+
+/* ---------- top bar ---------- */
+.top {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; gap: 2rem;
+  padding: 0.85rem var(--gutter);
+  background: rgb(11 35 64 / 0.88);
+  backdrop-filter: blur(6px);
+  border-bottom: var(--line);
+}
+.top__name { font-family: var(--font-drawing); font-size: var(--step-1); font-weight: 500; text-decoration: none; letter-spacing: 0.01em; }
+.top__nav { display: flex; gap: 1.5rem; margin-left: auto; font-size: var(--step--1); }
+.top__nav a { text-decoration: none; color: var(--ink-dim); }
+.top__nav a:hover { color: var(--ink); }
+.top__lang {
+  font: 500 var(--step--1) var(--font); color: var(--ink);
+  background: none; border: var(--line); padding: 0.3rem 0.7rem; cursor: pointer;
+}
+.top__lang:hover { border-color: var(--signal); }
+@media (max-width: 560px) { .top__nav { display: none; } .top__lang { margin-left: auto; } }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-block; padding: 0.7rem 1.2rem;
+  font: 500 var(--step-0) var(--font); color: var(--ink); text-decoration: none;
+  border: 1px solid var(--ink-dim); background: transparent; cursor: pointer;
+}
+.btn:hover { border-color: var(--ink); background: rgb(220 235 248 / 0.06); }
+.btn--signal { background: var(--signal); border-color: var(--signal); color: var(--paper-deep); }
+.btn--signal:hover { background: #ffc85f; border-color: #ffc85f; }
+.btn--small { padding: 0.2rem 0.6rem; font-size: var(--step--1); margin-left: 0.75rem; }
+
+/* ---------- hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  grid-template-areas:
+    'text drawing'
+    'facts titleblock';
+  gap: 2.5rem var(--gutter);
+  padding: clamp(2.5rem, 7vw, 5.5rem) var(--gutter) 3rem;
+  max-width: 1440px; margin: 0 auto;
+  align-items: start;
+}
+.hero__text { grid-area: text; display: grid; gap: 1.25rem; align-content: start; }
+.hero__name { font-family: var(--font-drawing); font-size: var(--step-1); color: var(--ink-dim); }
+.hero h1 {
+  font-family: var(--font-drawing); font-weight: 500;
+  font-size: var(--step-5); letter-spacing: -0.01em; line-height: 0.95;
+}
+.hero__lead { font-size: var(--step-1); max-width: 34ch; line-height: 1.45; }
+.hero__thesis { color: var(--ink-dim); max-width: 40ch; }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
+
+.hero__drawing { grid-area: drawing; margin: 0; }
+.hero__drawing figcaption { margin-top: 0.5rem; font-size: var(--step--1); color: var(--ink-dim); max-width: var(--measure); }
+.hero__status {
+  min-height: 1.5em; margin-top: 0.75rem;
+  font-family: var(--font-drawing); font-size: var(--step-0); color: var(--signal);
+}
+
+.facts { grid-area: facts; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin: 0; align-self: end; }
+.facts > div { display: grid; grid-template-rows: auto 1fr; gap: 0.35rem; border-top: var(--line); padding-top: 0.75rem; }
+.facts dd { grid-row: 1; }
+.facts dd { margin: 0; font-family: var(--font-drawing); font-size: var(--step-3); font-weight: 500; line-height: 1; }
+.facts dt { font-size: var(--step--1); color: var(--ink-dim); line-height: 1.35; }
+
+/* The title block: the corner of every engineering drawing that says what it is and who drew it. */
+.titleblock {
+  grid-area: titleblock; justify-self: end; align-self: end;
+  border-collapse: collapse; font-size: var(--step--1); width: max-content; max-width: 100%;
+  border: 1.5px solid var(--ink);
+}
+.titleblock th, .titleblock td { border: 1px solid rgb(220 235 248 / 0.45); padding: 0.35rem 0.75rem; text-align: left; }
+.titleblock th { font-family: var(--font-drawing); font-weight: 400; color: var(--ink-dim); white-space: nowrap; }
+
+@media (max-width: 980px) {
+  .hero { grid-template-columns: 1fr; grid-template-areas: 'text' 'drawing' 'facts' 'titleblock'; }
+  .titleblock { justify-self: start; }
+}
+@media (max-width: 560px) { .facts { grid-template-columns: 1fr; } }
+
+/* ---------- drawing ---------- */
+.bp { width: 100%; height: auto; display: block; overflow: visible; }
+.bp rect, .bp path { fill: none; stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.bp text { fill: var(--ink); font-family: var(--font-drawing); }
+.bp .bp-title { font-size: 32px; font-weight: 500; }
+.bp .bp-label { font-size: 24px; }
+.bp .bp-note { font-size: 16px; fill: var(--ink-dim); }
+.bp-core > rect { stroke-width: 2.5; }
+.bp-module rect { stroke: var(--ink-dim); stroke-dasharray: none; }
+.bp .bp-module text { font-size: 20px; }
+.bp-agent rect, .bp-route-agent { stroke: var(--signal); }
+.bp-agent .bp-label { fill: var(--signal); }
+.bp-route { stroke-width: 1.25; }
+.bp-route-agent { stroke-dasharray: 6 5; }
+.bp-route-event { stroke: var(--ink); }
+.bp-queue rect { stroke-dasharray: 3 4; }
+.bp .bp-route-label { font-size: 17px; fill: var(--ink-dim); }
+.bp-arrow { stroke: none !important; fill: var(--ink); }
+.bp-arrow-agent { fill: var(--signal); }
+.bp-pulse { fill: var(--signal); stroke: none; filter: drop-shadow(0 0 6px rgb(242 181 68 / 0.8)); visibility: hidden; }
+.bp-pulse.is-moving { visibility: visible; }
+
+.bp .is-hot rect { stroke: var(--signal); stroke-width: 2.5; fill: rgb(242 181 68 / 0.12); }
+.bp .is-hot text { fill: var(--signal); }
+.bp g rect, .bp g text { transition: fill 300ms ease, stroke 300ms ease; }
+
+/* The one orchestrated moment: the linework is drawn in on first load. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .bp .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1400ms cubic-bezier(.6,.1,.3,1) forwards; }
+  .js .bp .bp-module .draw { animation-delay: 500ms; }
+  .js .bp .bp-route.draw { animation-delay: 900ms; }
+  .js .bp text, .js .bp .fade { opacity: 0; animation: ink 600ms ease 1200ms forwards; }
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes ink { to { opacity: 1; } }
+
+/* ---------- sections ---------- */
+.section { max-width: 1440px; margin: 0 auto; padding: clamp(3rem, 8vw, 6rem) var(--gutter); border-top: var(--line); }
+.section h2 { font-family: var(--font-drawing); font-size: var(--step-3); }
+.section__lead { margin-top: 0.75rem; max-width: var(--measure); color: var(--ink-dim); font-size: var(--step-1); line-height: 1.45; }
+
+/* The sheet index of the drawing set. */
+.sheets { list-style: none; padding: 0; margin: 2.5rem 0 0; border-top: 1.5px solid var(--ink); }
+.sheet {
+  display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 13rem; gap: 1.5rem;
+  padding: 1.4rem 0; border-bottom: var(--line); align-items: baseline;
+}
+.sheet__no { font-family: var(--font-drawing); font-size: var(--step-2); color: var(--ink-faint); }
+.sheet h3 { font-size: var(--step-1); }
+.sheet p { margin-top: 0.4rem; color: var(--ink-dim); max-width: var(--measure); }
+.sheet__status { font-family: var(--font-drawing); font-size: var(--step--1); color: var(--ink-faint); text-align: right; }
+.sheet--live .sheet__no, .sheet--live .sheet__status { color: var(--signal); }
+@media (max-width: 760px) {
+  .sheet { grid-template-columns: 3rem minmax(0, 1fr); }
+  .sheet__status { grid-column: 2; text-align: left; }
+}
+
+/* ---------- experience ---------- */
+.roles { margin-top: 2.5rem; display: grid; gap: 2.5rem; }
+.role { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1.5rem; }
+.role__when { font-family: var(--font-drawing); color: var(--ink-dim); padding-top: 0.15rem; }
+.role h3 { font-size: var(--step-1); }
+.role__where { color: var(--ink-dim); margin-top: 0.25rem; }
+.role ul { margin: 0.9rem 0 0; padding-left: 1.1rem; max-width: var(--measure); display: grid; gap: 0.45rem; }
+.role li::marker { color: var(--ink-faint); }
+.roles__platforms { margin-top: 2.5rem; color: var(--ink-dim); max-width: var(--measure); }
+@media (max-width: 760px) { .role { grid-template-columns: 1fr; gap: 0.5rem; } }
+
+/* ---------- contact ---------- */
+.contact__list { margin: 2rem 0 0; display: grid; gap: 0; max-width: 46rem; border-top: 1.5px solid var(--ink); }
+.contact__list > div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1rem; padding: 0.9rem 0; border-bottom: var(--line); align-items: baseline; }
+.contact__list dt { font-family: var(--font-drawing); color: var(--ink-dim); }
+.contact__list dd { margin: 0; overflow-wrap: anywhere; }
+.toast { min-height: 1.5em; margin-top: 1rem; color: var(--signal); }
+
+/* ---------- footer ---------- */
+.foot {
+  max-width: 1440px; margin: 0 auto; padding: 2rem var(--gutter) 3rem;
+  display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between;
+  border-top: var(--line); color: var(--ink-dim); font-size: var(--step--1);
+}
+.foot p { max-width: 70ch; }
+
+/* On narrow screens the drawing keeps a readable scale and scrolls sideways, like a sheet on a desk. */
+@media (max-width: 760px) {
+  #hero-drawing { overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: thin; }
+  #hero-drawing .bp { min-width: 720px; }
+}
