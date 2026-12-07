@@ -91,7 +91,7 @@ test('injection: switching every defense off lets the attack through', async ({ 
 
 test('evals: the daily cap refuses spending before it is crossed', async ({ page }) => {
   await page.goto('/#demo-evals');
-  await expect(page.locator('.evals tbody tr')).toHaveCount(7);
+  await expect(page.locator('.evals tbody tr')).toHaveCount(11);
   for (let i = 0; i < 6; i++) await page.locator('#evals-demo .btn--signal').click();
   await expect(page.locator('#evals-demo [aria-live]')).toContainText('Refused');
 });
