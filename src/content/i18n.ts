@@ -64,9 +64,9 @@ export const en = {
   'sys.agent.body':
     'Ask for a sales pipeline and watch the agent plan, call tools and configure a fictional account, every call on the record. Switch between Ploomes, HubSpot, Salesforce and RD Station to see the same plan become each API.',
   'demo.skills.title':
-    'Skills as guardrails',
+    'Skill engineering',
   'demo.skills.lead':
-    'While configuring client accounts through Claude, I kept seeing the same mistakes: the wrong route for editing a field, a formula update that silently erased the hide rule, a template saved before the field it shows. Each became a rule in a skill. Here is the same request before and after, graded by those rules.',
+    'A skill is a file of rules a model reads when a task calls for it. Writing one well is engineering: it has to be found by its description, it has to fix measured failures, and it has to keep passing as it grows. This sheet shows all three, on a task I know from real projects.',
   'demo.injection.title':
     'Prompt injection lab',
   'demo.injection.lead':
@@ -75,9 +75,9 @@ export const en = {
     'Evaluation and cost panel',
   'demo.evals.lead':
     'Every run on this page, graded and priced. The same checks run in CI on every change, so a regression fails the build before it reaches the site.',
-  'sys.skills.title': 'Skills as guardrails',
+  'sys.skills.title': 'Skill engineering',
   'sys.skills.body':
-    'The model writes a field formula and a document template. Tests fail it for the mistakes that made me write a skill. The skill loads, and the second attempt passes.',
+    'A library of skills chosen by their descriptions, and a skill grown version by version against a test set: printable proposals with calculated fields, graded live.',
   'sys.multi.title': 'Agents working as a team',
   'sys.multi.body':
     'A planner splits an implementation, smaller models build the parts in parallel, and a reviewer checks the result against the request. Cost and time per agent on a timeline.',
@@ -187,9 +187,9 @@ export const pt: Record<Key, string> = {
   'sys.agent.body':
     'Peça um funil de vendas e veja o agente planejar, chamar ferramentas e configurar uma conta fictícia, com cada chamada registrada. Troque entre Ploomes, HubSpot, Salesforce e RD Station e veja o mesmo plano virar a API de cada um.',
   'demo.skills.title':
-    'Skills como trava de qualidade',
+    'Engenharia de skills',
   'demo.skills.lead':
-    'Configurando contas de clientes pelo Claude, eu via os mesmos erros se repetirem: a rota errada para editar um campo, uma atualização de fórmula que apagava sem aviso a regra de ocultar, um modelo salvo antes do campo que ele exibe. Cada um virou uma regra numa skill. Aqui está o mesmo pedido antes e depois, avaliado por essas regras.',
+    'Uma skill é um arquivo de regras que o modelo lê quando a tarefa pede. Escrever uma bem é engenharia: ela precisa ser encontrada pela descrição, corrigir falhas medidas e continuar passando enquanto cresce. Esta prancha mostra as três coisas, numa tarefa que conheço de projetos reais.',
   'demo.injection.title':
     'Laboratório de prompt injection',
   'demo.injection.lead':
@@ -198,9 +198,9 @@ export const pt: Record<Key, string> = {
     'Painel de avaliação e custo',
   'demo.evals.lead':
     'Cada execução desta página, avaliada e com preço. As mesmas verificações rodam no CI a cada alteração, então uma regressão quebra o build antes de chegar ao site.',
-  'sys.skills.title': 'Skills como trava de qualidade',
+  'sys.skills.title': 'Engenharia de skills',
   'sys.skills.body':
-    'O modelo escreve uma fórmula de campo e um modelo de documento. Os testes reprovam pelos erros que me fizeram escrever uma skill. A skill entra, e a segunda tentativa passa.',
+    'Uma biblioteca de skills escolhidas pela descrição, e uma skill que cresce versão a versão contra um conjunto de testes: propostas imprimíveis com campos calculados, avaliadas ao vivo.',
   'sys.multi.title': 'Agentes trabalhando em equipe',
   'sys.multi.body':
     'Um planejador divide a implantação, modelos menores constroem as partes em paralelo e um revisor confere o resultado contra o pedido. Custo e tempo de cada agente numa linha do tempo.',

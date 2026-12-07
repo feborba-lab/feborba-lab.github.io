@@ -376,3 +376,57 @@ p { margin: 0; }
 .meter { height: 0.75rem; border: 1px solid var(--ink-dim); max-width: 40rem; }
 .meter__fill { height: 100%; width: 0; background: var(--signal); transition: width 400ms ease; }
 @media (prefers-reduced-motion: reduce) { .meter__fill { transition: none; } }
+
+/* skill engineering */
+.block { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; padding-top: 2rem; border-top: var(--line); }
+.block:first-child { border-top: 0; padding-top: 0; }
+.block > .demo-subtitle { margin-top: 0; }
+.demo__stage--inner { margin-top: 0.5rem; }
+.field { width: 100%; padding: 0.65rem 0.8rem; font: 400 var(--step-0) var(--font); color: var(--ink); background: var(--paper-deep); border: var(--line); }
+.field:focus { outline: 2px solid var(--signal); outline-offset: 0; }
+.field--mono { font: 400 0.875rem 'JetBrains Mono', ui-monospace, monospace; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chip-btn { font: 400 var(--step--1) var(--font); color: var(--ink-dim); background: none; border: var(--line); padding: 0.35rem 0.7rem; cursor: pointer; text-align: left; }
+.chip-btn:hover { color: var(--ink); border-color: var(--ink-dim); }
+.chip-btn[aria-pressed='true'] { color: var(--paper-deep); background: var(--ink); border-color: var(--ink); }
+.route { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.route li { padding: 0.6rem 0.8rem; border: var(--line); opacity: 0.72; }
+.route li.is-chosen { opacity: 1; border-color: var(--signal); background: rgb(242 181 68 / 0.06); }
+.route__head { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.route__head code { font: 500 0.875rem 'JetBrains Mono', monospace; }
+.route__score { margin-left: auto; font: 400 0.75rem 'JetBrains Mono', monospace; color: var(--ink-faint); }
+.route__bar { height: 3px; background: rgb(220 235 248 / 0.1); margin: 0.45rem 0; }
+.route__bar span { display: block; height: 100%; background: var(--ink-dim); transition: width 300ms ease; }
+.is-chosen .route__bar span { background: var(--signal); }
+.route__desc { font-size: var(--step--1); color: var(--ink-dim); }
+
+.vgrid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.5rem; align-items: start; }
+@media (max-width: 980px) { .vgrid { grid-template-columns: minmax(0, 1fr); } }
+.vgrid > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+.vchart { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; height: 11rem; align-items: end; border-bottom: 1.5px solid var(--ink); }
+.vchart__bar { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; background: none; border: 0; padding: 0; cursor: pointer; color: var(--ink); }
+.vchart__fill { display: block; width: 100%; background: rgb(220 235 248 / 0.22); transition: height 400ms ease; min-height: 2px; }
+.vchart__bar.is-on .vchart__fill { background: var(--signal); }
+.vchart__n { position: absolute; top: 0.2rem; left: 0; right: 0; text-align: center; font: 500 var(--step-1) var(--font-drawing); }
+.vchart__label { position: absolute; bottom: -1.6rem; left: 0; right: 0; text-align: center; font: 400 var(--step--1) var(--font-drawing); color: var(--ink-dim); }
+.vchart + .segmented { margin-top: 2rem; }
+.rules { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; font-size: var(--step--1); }
+.rules li::marker { color: var(--signal); }
+.formulas { margin: 0; display: grid; gap: 0.3rem; }
+.formulas > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.5rem; font-size: 0.8125rem; }
+.formulas dt { font-family: var(--font-drawing); color: var(--ink-dim); }
+.formulas dd { margin: 0; }
+.formulas code { font: 400 0.75rem 'JetBrains Mono', monospace; overflow-wrap: anywhere; }
+.segmented--wrap { width: auto; }
+.docframe { width: 100%; height: 30rem; border: 1.5px solid var(--ink); background: #fff; }
+.matrix { border-collapse: collapse; width: 100%; min-width: 760px; font-size: var(--step--1); }
+.matrix th, .matrix td { padding: 0.45rem 0.5rem; border-bottom: var(--line); text-align: left; }
+.matrix thead th { vertical-align: bottom; }
+.matrix tbody th { font-weight: 400; color: var(--ink-dim); max-width: 22rem; }
+.matrix td { text-align: center; font-family: 'JetBrains Mono', monospace; }
+.matrix td.is-pass { color: var(--signal); }
+.matrix td.is-fail { color: var(--redline); background: rgb(255 138 122 / 0.08); }
+.matrix__case { font: 400 0.75rem var(--font-drawing); color: var(--ink-dim); background: none; border: 0; padding: 0; cursor: pointer; text-align: center; text-decoration: underline; text-decoration-color: transparent; }
+.matrix__case.is-on { color: var(--signal); text-decoration-color: var(--signal); }
+.try__out { margin: 0; padding: 0.75rem; font: 400 0.8125rem/1.6 'JetBrains Mono', monospace; background: var(--paper-deep); border: var(--line); color: var(--signal); white-space: pre-wrap; overflow-x: auto; }
+.try__out.is-bad { color: var(--redline); }
