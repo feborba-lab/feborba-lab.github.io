@@ -68,7 +68,7 @@ export const en = {
   'sys.analyst.title':
     'A data analyst that shows its query',
   'sys.analyst.body':
-    'A business question in plain language becomes read-only SQL over a database running in your browser, with the query, the result and a chart.',
+    'A business question in plain language becomes a query plan that code checks against the schema and the rules, then runs: read only, no personal data, revenue without cancelled orders. You see the SQL, the result, a chart and a summary whose numbers are checked.',
   'sys.triage.title':
     'Sorting thousands of messages',
   'sys.triage.body':
@@ -85,6 +85,11 @@ export const en = {
   'demo.support.lead':
     'A help desk that answers only from the company\'s own policies. Retrieval finds the passages, the reply quotes them with citations, code checks every number against its source, and some messages go to a person whatever the policies say.',
   'tab.support': 'Support',
+  'demo.analyst.title':
+    'A data analyst that shows its query',
+  'demo.analyst.lead':
+    'A question about the business becomes a query plan, not SQL text. Code checks the plan against the schema and the company\'s rules, sends refusals back to the model, runs what passes, and checks every number in the summary against the rows.',
+  'tab.analyst': 'Data analyst',
   'demo.documents.title':
     'Reading documents into data',
   'demo.documents.lead':
@@ -219,7 +224,7 @@ export const pt: Record<Key, string> = {
   'sys.analyst.title':
     'Um analista de dados que mostra a consulta',
   'sys.analyst.body':
-    'Uma pergunta de negócio em português vira SQL só de leitura sobre um banco rodando no seu navegador, com a consulta, o resultado e um gráfico.',
+    'Uma pergunta de negócio em português vira um plano de consulta que o código confere contra o esquema e as regras e depois roda: só leitura, sem dado pessoal, faturamento sem pedido cancelado. Você vê o SQL, o resultado, um gráfico e um resumo com os números conferidos.',
   'sys.triage.title':
     'Triagem de milhares de mensagens',
   'sys.triage.body':
@@ -236,6 +241,11 @@ export const pt: Record<Key, string> = {
   'demo.support.lead':
     'Um atendimento que só responde com as políticas da própria empresa. A busca encontra os trechos, a resposta os cita, o código confere cada número contra a fonte, e algumas mensagens vão para uma pessoa, diga a política o que disser.',
   'tab.support': 'Atendimento',
+  'demo.analyst.title':
+    'Um analista de dados que mostra a consulta',
+  'demo.analyst.lead':
+    'Uma pergunta sobre o negócio vira um plano de consulta, não um texto SQL. O código confere o plano contra o esquema e as regras da empresa, devolve as recusas ao modelo, roda o que passa e confere cada número do resumo contra as linhas.',
+  'tab.analyst': 'Analista de dados',
   'demo.documents.title':
     'Lendo documentos e transformando em dados',
   'demo.documents.lead':

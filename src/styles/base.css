@@ -514,3 +514,31 @@ mark.fact.is-bad { color: var(--redline); border-bottom-color: var(--redline); b
 .rag__eval code { font: 400 0.75rem 'JetBrains Mono', monospace; color: var(--signal); }
 .rag__eval li.is-fail code { color: var(--redline); }
 @media (max-width: 560px) { .rag__eval li { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- sheet 05: data analyst ---------- */
+.qtrace { display: grid; gap: 1rem; }
+.qtrace__ask { font-family: var(--font-drawing); font-size: var(--step-1); }
+.qstep { display: grid; gap: 0.6rem; padding: 0.9rem; border: var(--line); }
+.qstep.is-bad { border-color: var(--redline); }
+.qstep.is-ok { border-color: var(--signal); }
+.qstep__verdict { font-size: var(--step--1); }
+.qstep.is-bad .qstep__verdict { color: var(--redline); }
+.qstep.is-ok .qstep__verdict { color: var(--signal); }
+.qstep__why { margin: 0.3rem 0 0; padding-left: 1.1rem; font-size: var(--step--1); color: var(--ink-dim); }
+.qstep__why code { color: var(--redline); font: 500 0.75rem 'JetBrains Mono', monospace; }
+.qcode { font-variant-ligatures: none; margin: 0; padding: 0.75rem; font: 400 0.75rem/1.55 'JetBrains Mono', monospace; color: var(--ink-dim); background: var(--paper-deep); border: var(--line); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 16rem; overflow: auto; }
+.qcode--sql { color: var(--ink); }
+.bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; font-size: var(--step--1); }
+.bars li { display: grid; grid-template-columns: minmax(6rem, 11rem) minmax(0, 1fr) auto; gap: 0.6rem; align-items: center; }
+.bars__track { height: 0.7rem; background: rgb(220 235 248 / 0.08); }
+.bars__fill { display: block; height: 100%; background: var(--signal); }
+.bars__value { font: 400 0.75rem 'JetBrains Mono', monospace; color: var(--ink-dim); }
+@media (max-width: 560px) { .bars li { grid-template-columns: minmax(0, 1fr) auto; } .bars__track { grid-column: 1 / -1; grid-row: 2; } }
+.qtable { border-collapse: collapse; font-size: var(--step--1); width: 100%; }
+.qtable th, .qtable td { text-align: left; padding: 0.35rem 0.8rem 0.35rem 0; border-bottom: var(--line); }
+.qtable th { font: 500 0.75rem 'JetBrains Mono', monospace; color: var(--ink-dim); }
+.schema { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 0.4rem 1.5rem; margin: 0; }
+.schema div { padding: 0.4rem 0; border-bottom: var(--line); }
+.schema dt code { font: 500 0.8125rem 'JetBrains Mono', monospace; }
+.schema dd { margin: 0.15rem 0 0; font-size: var(--step--1); color: var(--ink-dim); }
+.schema .is-pii dt code, .schema .is-pii dd { color: var(--redline); }

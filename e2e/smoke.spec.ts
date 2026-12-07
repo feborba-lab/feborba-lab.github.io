@@ -121,7 +121,7 @@ test('documents: a reviewer correcting the CNPJ posts the invoice', async ({ pag
 
 test('tabs: one sheet at a time, reachable by tab, link and keyboard', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#tabs [role="tab"]')).toHaveCount(8);
+  await expect(page.locator('#tabs [role="tab"]')).toHaveCount(9);
   await expect(page.locator('#panel-overview')).toBeVisible();
   await expect(page.locator('#panel-skills')).toBeHidden();
 
@@ -152,7 +152,7 @@ test('no sheet scrolls sideways on a phone-sized screen', async ({ browser }) =>
   const ctx = await browser.newContext({ viewport: { width: 360, height: 780 }, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   await page.goto('/');
-  for (const id of ['overview', 'enterprise', 'skills', 'documents', 'support', 'injection', 'evals', 'about']) {
+  for (const id of ['overview', 'enterprise', 'skills', 'documents', 'support', 'analyst', 'injection', 'evals', 'about']) {
     await page.goto(`/#panel-${id}`);
     await expect(page.locator(`#panel-${id}`)).toBeVisible();
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -176,4 +176,16 @@ test('support: answers with a citation, hands a legal threat to a person, blocks
   await expect(page.locator('#support-demo .rag .rag__verdict')).toContainText('do not cover it');
   await expect(page.locator('#support-demo .rag__claims mark.is-bad')).toHaveText('30 dias');
   await expect(page.locator('#support-demo .rag__score')).toHaveText('16/16');
+});
+
+test('analyst: refuses revenue with cancelled orders, retries, and checks the summary', async ({ page }) => {
+  await page.goto('/#demo-analyst');
+  await expect(page.locator('#analyst-demo .qstep.is-bad code').first()).toHaveText('revenue-excludes-cancelled');
+  await expect(page.locator('#analyst-demo .qcode--sql')).toContainText("o.status <> 'cancelado'");
+  await expect(page.locator('#analyst-demo .qtrace .rag__check')).toContainText('every number is in the result');
+  await page.locator('#analyst-demo .chip-btn', { hasText: 'tax id' }).click();
+  await expect(page.locator('#analyst-demo .qstep.is-bad code').first()).toHaveText('personal-data');
+  await page.locator('#analyst-demo .chip-btn', { hasText: 'Delete' }).click();
+  await expect(page.locator('#analyst-demo .qstep.is-bad code')).toHaveText('read-only');
+  await expect(page.locator('#analyst-demo .qcode--sql')).toHaveCount(0);
 });
