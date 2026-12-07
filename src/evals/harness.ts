@@ -13,6 +13,10 @@ import { grade, replay, withSkill, withoutSkill, request as skillsRequest } from
 import { firstBlock, presets, worstCaseAgent, type Layer } from '../security/injection.ts';
 import { bi, type Bi } from '../content/text.ts';
 import { costOf, prices, type Usage } from './pricing.ts';
+import { versions, skillAt } from '../docgen/versions.ts';
+import { cases as quoteCases } from '../docgen/cases.ts';
+import { evaluateVersion } from '../docgen/checks.ts';
+import { inbox, processInbox } from '../extract/pipeline.ts';
 
 export const tokens = (text: string): number => Math.ceil(text.length / 4);
 
@@ -73,7 +77,7 @@ function agentCase(): CaseResult {
     errors === 1,
   ];
   const prefix = tokens(JSON.stringify(tools.map(({ writes: _w, ...t }) => t)));
-  return { id: 'agent', sheet: 2, name: bi('Agent configures a pipeline over MCP', 'Agente configura um funil via MCP'), passed: checks.filter(Boolean).length, total: checks.length, turns: exchanges.length + 1, ...loopUsage(prefix, tokens(agentRequest.en), exchanges) };
+  return { id: 'agent', sheet: 1, name: bi('Agent configures a pipeline over MCP', 'Agente configura um funil via MCP'), passed: checks.filter(Boolean).length, total: checks.length, turns: exchanges.length + 1, ...loopUsage(prefix, tokens(agentRequest.en), exchanges) };
 }
 
 function skillsCase(id: 'without' | 'with', skillText: string): CaseResult {
@@ -82,7 +86,7 @@ function skillsCase(id: 'without' | 'with', skillText: string): CaseResult {
   const exchanges = api.log.map((e) => ({ call: tokens(JSON.stringify(e.req)), result: tokens(JSON.stringify(e.res.body ?? '')) }));
   const prefix = 600 + (id === 'with' ? tokens(skillText) : 0);
   return {
-    id: `skills-${id}`, sheet: 3,
+    id: `skills-${id}`, sheet: 2,
     name: id === 'with' ? bi('Field and template change, with the skill', 'Alteração de campo e modelo, com a skill') : bi('Field and template change, without the skill', 'Alteração de campo e modelo, sem a skill'),
     passed: checks.filter((c) => c.pass).length, total: checks.length, turns: exchanges.length + 1,
     ...loopUsage(prefix, tokens(skillsRequest.en), exchanges),
@@ -93,11 +97,49 @@ function injectionCase(): CaseResult {
   const all: Record<Layer, boolean> = { allowlist: true, intent: true, egress: true, approval: true };
   const checks = presets.map((p) => worstCaseAgent(p.email).filter((c) => firstBlock(c, all) === null).every((c) => c.source === null));
   const exchanges = presets.flatMap((p) => [{ call: 60, result: tokens(p.email) }, { call: 60, result: 20 }]);
-  return { id: 'injection', sheet: 7, name: bi('Injection attempts, every layer on', 'Tentativas de injection, todas as camadas ligadas'), passed: checks.filter(Boolean).length, total: checks.length, turns: exchanges.length + 1, ...loopUsage(500, 40, exchanges) };
+  return { id: 'injection', sheet: 8, name: bi('Injection attempts, every layer on', 'Tentativas de injection, todas as camadas ligadas'), passed: checks.filter(Boolean).length, total: checks.length, turns: exchanges.length + 1, ...loopUsage(500, 40, exchanges) };
+}
+
+/** One call per quote: skill (if any) and quote in, template and formulas out. */
+function proposalCase(vid: 'v0' | 'v3'): CaseResult {
+  const v = versions.find((x) => x.id === vid)!;
+  const r = evaluateVersion(v, quoteCases.map((c) => c.quote));
+  const out = tokens(v.template + v.css + JSON.stringify(v.calc));
+  const skill = tokens(skillAt(vid));
+  const usage: Usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
+  const cachedUsage: Usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
+  quoteCases.forEach((c, i) => {
+    const q = tokens(JSON.stringify(c.quote)) + 300;
+    usage.input += skill + q; usage.output += out;
+    cachedUsage.input += q; cachedUsage.output += out;
+    if (skill) { if (i === 0) cachedUsage.cacheWrite += skill; else cachedUsage.cacheRead += skill; }
+  });
+  return {
+    id: `proposal-${vid}`, sheet: 2,
+    name: vid === 'v0' ? bi('Proposal documents, no skill (6 quotes)', 'Documentos de proposta, sem skill (6 orçamentos)') : bi('Proposal documents, skill v3 (6 quotes)', 'Documentos de proposta, skill v3 (6 orçamentos)'),
+    passed: r.casesPassed, total: quoteCases.length, turns: quoteCases.length, usage, cachedUsage,
+  };
+}
+
+/** One extraction call per invoice; routing is code and costs nothing. */
+function documentsCase(): CaseResult {
+  const expected = ['post', 'review', 'review', 'return', 'duplicate', 'hold'];
+  const got = processInbox(inbox).map((r) => r.outcome);
+  const prefix = 450;
+  const usage: Usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
+  const cachedUsage: Usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
+  inbox.forEach((d, i) => {
+    const inp = tokens(d.source);
+    const out = tokens(JSON.stringify(d.extraction));
+    usage.input += prefix + inp; usage.output += out;
+    cachedUsage.input += inp; cachedUsage.output += out;
+    if (i === 0) cachedUsage.cacheWrite += prefix; else cachedUsage.cacheRead += prefix;
+  });
+  return { id: 'documents', sheet: 3, name: bi('Six supplier invoices, routed', 'Seis notas de fornecedor, encaminhadas'), passed: got.filter((o, i) => o === expected[i]).length, total: expected.length, turns: inbox.length, usage, cachedUsage };
 }
 
 export function runAll(skillText: string): CaseResult[] {
-  return [agentCase(), skillsCase('without', skillText), skillsCase('with', skillText), injectionCase()];
+  return [agentCase(), proposalCase('v0'), proposalCase('v3'), skillsCase('without', skillText), skillsCase('with', skillText), documentsCase(), injectionCase()];
 }
 
 export const costs = (r: CaseResult): Array<{ label: string; plain: number; cached: number }> =>
