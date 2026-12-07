@@ -94,3 +94,17 @@ test('evals: the daily cap refuses spending before it is crossed', async ({ page
   for (let i = 0; i < 6; i++) await page.locator('#evals-demo .btn--signal').click();
   await expect(page.locator('#evals-demo [aria-live]')).toContainText('Refused');
 });
+
+test('skill engineering: routing, versions and the formula engine', async ({ page }) => {
+  await page.goto('/#demo-skills');
+  await page.locator('#skill-task').fill('Quantos pedidos atrasaram no mês passado, por região?');
+  await expect(page.locator('.route li.is-chosen code')).toHaveText('sql-analyst');
+  await page.locator('#skills-demo [role=tab]', { hasText: 'Skill v3' }).click();
+  await expect(page.locator('.matrix td.is-fail')).toHaveCount(0);
+  await page.locator('#skills-demo [role=tab]', { hasText: 'No skill' }).click();
+  await expect(page.locator('.matrix td.is-fail')).not.toHaveCount(0);
+  await page.locator('#formula-try').fill('ROUND(1.005, 2)');
+  await expect(page.locator('.try__out')).toHaveText(/1\.01/);
+  await page.locator('#formula-try').fill('ROUND(1,');
+  await expect(page.locator('.try__out')).toHaveClass(/is-bad/);
+});
