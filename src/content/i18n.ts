@@ -47,6 +47,15 @@ export const en = {
   'sys.status.drafting': 'On the drawing board',
   'sys.status.live': 'Working',
   'sys.phase': 'Phase',
+  'sys.open': 'Open the sheet',
+  'demo.sheet': 'Sheet',
+  'demo.noscript': 'This sheet runs in your browser and needs JavaScript.',
+  'demo.map.title': 'CRM and integrations map',
+  'demo.map.lead':
+    'A won deal has to become a sales order in the ERP exactly once, even when the ERP is down or answers too late. Choose how the ERP behaves and watch the delivery: retries with growing waits, an idempotency key so a repeat never creates a second order, and a dead-letter queue when it is time for a person to look.',
+  'demo.agent.title': 'An agent operating a CRM through MCP',
+  'demo.agent.lead':
+    'A consultant asks for a pipeline in plain language. The agent reads the account, plans, and calls tools on an MCP server modelled on the Ploomes connector I use every day. Writes wait for your approval. One call fails on purpose, so you can see how the server explains the error and how the agent recovers.',
 
   'sys.map.title': 'CRM and integrations map',
   'sys.map.body':
@@ -149,6 +158,15 @@ export const pt: Record<Key, string> = {
   'sys.status.drafting': 'Na prancheta',
   'sys.status.live': 'Funcionando',
   'sys.phase': 'Fase',
+  'sys.open': 'Abrir a prancha',
+  'demo.sheet': 'Prancha',
+  'demo.noscript': 'Esta prancha roda no seu navegador e precisa de JavaScript.',
+  'demo.map.title': 'Mapa do CRM e das integrações',
+  'demo.map.lead':
+    'Um negócio ganho precisa virar pedido no ERP exatamente uma vez, mesmo com o ERP fora do ar ou respondendo tarde demais. Escolha como o ERP se comporta e acompanhe a entrega: novas tentativas com esperas crescentes, uma chave de idempotência para que a repetição nunca crie um segundo pedido, e uma fila de mensagens mortas quando é hora de uma pessoa olhar.',
+  'demo.agent.title': 'Um agente operando o CRM via MCP',
+  'demo.agent.lead':
+    'Um consultor pede um funil em linguagem natural. O agente lê a conta, planeja e chama ferramentas num servidor MCP modelado a partir do conector do Ploomes que uso todo dia. Gravações esperam a sua aprovação. Uma chamada falha de propósito, para você ver como o servidor explica o erro e como o agente se corrige.',
 
   'sys.map.title': 'Mapa do CRM e das integrações',
   'sys.map.body':

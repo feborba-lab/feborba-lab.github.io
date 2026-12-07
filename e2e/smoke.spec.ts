@@ -40,3 +40,31 @@ test('holds still for visitors who ask for reduced motion', async ({ browser }) 
   await expect(page.locator('#bp-status')).toHaveText('');
   await ctx.close();
 });
+
+test('map: an ERP that answers too late still ends with exactly one order', async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  await page.goto('/#demo-map');
+  await page.locator('#map-demo [role=radio]', { hasText: 'answers too late' }).click();
+  await page.locator('#map-demo .btn--signal').click();
+  await expect(page.locator('#map-demo .demo-summary')).toContainText('Orders in the ERP: 1');
+  await expect(page.locator('#map-demo .log__row', { hasText: 'no duplicate' })).not.toHaveCount(0);
+  await ctx.close();
+});
+
+test('agent: waits for approval, recovers from its error and fills the account', async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('/#demo-agent');
+  await page.locator('#agent-demo .demo-controls .btn--signal').click();
+  await page.locator('#agent-demo .trace__approval .btn--signal').click();
+  await expect(page.locator('#agent-demo .trace__call.is-bad')).toHaveCount(1);
+  await expect(page.locator('#agent-demo .account .stage')).toHaveCount(6);
+  await expect(page.locator('#agent-demo .account__list li').last()).toContainText('Follow-up');
+  await page.locator('#agent-demo [role=tab]', { hasText: 'RD Station' }).click();
+  await expect(page.locator('#agent-demo .call--gap')).not.toHaveCount(0);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});

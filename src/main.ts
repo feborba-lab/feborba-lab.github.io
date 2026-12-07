@@ -3,12 +3,16 @@ import '@fontsource/barlow/500.css';
 import '@fontsource/barlow/600.css';
 import '@fontsource/barlow-condensed/400.css';
 import '@fontsource/barlow-condensed/500.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
 import './styles/base.css';
 
 import { dictionaries, pickLang, t, type Key, type Lang } from './content/i18n.ts';
 import { renderHeroDrawing } from './blueprint/render.ts';
 import { runStory } from './blueprint/animate.ts';
 import { renderSystems } from './sections/systems.ts';
+import { mountMap } from './demos/map.ts';
+import { mountAgent } from './demos/agent.ts';
 
 const STORAGE_KEY = 'lang';
 
@@ -41,6 +45,7 @@ function applyLang(next: Lang): void {
   const list = document.getElementById('systems-list');
   if (list) list.innerHTML = renderSystems(next);
 
+  for (const r of demoRenders) r();
   startStory();
 }
 
@@ -93,6 +98,12 @@ document.getElementById('copy-email')?.addEventListener('click', async () => {
   }
   setTimeout(() => { if (toast) toast.textContent = ''; }, 2500);
 });
+
+const demoRenders: Array<() => void> = [];
+const mapRoot = document.getElementById('map-demo');
+if (mapRoot) demoRenders.push(mountMap(mapRoot, () => lang));
+const agentRoot = document.getElementById('agent-demo');
+if (agentRoot) demoRenders.push(mountAgent(agentRoot, () => lang));
 
 applyLang(lang);
 document.documentElement.classList.add('js');

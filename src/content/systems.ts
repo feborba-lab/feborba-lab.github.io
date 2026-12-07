@@ -14,8 +14,8 @@ export interface SystemSheet {
 }
 
 export const systems: readonly SystemSheet[] = [
-  { id: 'map', sheet: 1, title: 'sys.map.title', body: 'sys.map.body', phase: 2, status: 'drafting' },
-  { id: 'agent', sheet: 2, title: 'sys.agent.title', body: 'sys.agent.body', phase: 2, status: 'drafting' },
+  { id: 'map', sheet: 1, title: 'sys.map.title', body: 'sys.map.body', phase: 2, status: 'live' },
+  { id: 'agent', sheet: 2, title: 'sys.agent.title', body: 'sys.agent.body', phase: 2, status: 'live' },
   { id: 'skills', sheet: 3, title: 'sys.skills.title', body: 'sys.skills.body', phase: 3, status: 'drafting' },
   { id: 'multi', sheet: 4, title: 'sys.multi.title', body: 'sys.multi.body', phase: 4, status: 'drafting' },
   { id: 'rag', sheet: 5, title: 'sys.rag.title', body: 'sys.rag.body', phase: 4, status: 'drafting' },
