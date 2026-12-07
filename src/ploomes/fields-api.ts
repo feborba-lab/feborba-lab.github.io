@@ -61,6 +61,14 @@ export function seedAccount(): { fields: QuoteField[]; templates: DocumentTempla
   const discount = f(4102, 'Desconto', 5);
   const kind = f(4103, 'Tipo de venda', 1);
   const total = f(4104, 'Valor total', 5);
+  const inputs = [
+    f(4105, 'Modalidade de frete', 1),
+    f(4106, 'Peso total (t)', 5),
+    f(4107, 'Tarifa por tonelada', 5),
+    f(4108, 'Frete mínimo', 5),
+    f(4109, 'Número de parcelas', 4),
+    f(4110, 'Taxa financeira (% a.m.)', 5),
+  ];
   total.InternalFormula = '[Proposta.Subtotal] - [Proposta.Desconto]';
   total.FieldHideFormula = '[Proposta.Tipo de venda] == "Interna"';
   total.FormulaVariables = [
@@ -70,7 +78,7 @@ export function seedAccount(): { fields: QuoteField[]; templates: DocumentTempla
   ];
   const tag = (k: string): string => `<span data-field-key="${k}"></span>`;
   return {
-    fields: [subtotal, discount, kind, total],
+    fields: [subtotal, discount, kind, total, ...inputs],
     templates: [{
       Id: 31,
       Name: 'Proposta comercial',

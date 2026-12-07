@@ -30,7 +30,7 @@ describe('stand-in Ploomes fields API', () => {
 describe('sheet 03 runs', () => {
   it('the run without the skill fails the rules the skill was written for', () => {
     const failed = grade(replay(withoutSkill)).filter((c) => !c.pass).map((c) => c.id);
-    expect(failed).toEqual(['result', 'route', 'hide', 'pages', 'order', 'backup', 'readback']);
+    expect(failed).toEqual(['result', 'route', 'vars', 'hide', 'pages', 'order', 'backup', 'readback']);
   });
 
   it('the run with the skill passes every check', () => {

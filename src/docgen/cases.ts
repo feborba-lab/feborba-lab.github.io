@@ -2,45 +2,48 @@
 import { bi, type Bi } from '../content/text.ts';
 import type { Line, Quote } from './render.ts';
 
-const products: Array<[string, string, number]> = [
-  ['FER-NPK', 'Fertilizante NPK 04-14-08, saco 50 kg', 162.4],
-  ['SEM-SOJ', 'Semente de soja, saco 40 kg', 389.9],
-  ['DEF-FUN', 'Fungicida sistêmico, galão 5 L', 512.75],
-  ['COR-CAL', 'Calcário dolomítico, tonelada', 214],
-  ['ADJ-OLE', 'Adjuvante óleo mineral, galão 20 L', 298.3],
-  ['INO-BRA', 'Inoculante para soja, dose 100 ha', 74.5],
+/** sku, description, list price, IPI %, unit cost. */
+const products: Array<[string, string, number, number, number]> = [
+  ['FER-NPK', 'Fertilizante NPK 04-14-08, saco 50 kg', 162.4, 0, 118.2],
+  ['SEM-SOJ', 'Semente de soja, saco 40 kg', 389.9, 0, 301.5],
+  ['DEF-FUN', 'Fungicida sistêmico, galão 5 L', 512.75, 0, 371.4],
+  ['COR-CAL', 'Calcário dolomítico, tonelada', 214, 0, 158],
+  ['EQP-PUL', 'Pulverizador costal 20 L', 389, 6.5, 262.3],
+  ['INO-BRA', 'Inoculante para soja, dose 100 ha', 74.5, 0, 49.9],
 ];
 
 const line = (i: number, qty: number, discount = 0): Line => {
-  const [sku, description, unit_price] = products[i % products.length]!;
-  return { sku, description, qty, unit_price, discount };
+  const [sku, description, unit_price, ipi, cost] = products[i % products.length]!;
+  return { sku, description, qty, unit_price, discount, ipi, cost };
 };
+
+const base = { date: '07/12/2026', seller: 'Marina Prado', freight_per_ton: 95, min_freight: 450, installments: 1, monthly_rate: 1.8 };
 
 export interface Case { quote: Quote; name: Bi; catches: Bi }
 
 export const cases: Case[] = [
   {
     name: bi('Plain quote', 'Proposta simples'), catches: bi('the baseline', 'a linha de base'),
-    quote: { id: 'P-1041', client: 'Agropecuária Vale Verde', lines: [line(0, 120), line(1, 40), line(5, 40)], freight: 850, tax_rate: 0, tons: 8 },
+    quote: { ...base, id: 'P-1041', client: 'Agropecuária Vale Verde', city: 'Rio Verde, GO', lines: [line(0, 40), line(1, 20), line(5, 40)], freight_mode: 'CIF', tons: 8 },
   },
   {
-    name: bi('Line discounts', 'Descontos por linha'), catches: bi('percent read as a fraction', 'porcentagem lida como fração'),
-    quote: { id: 'P-1042', client: 'Cooperativa Santa Luzia', lines: [line(1, 200, 10), line(2, 30, 5), line(3, 60)], freight: 1200, tax_rate: 0, tons: 23.4 },
+    name: bi('Discounts and volume tiers', 'Descontos e faixas de volume'), catches: bi('percent read as a fraction', 'porcentagem lida como fração'),
+    quote: { ...base, id: 'P-1042', client: 'Cooperativa Santa Luzia', city: 'Cascavel, PR', lines: [line(1, 200, 10), line(2, 40, 5), line(3, 60)], freight_mode: 'FOB', tons: 23.4 },
   },
   {
-    name: bi('Cents that do not add up', 'Centavos que não fecham'), catches: bi('summing unrounded lines', 'somar linhas sem arredondar'),
-    quote: { id: 'P-1043', client: 'Fazenda Três Irmãos', lines: [{ sku: 'SRV-ANL', description: 'Análise de solo, por amostra', qty: 3, unit_price: 33.335, discount: 0 }, { sku: 'SRV-REC', description: 'Recomendação agronômica, por talhão', qty: 7, unit_price: 12.345, discount: 0 }], freight: 0, tax_rate: 6.5, tons: 1 },
+    name: bi('IPI and installments', 'IPI e parcelamento'), catches: bi('cents that do not add up', 'centavos que não fecham'),
+    quote: { ...base, id: 'P-1043', client: 'Fazenda Três Irmãos', city: 'Sorriso, MT', lines: [line(4, 5, 2), line(2, 7)], freight_mode: 'CIF', tons: 0.4, installments: 3 },
   },
   {
     name: bi('Client name with HTML', 'Nome do cliente com HTML'), catches: bi('data pasted into the page unescaped', 'dado colado na página sem escapar'),
-    quote: { id: 'P-1044', client: 'Grãos & Cia <img src=x onerror=alert(1)>', lines: [line(3, 10)], freight: 300, tax_rate: 0, tons: 10 },
+    quote: { ...base, id: 'P-1044', client: 'Grãos & Cia <img src=x onerror=alert(1)>', city: 'Luís Eduardo Magalhães, BA', lines: [line(3, 10)], freight_mode: 'CIF', tons: 10 },
   },
   {
     name: bi('Service only, no tons', 'Só serviço, sem toneladas'), catches: bi('division by zero', 'divisão por zero'),
-    quote: { id: 'P-1045', client: 'Sítio Boa Esperança', lines: [{ sku: 'SRV-VIS', description: 'Visita técnica', qty: 2, unit_price: 480, discount: 0 }], freight: 0, tax_rate: 0, tons: 0 },
+    quote: { ...base, id: 'P-1045', client: 'Sítio Boa Esperança', city: 'Chapecó, SC', lines: [{ sku: 'SRV-VIS', description: 'Visita técnica com laudo', qty: 2, unit_price: 480, discount: 0, ipi: 0, cost: 210 }], freight_mode: 'FOB', tons: 0 },
   },
   {
     name: bi('Thirty-two lines', 'Trinta e duas linhas'), catches: bi('a table that breaks badly across pages', 'tabela que quebra mal entre páginas'),
-    quote: { id: 'P-1046', client: 'Agroindustrial Planalto', lines: Array.from({ length: 32 }, (_, i) => line(i, 10 + ((i * 7) % 40), i % 4 === 0 ? 3 : 0)), freight: 4600, tax_rate: 0, tons: 96 },
+    quote: { ...base, id: 'P-1046', client: 'Agroindustrial Planalto', city: 'Uberlândia, MG', lines: Array.from({ length: 32 }, (_, i) => line(i, 10 + ((i * 7) % 40), i % 4 === 0 ? 3 : 0)), freight_mode: 'CIF', tons: 96, installments: 4 },
   },
 ];

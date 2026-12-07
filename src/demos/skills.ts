@@ -1,12 +1,13 @@
 import skillText from '../skills/SKILL.md?raw';
 import { PloomesFieldsApi, type Exchange } from '../ploomes/fields-api.ts';
-import { contextFor, grade, request, withSkill, withoutSkill, type RunStep } from '../skills/scenario.ts';
+import { contextFor, grade, request, withSkill, withoutSkill, FREIGHT_FORMULA, TOTAL_FORMULA, type RunStep } from '../skills/scenario.ts';
 import { bi } from '../content/text.ts';
 import type { Lang } from '../content/i18n.ts';
 import { h, json, prefersReducedMotion, wait } from './dom.ts';
 
 const T = {
   request: bi('The request', 'O pedido'),
+  formulas: bi('The two formulas, as they go into the calculated fields', 'As duas fórmulas, como entram nos campos calculados'),
   without: bi('Before the skill', 'Antes da skill'),
   with: bi('With the skill', 'Com a skill'),
   run: bi('Replay', 'Reproduzir'),
@@ -78,9 +79,13 @@ export function mountSkills(root: HTMLElement, getLang: () => Lang): () => void 
   const requestLabel = h('p', { class: 'demo-label' });
   const requestBox = h('blockquote', { class: 'request' });
   const note = h('p', { class: 'demo-note' });
+  const formulasLabel = h('p', { class: 'demo-label' });
+  const formulas = h('dl', { class: 'formulas formulas--js' },
+    h('div', {}, h('dt', {}, 'Frete'), h('dd', {}, h('pre', {}, h('code', {}, FREIGHT_FORMULA)))),
+    h('div', {}, h('dt', {}, 'Valor total'), h('dd', {}, h('pre', {}, h('code', {}, TOTAL_FORMULA)))));
   const skillSummary = h('summary', {});
   root.replaceChildren(
-    h('div', {}, requestLabel, requestBox),
+    h('div', {}, requestLabel, requestBox, formulasLabel, formulas),
     note,
     h('div', { class: 'skills' }, ...cols.map((c) => c.el)),
     h('details', { class: 'skill-text' }, skillSummary, h('pre', {}, h('code', {}, skillText))),
@@ -89,6 +94,7 @@ export function mountSkills(root: HTMLElement, getLang: () => Lang): () => void 
     const lang = getLang();
     requestLabel.textContent = T.request[lang];
     requestBox.textContent = request[lang];
+    formulasLabel.textContent = T.formulas[lang];
     note.textContent = T.note[lang];
     skillSummary.textContent = T.skill[lang];
     for (const c of cols) c.render();

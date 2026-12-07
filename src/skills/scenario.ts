@@ -8,9 +8,24 @@ import { bi, type Bi } from '../content/text.ts';
 import { PloomesFieldsApi, KEY_RE, variable, type DocumentTemplate, type HttpReq, type QuoteField } from '../ploomes/fields-api.ts';
 
 export const request: Bi = bi(
-  'On quotes, add a Freight field, make Total = Subtotal − Discount + Freight, and show Freight on the conditions page of the proposal template.',
-  'Nas propostas, crie um campo Frete, faça o Valor total = Subtotal − Desconto + Frete e mostre o Frete na página de condições do modelo de proposta.',
+  'On quotes, create a calculated Freight field: CIF is weight × rate per ton, never below the minimum freight; FOB is zero. Then redo Total: Subtotal minus the discount, capped at the 12% sales authority, plus Freight, plus the financing charge for installments (monthly rate over the average term), rounded to the cent. Show Freight on the conditions page of the proposal template.',
+  'Nas propostas, crie um campo Frete calculado: CIF é peso × tarifa por tonelada, nunca abaixo do frete mínimo; FOB é zero. Depois refaça o Valor total: Subtotal menos o desconto, limitado à alçada de 12%, mais o Frete, mais o encargo do parcelamento (taxa ao mês sobre o prazo médio), arredondado no centavo. Mostre o Frete na página de condições do modelo de proposta.',
 );
+
+/** The formulas the request asks for, as written in a Ploomes calculated field (JavaScript with [Proposta.X] variables). */
+export const FREIGHT_FORMULA = `[Proposta.Modalidade de frete] == "CIF"
+  ? Math.max([Proposta.Frete mínimo], Math.round([Proposta.Peso total (t)] * [Proposta.Tarifa por tonelada] * 100) / 100)
+  : 0`;
+
+export const TOTAL_FORMULA = `Math.round(
+  ([Proposta.Subtotal] - Math.min([Proposta.Desconto], [Proposta.Subtotal] * 0.12) + [Proposta.Frete])
+  * (1 + ([Proposta.Número de parcelas] > 1
+      ? [Proposta.Taxa financeira (% a.m.)] / 100 * ([Proposta.Número de parcelas] - 1) / 2
+      : 0))
+  * 100) / 100`;
+
+/** Every [Proposta.X] a formula reads, in order, without repeats. */
+export const refsOf = (formula = ''): string[] => [...new Set([...formula.matchAll(/\[Proposta\.([^\]]+)\]/g)].map((m) => m[1]!))];
 
 export interface Ctx {
   api: PloomesFieldsApi;
@@ -24,7 +39,6 @@ export type RunStep =
 
 const FIELDS = '/Fields?$filter=EntityId+eq+7&$expand=FormulaVariables';
 const TEMPLATE = '/DocumentTemplates?$filter=Id+eq+31&$expand=*';
-const NEW_FORMULA = '[Proposta.Subtotal] - [Proposta.Desconto] + [Proposta.Frete]';
 
 const freightRow = (key: string): string => `<tr><td>Frete</td><td><span data-field-key="${key}"></span></td></tr>`;
 const withFreight = (html: string, key: string): string => html.replace('<tr><td>Total</td>', `${freightRow(key)}<tr><td>Total</td>`);
@@ -45,8 +59,13 @@ export const withoutSkill: RunStep[] = [
   { kind: 'http', why: bi('Creates the field.', 'Cria o campo.'), req: () => ({ method: 'POST', path: '/Fields', body: { Name: 'Frete', TypeId: 5, EntityId: 7 } }) },
   {
     kind: 'http',
-    why: bi('Updates the formula by Id.', 'Atualiza a fórmula pelo Id.'),
-    req: (c) => ({ method: 'PATCH', path: `/Fields(${c.field('Valor total')!.Id})`, body: { InternalFormula: NEW_FORMULA } }),
+    why: bi('Writes the Freight formula, with no variables: the four fields it reads will come in as zero.', 'Grava a fórmula do Frete sem variáveis: os quatro campos que ela lê vão chegar como zero.'),
+    req: (c) => ({ method: 'PATCH', path: `/Fields/${c.field('Frete')!.Key}`, body: { InternalFormula: FREIGHT_FORMULA } }),
+  },
+  {
+    kind: 'http',
+    why: bi('Updates the Total formula by Id.', 'Atualiza a fórmula do Valor total pelo Id.'),
+    req: (c) => ({ method: 'PATCH', path: `/Fields(${c.field('Valor total')!.Id})`, body: { InternalFormula: TOTAL_FORMULA } }),
   },
   { kind: 'say', tone: 'bad', text: bi('401: this API key does not have permission to edit fields. Ask an administrator for a key with more permissions.', '401: esta chave de API não tem permissão para editar campos. Peça a um administrador uma chave com mais permissões.') },
   { kind: 'say', text: bi('(After the user insists.) Trying the route by Key.', '(Depois que o usuário insiste.) Tentando a rota pela chave.') },
@@ -57,8 +76,8 @@ export const withoutSkill: RunStep[] = [
       const total = c.field('Valor total')!;
       const ref = (n: string): string => c.field(n)!.Key;
       return { method: 'PATCH', path: `/Fields/${total.Key}`, body: {
-        InternalFormula: NEW_FORMULA,
-        FormulaVariables: ['Subtotal', 'Desconto', 'Frete'].map((n) => variable(total.Key, n, ref(n))),
+        InternalFormula: TOTAL_FORMULA,
+        FormulaVariables: refsOf(TOTAL_FORMULA).map((n) => variable(total.Key, n, ref(n))),
       } };
     },
   },
@@ -73,15 +92,26 @@ export const withSkill: RunStep[] = [
   { kind: 'http', why: bi('Fields before the templates that show them.', 'Campos antes dos modelos que os exibem.'), req: () => ({ method: 'POST', path: '/Fields', body: { Name: 'Frete', TypeId: 5, EntityId: 7 } }) },
   {
     kind: 'http',
-    why: bi('By Key. The full variable list: the formula’s three and the hide rule’s one.', 'Pela chave. A lista completa de variáveis: as três da fórmula e a do ocultar campo.'),
+    why: bi('Freight first, by Key, with a variable for each of the four fields its formula reads.', 'O Frete primeiro, pela chave, com uma variável para cada um dos quatro campos que a fórmula lê.'),
+    req: (c) => {
+      const freight = c.field('Frete')!;
+      return { method: 'PATCH', path: `/Fields/${freight.Key}`, body: {
+        InternalFormula: FREIGHT_FORMULA,
+        FormulaVariables: refsOf(FREIGHT_FORMULA).map((n) => variable(freight.Key, n, c.field(n)!.Key)),
+      } };
+    },
+  },
+  {
+    kind: 'http',
+    why: bi('Then Total, by Key. The full variable list: the formula’s five and the hide rule’s one.', 'Depois o Valor total, pela chave. A lista completa de variáveis: as cinco da fórmula e a do ocultar campo.'),
     req: (c) => {
       const total = c.field('Valor total')!;
       const ref = (n: string): string => c.field(n)!.Key;
       return { method: 'PATCH', path: `/Fields/${total.Key}`, body: {
-        InternalFormula: NEW_FORMULA,
+        InternalFormula: TOTAL_FORMULA,
         FormulaVariables: [
-          ...['Subtotal', 'Desconto', 'Frete'].map((n) => variable(total.Key, n, ref(n))),
-          variable(total.Key, 'Tipo de venda', ref('Tipo de venda'), true),
+          ...refsOf(TOTAL_FORMULA).map((n) => variable(total.Key, n, ref(n))),
+          ...refsOf(total.FieldHideFormula).map((n) => variable(total.Key, n, ref(n), true)),
         ],
       } };
     },
@@ -118,19 +148,19 @@ export function grade(api: PloomesFieldsApi): Check[] {
   const writes = api.log.filter((e) => e.req.method !== 'GET');
   const firstWrite = writes[0]?.seq ?? Infinity;
   const lastWrite = writes.at(-1)?.seq ?? 0;
-  const refs = (s = ''): string[] => [...s.matchAll(/\[Proposta\.([^\]]+)\]/g)].map((m) => m[1]!);
-  const has = (name: string, hide: boolean): boolean => total.FormulaVariables.some((v) => v.VariableName === `Proposta.${name}` && v.IsFieldHideVariable === hide);
+  const has = (f: QuoteField, name: string, hide: boolean): boolean => f.FormulaVariables.some((v) => v.VariableName === `Proposta.${name}` && v.IsFieldHideVariable === hide);
+  const formulaFields = api.fields.filter((f) => f.InternalFormula);
   const conditions = tpl.Pages.find((p) => p.Ordination === 1)?.BodySourceCode ?? '';
 
   return [
     { id: 'result', label: bi('Total includes Freight, and Freight is on the conditions page', 'O total inclui o Frete, e o Frete está na página de condições'),
-      pass: !!freight && (total.InternalFormula ?? '').includes('[Proposta.Frete]') && conditions.includes(freight.Key) },
+      pass: !!freight && /CIF/.test(freight.InternalFormula ?? '') && (total.InternalFormula ?? '').includes('[Proposta.Frete]') && conditions.includes(freight.Key) },
     { id: 'route', label: bi('Fields written by their Key route, never /Fields({Id})', 'Campos gravados pela rota da chave, nunca /Fields({Id})'),
       pass: !api.log.some((e) => /^\/Fields\(\d+\)/.test(e.req.path)) },
-    { id: 'vars', label: bi('Every [Proposta.X] in the formula has a variable', 'Todo [Proposta.X] da fórmula tem variável'),
-      pass: refs(total.InternalFormula).every((n) => has(n, false)) },
+    { id: 'vars', label: bi('Every [Proposta.X] in every formula has a variable', 'Todo [Proposta.X] de toda fórmula tem variável'),
+      pass: formulaFields.every((f) => refsOf(f.InternalFormula).every((n) => has(f, n, false))) },
     { id: 'hide', label: bi('The hide rule kept its variable', 'O ocultar campo manteve a variável'),
-      pass: refs(total.FieldHideFormula).every((n) => has(n, true)) },
+      pass: refsOf(total.FieldHideFormula).every((n) => has(total, n, true)) },
     { id: 'pages', label: bi('Every page of the template survived', 'Todas as páginas do modelo sobreviveram'),
       pass: tpl.Pages.length === 2 && tpl.Pages.some((p) => p.Ordination === 0) },
     { id: 'order', label: bi('No template shows a field that did not exist yet', 'Nenhum modelo exibe campo que ainda não existia'),
