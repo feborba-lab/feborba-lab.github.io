@@ -31,3 +31,7 @@ npm run build && npm run e2e
 6. How this site was built
 
 All data in the demos is fictional.
+
+## Bora (app de treino e dieta)
+
+Em `bora/` mora o **Bora**, um app pessoal e independente do portfólio: PWA que funciona offline, sem login e sem servidor. Publicado em **https://feborba-lab.github.io/bora/**. Regras e decisões em `CLAUDE.md`.

@@ -21,12 +21,27 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            bora/package-lock.json
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test --trace off
+      # Bora (app de treino e dieta): publicado em /bora/, dentro do mesmo site.
+      # Vem depois do build do portfólio porque aquele build limpa a pasta dist.
+      - run: npm ci
+        working-directory: bora
+      - run: npm run typecheck
+        working-directory: bora
+      - run: npm test
+        working-directory: bora
+      - run: npm run build
+        working-directory: bora
+      - run: npm run e2e
+        working-directory: bora
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:
