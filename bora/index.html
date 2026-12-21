@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#FF5B1F" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="Bora: treino e dieta no seu celular, sem login e sem internet." />
+    <title>Bora</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <script>
+      // Aplica o tema salvo antes de desenhar a tela, para não piscar.
+      try {
+        var t = localStorage.getItem('bora.tema');
+        if (t === 'claro' || t === 'escuro') document.documentElement.setAttribute('data-tema', t);
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>O Bora precisa de JavaScript para funcionar.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
