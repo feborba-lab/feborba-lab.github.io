@@ -17,15 +17,19 @@ svg { display: block; }
 #andar b { font-size: 2.4rem; font-weight: 400; line-height: 1; color: var(--ambar); font-variant-numeric: oldstyle-nums; }
 #andar span { font-style: italic; opacity: .82; }
 #pausa { width: 48px; height: 48px; opacity: .8; }
-#frase { position: absolute; top: calc(env(safe-area-inset-top) + 56px); left: 24px; right: 24px; text-align: center; font-style: italic; font-size: 1.02rem; opacity: 0; pointer-events: none; text-shadow: 0 1px 8px #000, 0 0 3px #000; }
+#objetivo { position: absolute; top: calc(env(safe-area-inset-top) + 50px); left: 8px; right: 8px; min-height: 44px; font-size: .95rem; color: var(--ambar); text-shadow: 0 1px 6px #000; }
+#quem button, #barra button { position: relative; }
+#quem button::after, #barra button::after { content: attr(data-nome); position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 3px; font-size: .72rem; line-height: 1; letter-spacing: .03em; white-space: nowrap; color: #f3e3c8; text-shadow: 0 1px 4px #000; }
+#tela.aviso p { max-width: 19rem; font-size: 1.12rem; line-height: 1.45; }
+#frase { background: radial-gradient(closest-side, rgba(7,9,18,.92) 60%, transparent); padding-block: .5rem; position: absolute; top: calc(env(safe-area-inset-top) + 96px); left: 24px; right: 24px; text-align: center; font-style: italic; font-size: 1.02rem; opacity: 0; pointer-events: none; text-shadow: 0 1px 8px #000, 0 0 3px #000; }
 #frase.viva { animation: frase 7s ease forwards; }
 @keyframes frase { 8% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
-#barra { position: absolute; bottom: calc(env(safe-area-inset-bottom) + 14px); left: 0; right: 0; display: flex; justify-content: center; gap: 2.2rem; pointer-events: none; }
+#barra { position: absolute; bottom: calc(env(safe-area-inset-bottom) + 26px); left: 0; right: 0; display: flex; justify-content: center; gap: 2.2rem; pointer-events: none; }
 #barra button { pointer-events: auto; width: 56px; height: 56px; border-radius: 50% 46% 52% 48%; border: 1px solid rgba(242,192,120,.35); background: rgba(20,50,60,.45); }
 #barra button:active { background: rgba(242,192,120,.25); transform: scale(.95); }
 #barra button:disabled { opacity: .3; }
 #poder[hidden], #esperar[hidden] { display: none; }
-#quem { position: absolute; bottom: calc(env(safe-area-inset-bottom) + 82px); left: 0; right: 0; display: flex; justify-content: center; gap: 1.2rem; pointer-events: none; }
+#quem { position: absolute; bottom: calc(env(safe-area-inset-bottom) + 104px); left: 0; right: 0; display: flex; justify-content: center; gap: 1.2rem; pointer-events: none; }
 #quem button { pointer-events: auto; width: 68px; height: 68px; border-radius: 50%; border: 2px solid rgba(243,227,200,.25); background: rgba(10,11,20,.75); opacity: .6; }
 #quem button svg { width: 42px; height: 42px; margin: auto; fill: currentColor; }
 #quem button .olho { stroke: #0a0b14; stroke-width: 2.4; stroke-linecap: round; fill: none; }

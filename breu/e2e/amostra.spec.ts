@@ -29,6 +29,12 @@ async function arrastar(page: Page, d: number): Promise<void> {
   await page.mouse.up();
 }
 
+/** Fecha o cartão de aviso, se a sala abriu um. */
+async function entendi(page: Page): Promise<void> {
+  const ok = page.getByRole('button', { name: /Entendi|Got it/ });
+  if (await ok.isVisible()) await ok.tap();
+}
+
 async function tocar(page: Page, p: number): Promise<void> {
   const c = await page.evaluate((p) => window.breu.cena.pontoNaTela(p), p);
   await page.touchscreen.tap(c.x, c.y);
@@ -45,6 +51,7 @@ test('joga as fases em sequência, do título ao fim da amostra', async ({ page 
   await page.getByRole('button', { name: 'Descer' }).tap();
   for (const fase of FASES) {
     await page.waitForFunction((id) => window.breu.jogo.fase.json.id === id && window.breu.jogo.estado.turno === 0 && !window.breu.cena.raptando, fase.json.id);
+    await entendi(page);
     for (const [i, a] of resolver(fase).solucao!.entries()) {
       if (a.t === 'andar') await arrastar(page, a.d);
       else if (a.t === 'vaga') {
@@ -73,6 +80,7 @@ test('desfazer, reiniciar, dica, pausa e andares funcionam', async ({ page }) =>
   await page.goto('/');
   await page.getByRole('button', { name: 'Andares' }).tap();
   await page.getByRole('button', { name: 'Andar 7', exact: true }).tap();
+  await entendi(page);
   await arrastar(page, 0);
   await expect.poll(() => turno(page)).toBe(1);
   await page.getByRole('button', { name: 'Desfazer' }).tap();
@@ -101,6 +109,7 @@ test('morrer recomeça a sala', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Andares' }).tap();
   await page.getByRole('button', { name: 'Andar 7', exact: true }).tap();
+  await entendi(page);
   await arrastar(page, 0);
   await expect.poll(() => turno(page)).toBe(1);
   await arrastar(page, 0);
@@ -117,6 +126,7 @@ test('os alvos de toque têm pelo menos 44 px', async ({ page }) => {
     expect(Math.min(r.width, r.height)).toBeGreaterThanOrEqual(44);
   }
   await page.getByRole('button', { name: 'Descer' }).tap();
+  await entendi(page);
   const [a, b] = await page.evaluate(() => [window.breu.cena.pontoNaTela(0), window.breu.cena.pontoNaTela(1)]);
   expect(b!.x - a!.x).toBeGreaterThanOrEqual(44);
 });

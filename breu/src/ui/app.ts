@@ -1,4 +1,5 @@
 /** Liga o núcleo à cena, ao som, aos gestos e às telas. */
+import { AVISOS } from './avisos.ts';
 import { acoes, estadoInicial, passo } from '../core/step.ts';
 import type { Acao, Direcao, Estado, Fase } from '../core/types.ts';
 import { mundo, vizinho } from '../core/world.ts';
@@ -45,6 +46,7 @@ export class Jogo {
     $('reiniciar').addEventListener('click', () => this.reiniciar());
     $('dica').addEventListener('click', () => this.abrirDica());
     $('pausa').addEventListener('click', () => this.telaPausa());
+    $('objetivo').addEventListener('click', () => this.avisar(true));
     $('esperar').addEventListener('click', () => {
       this.som.acordar();
       if (this.agir({ t: 'esperar' })) this.som.toque();
@@ -84,7 +86,20 @@ export class Jogo {
     if (anunciar) this.anunciar();
   }
 
+  /** Cartão com o objetivo e como mexer. Sozinho, só na primeira visita à sala. */
+  private avisar(pedido = false): void {
+    const id = this.fase.json.id;
+    const aviso = AVISOS[id];
+    if (!pedido && (!aviso || this.salvo.avisos.includes(id))) return;
+    if (!this.salvo.avisos.includes(id)) this.salvo.avisos.push(id);
+    gravar(this.salvo);
+    const linhas = (aviso ?? AVISOS[1]!)[this.salvo.idioma].map((l) => `<p>${l}</p>`).join('');
+    const el = this.tela('folha aviso', `<h2>${t('comoJogar')}</h2>${linhas}<nav><button class="principal" data-a="ok">${t('entendi')}</button></nav>`);
+    this.botao(el, '[data-a=ok]', () => this.fecharTela());
+  }
+
   private anunciar(): void {
+    this.avisar();
     const frase = HISTORIA[this.fase.json.id];
     const el = $('frase');
     el.textContent = frase ? tx(frase) : '';
@@ -180,6 +195,8 @@ export class Jogo {
     const espera = $('esperar');
     espera.hidden = !acoes(this.fase, this.estado).some((a) => a.t === 'esperar');
     espera.setAttribute('aria-label', t('esperar'));
+    for (const [id, chave] of [['quem-nina', 'Nina'], ['quem-vaga', 'Vaga'], ['desfazer', t('desfazer')], ['reiniciar', t('reiniciar')], ['esperar', t('rotuloEsperar')], ['dica', t('dica')], ['poder', t('poder')]] as const) $(id).dataset.nome = chave;
+    $('objetivo').textContent = t(this.fase.json.vaga === 'nenhuma' ? 'objetivo' : 'objetivoVaga');
     $('numero').textContent = String(this.fase.json.id);
     $('nome').textContent = tx(this.fase.json.nome);
     $<HTMLButtonElement>('desfazer').disabled = this.historico.length === 0;

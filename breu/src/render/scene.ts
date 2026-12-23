@@ -163,8 +163,8 @@ export class Cena {
     const W = this.app.screen.width;
     const H = this.app.screen.height;
     // A página de comparação tem um botão a mais no alto.
-    const topo = document.getElementById('visual') ? 140 : 92;
-    const base = 168; // botões e, acima deles, a escolha de quem mexer
+    const topo = document.getElementById('visual') ? 170 : 104;
+    const base = 196; // botões e, acima deles, a escolha de quem mexer
     this.s = Math.floor(Math.min((W - 8) / this.fase.w, (H - topo - base) / this.fase.h, 88));
     this.origem = { x: Math.round((W - this.s * this.fase.w) / 2), y: Math.round(topo + (H - topo - base - this.s * this.fase.h) / 2) };
     this.grao.width = W;
