@@ -41,10 +41,10 @@ if __name__ == '__main__':
          vaga='nenhuma', breu=['##>##', '##.##', '#._.#', '#...#', '#...#', '#...#', '##.##'], lanternas=[[2, 4]])
 
     fase(17, T('O sino', 'The bell'),
-         T('Quem investe não freia no vão; visto do lado certo, vira ponte.', 'What charges cannot brake at a gap; seen from the right side, it becomes a bridge.'),
-         ['boi'], ['##>##', '#._..', '#.#..', '#...#', '##.##'], [2, 4],
-         D(('Ele abaixa a cabeça antes de correr.', 'It lowers its head before running.'), ('Ele não para na beira do vão.', 'It does not stop at the edge.'), ('Apareça do outro lado do buraco e saia da frente.', 'Show yourself across the hole, then step aside.')),
-         vaga='nenhuma', bois=[[4, 1]], lampioes=[{'em': [1, 3], 'raio': 9}])
+         T('Quem guarda a porta também pode ser o peso dela: é preciso levá-lo até a placa.', 'What guards the door can also be its weight: you have to bring it onto the plate.'),
+         ['boi', 'placa'], ['#>###', '#A###', '#...#', '#a..#', '#...#'], [2, 4],
+         D(('A porta abre enquanto algo pesado estiver na placa.', 'The door stays open while something heavy sits on the plate.'), ('Ele só enxerga o que está aceso, e a lamparina se empurra.', 'It only sees what is lit, and the lamp can be pushed.'), ('Ele corre até bater: escolha de onde ele vai ver Nina.', 'It runs until it hits something: choose where it sees you from.')),
+         vaga='nenhuma', bois=[[2, 2]], lanternas=[[2, 3]])
 
     fase(18, T('Cantiga', 'Lullaby'),
          T('Cantando, os vultos dão um passo para onde se pede, até para dentro do vão.', 'When you sing, the shapes step where asked, even into the gap.'),

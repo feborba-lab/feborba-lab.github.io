@@ -24,7 +24,7 @@ As linhas 1 a 10 são as salas que existem hoje (`python3 scripts/tabela.py`). D
 | 14 | A alavanca | Há coisas que se usam esbarrando, e uma cortina que barra a luz sem barrar gente. | vaga | 2 |
 | 15 | O andar de cima | O que cai em cima aparece embaixo, onde faz falta. | caixa | 3 |
 | 16 | Sozinha | Sem a Vaga, resta empurrar a luz que houver. | vaga, sombra | 3 |
-| 17 | O sino | Quem investe não freia no vão; visto do lado certo, vira ponte. | placa | 2 |
+| 17 | O sino | Quem guarda a porta também pode ser o peso dela: é preciso levá-lo até a placa. | placa | 2 |
 | 18 | Cantiga | Cantando, os vultos dão um passo para onde se pede, até para dentro do vão. | duplas, caixa | 3 |
 | 19 | Onde ela ficou | Voltar um andar: ela esperava lá em cima. | combinação | 4 |
 | 20 | O boi do farol | O guardião só investe no que vê aceso; quem manda na luz manda nele, até ele virar o peso da porta. | luz fixa, turnos | 3 |

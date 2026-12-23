@@ -13,8 +13,8 @@
 https://claude.ai/artifact/PXqx3JyKJLpVSAfehD4NJF (Chrome, na sua conta). "Andares" para começar do 1. Deslizar anda, tocar numa casa manda a Vaga, tocar na Nina chama, segurar espera.
 
 ## O que falhou ou ficou fraco
-- O crítico é uma IA jogando em texto. Ele achou boas: 11, 12, 13, 15, 16, 19. **A 17 é óbvia** (serve para apresentar o boi). A 2 e a 7 também.
-- **A 20 foi refeita depois do último teste dele** (ele não passou da versão longa; a nova tem 18 jogadas e não foi testada por ele).
+- O crítico é uma IA jogando em texto. Ele achou boas: 11, 12, 13, 15, 16, 19. A 2 e a 7 são óbvias.
+- **O chefe (20) é o ponto fraco:** o crítico não passou. Ele quebrou a parede, mas não percebeu que o boi serve de peso. Por isso refiz a 17 para ensinar justamente isso antes; a 17 nova não foi testada por ele.
 - Não têm sala ainda: espelho e farol, espinhos, chão rachado, boneca de cera, giz, fio, sombra, natureza. O eco tem um rascunho bom (`rascunhos/ato2-eco.json`).
 - Quase nada de pistas de história no cenário: só as cenas do 16 e do 19.
 - Não medi fluidez nem bateria num Android de verdade.
