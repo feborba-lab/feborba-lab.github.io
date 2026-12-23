@@ -6,28 +6,28 @@ type C = CanvasRenderingContext2D;
 
 const L = 360;
 const A = 640;
-const TAU = Math.PI * 2;
+export const TAU = Math.PI * 2;
 
 /** 0 antes de `a`, 1 depois de `b`, suave no meio. */
-const passo = (t: number, a: number, b: number): number => {
+export const passo = (t: number, a: number, b: number): number => {
   const k = Math.min(1, Math.max(0, (t - a) / (b - a)));
   return k * k * (3 - 2 * k);
 };
-const mistura = (a: number, b: number, k: number): number => a + (b - a) * k;
+export const mistura = (a: number, b: number, k: number): number => a + (b - a) * k;
 
-function fundo(c: C, cor: string): void {
+export function fundo(c: C, cor: string): void {
   c.fillStyle = cor;
   c.fillRect(-L, -A, L * 3, A * 3);
 }
 
-function elipse(c: C, x: number, y: number, rx: number, ry: number, cor: string): void {
+export function elipse(c: C, x: number, y: number, rx: number, ry: number, cor: string): void {
   c.fillStyle = cor;
   c.beginPath();
   c.ellipse(x, y, Math.max(0, rx), Math.max(0, ry), 0, 0, TAU);
   c.fill();
 }
 
-function poligono(c: C, cor: string, ...p: number[]): void {
+export function poligono(c: C, cor: string, ...p: number[]): void {
   c.fillStyle = cor;
   c.beginPath();
   c.moveTo(p[0]!, p[1]!);
@@ -36,7 +36,7 @@ function poligono(c: C, cor: string, ...p: number[]): void {
   c.fill();
 }
 
-function halo(c: C, x: number, y: number, r: number, cor: string, alfa = 1): void {
+export function halo(c: C, x: number, y: number, r: number, cor: string, alfa = 1): void {
   if (r <= 0 || alfa <= 0) return;
   const g = c.createRadialGradient(x, y, 0, x, y, r);
   g.addColorStop(0, `rgba(${cor},${0.85 * alfa})`);
@@ -47,7 +47,7 @@ function halo(c: C, x: number, y: number, r: number, cor: string, alfa = 1): voi
 }
 
 /** A Vaga: gota de fogo com dois olhos. */
-function vaga(c: C, x: number, y: number, r: number, t: number, ouro = '#fff1c4'): void {
+export function vaga(c: C, x: number, y: number, r: number, t: number, ouro = '#fff1c4'): void {
   if (r <= 0) return;
   halo(c, x, y, r * 7, '255,196,110');
   const ponta = Math.sin(t * 7) * r * 0.25;
@@ -75,22 +75,6 @@ function nina(c: C, x: number, y: number, h: number, capa = '#8c2f3c'): void {
   elipse(c, x, y - h * 0.76, h * 0.2, h * 0.2, '#1a1022');
   elipse(c, x - h * 0.07, y - h * 0.74, h * 0.026, h * 0.032, '#f3e9d8');
   elipse(c, x + h * 0.07, y - h * 0.74, h * 0.026, h * 0.032, '#f3e9d8');
-}
-
-/** A mãe: figura grande, de vestido comprido e cabelo preso. */
-function mae(c: C, x: number, y: number, h: number, alfa = 1): void {
-  c.globalAlpha = alfa;
-  poligono(c, '#3a2b52', x - h * 0.1, y - h * 0.7, x + h * 0.1, y - h * 0.7, x + h * 0.24, y, x - h * 0.24, y);
-  elipse(c, x, y - h * 0.82, h * 0.13, h * 0.14, '#2a1d3c');
-  elipse(c, x + h * 0.09, y - h * 0.93, h * 0.065, h * 0.065, '#2a1d3c');
-  c.globalAlpha = 1;
-}
-
-function farol(c: C, x: number, y: number, cor: string): void {
-  poligono(c, cor, x - 34, y, x - 22, y - 190, x + 22, y - 190, x + 34, y);
-  c.fillRect(x - 30, y - 196, 60, 8);
-  c.fillRect(x - 18, y - 232, 36, 36);
-  poligono(c, cor, x - 26, y - 232, x, y - 256, x + 26, y - 232);
 }
 
 function touro(c: C, x: number, y: number, s: number, deita: number, dorme: boolean): void {
@@ -171,52 +155,6 @@ export interface Cena {
 }
 
 export const CENAS: Record<string, Cena> = {
-  // A promessa: a mãe vira o farol para dentro, a noite escorre para baixo da terra.
-  promessa: {
-    dur: 10,
-    frase: { pt: 'Na vila de Nina, faz anos que não anoitece.', en: 'In Nina’s village, night has not fallen for years.' },
-    desenhar(c, t) {
-      const gira = passo(t, 3.2, 4.4);
-      const desce = passo(t, 6.8, 9.6);
-      c.save();
-      c.translate(0, -desce * 380);
-      fundo(c, '#efe3c8');
-      poligono(c, '#c9ab7c', 0, 420, L, 420, L, A + 400, 0, A + 400);
-      c.fillStyle = '#6d5a6e';
-      farol(c, 180, 420, '#6d5a6e');
-      // O facho gira do céu para dentro da terra.
-      const ang = mistura(-0.15, Math.PI / 2, gira);
-      c.save();
-      c.translate(180, 208);
-      c.rotate(ang);
-      poligono(c, 'rgba(255,214,120,.55)', 0, -8, 420, -70, 420, 70, 0, 8);
-      c.restore();
-      halo(c, 180, 208, 90, '255,214,120');
-      // A noite escorre por baixo do farol.
-      const noite = passo(t, 4.4, 6.6);
-      if (noite > 0) {
-        const fundoDaMancha = 430 + 420 * noite;
-        const borda: number[] = [];
-        for (let lado = -1; lado <= 1; lado += 2)
-          for (let i = 0; i <= 12; i++) {
-            const k = lado < 0 ? i / 12 : 1 - i / 12;
-            const larg = (14 + 96 * k * noite) * (1 + 0.22 * Math.sin(k * 17 + t * 2 + lado));
-            borda.push(180 + lado * larg, mistura(418, fundoDaMancha, k));
-          }
-        poligono(c, '#141026', ...borda);
-        for (const [dx, atraso] of [[-58, 0.5], [12, 0.8], [66, 0.65]] as const) elipse(c, 180 + dx, fundoDaMancha + 46 * passo(noite, atraso, 1), 8, 20 * passo(noite, atraso, 1), '#141026');
-      }
-      // A mãe ao lado da menina; depois ela se desfaz numa chama.
-      const some = passo(t, 5.4, 6.4);
-      mae(c, 240, 520, 130, 1 - some);
-      nina(c, 110 + passo(t, 1, 2.4) * 40, 520, 70);
-      if (desce > 0) poligono(c, `rgba(11,12,22,${desce})`, 0, 560, L, 560, L, A + 400, 0, A + 400);
-      if (some > 0) vaga(c, mistura(240, 180, desce), mistura(440, 700, desce), 13 * some, t);
-      if (desce > 0.3) nina(c, 130, mistura(520, 780, passo(t, 7.6, 9.6)), 70);
-      c.restore();
-    },
-  },
-
   // O sapo canta, a luz o alcança e o canto vira pedra.
   voz: {
     dur: 4.5,

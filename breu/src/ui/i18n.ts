@@ -15,6 +15,7 @@ const TEXTOS = {
   dica: { pt: 'Dica', en: 'Hint' },
   poder: { pt: 'Poder', en: 'Power' },
   esperar: { pt: 'Esperar um turno', en: 'Wait a turn' },
+  historia: { pt: 'Ver a história', en: 'Watch the story' },
   objetivo: { pt: 'Leve a Nina até a escada ⓘ', en: 'Take Nina to the stairs ⓘ' },
   objetivoVaga: { pt: 'Leve a Nina e a Vaga até a escada ⓘ', en: 'Take Nina and Vaga to the stairs ⓘ' },
   entendi: { pt: 'Entendi', en: 'Got it' },

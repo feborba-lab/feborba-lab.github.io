@@ -41,5 +41,5 @@
 ## Textos e cenas (pedido do dono)
 - **Nomes nos botões, objetivo na tela e avisos curtos nas primeiras salas.** Substitui a regra "sem texto explicando mecânica", a pedido do dono e do primeiro testador. O aviso aparece uma vez; tocar no objetivo reabre.
 - **Cenas curtas** (`src/ui/cenas.ts`, roteiro em `docs/NARRATIVA.md`): andares 1, 3, 9, 19, 20 e 24; a do 16 já acontecia no próprio tabuleiro. Tocam uma vez e um toque pula. Frases nas cenas 1, 19 e 24 substituem o limite de "uma frase por ato".
-- **Final proposto** no roteiro (Nina apaga a Vaga e anoitece): ainda não implementado, aguarda o dono.
+- **Final aprovado** (Nina apaga a Vaga e anoitece): entra quando a fase 100 existir.
 

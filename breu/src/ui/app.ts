@@ -1,5 +1,6 @@
 /** Liga o núcleo à cena, ao som, aos gestos e às telas. */
 import { AVISOS } from './avisos.ts';
+import { tocarAbertura } from './abertura.ts';
 import { CENAS, tocarCena } from './cenas.ts';
 import { acoes, estadoInicial, passo } from '../core/step.ts';
 import type { Acao, Direcao, Estado, Fase } from '../core/types.ts';
@@ -112,8 +113,23 @@ export class Jogo {
     });
   }
 
+  private filme(depois: () => void): void {
+    this.travado = true;
+    this.som.acordar();
+    tocarAbertura(this.salvo.idioma, this.salvo.menosMovimento, (inicios, primeiro) => this.som.trilha(inicios, primeiro), () => {
+      this.travado = false;
+      this.som.clima(1);
+      depois();
+    });
+  }
+
   private anunciar(): void {
-    const cena = ({ 1: 'promessa', 3: 'voz', 9: 'cacador' } as const)[this.fase.json.id as 1 | 3 | 9];
+    if (this.fase.json.id === 1 && !this.salvo.cenas.includes('abertura')) {
+      this.salvo.cenas.push('abertura');
+      gravar(this.salvo);
+      return this.filme(() => this.apresentar());
+    }
+    const cena = ({ 3: 'voz', 9: 'cacador' } as const)[this.fase.json.id as 3 | 9];
     if (cena) return this.cenar(cena, () => this.apresentar());
     this.apresentar();
   }
@@ -467,8 +483,10 @@ export class Jogo {
       `<div class="marca">${LOGO}</div>
        <nav><button class="principal" data-a="jogar">${t(comecou ? 'continuar' : 'jogar')}</button>
        <button data-a="andares">${t('andares')}</button>
-       <button data-a="opcoes">${t('opcoes')}</button></nav>`,
+       <button data-a="opcoes">${t('opcoes')}</button>
+       <button data-a="historia">${t('historia')}</button></nav>`,
     );
+    this.botao(el, '[data-a=historia]', () => this.filme(() => {}));
     this.botao(el, '[data-a=jogar]', () => {
       this.fecharTela();
       this.abrir(this.salvo.atual);

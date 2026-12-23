@@ -88,6 +88,47 @@ export class Som {
     this.filtro.frequency.setTargetAtTime(luz ? 9000 : 850, this.ctx.currentTime, 0.18);
   }
 
+  /** Música da abertura, plano a plano. Devolve como calá-la. */
+  trilha(inicios: number[], primeiro = 0): () => void {
+    const ctx = this.ctx;
+    if (!ctx || !this.ligado) return () => {};
+    this.clima(1);
+    const mesa = ctx.createGain();
+    mesa.connect(this.filtro);
+    const t0 = ctx.currentTime;
+    const soar = (f: number, quando: number, dur: number, vol: number, ataque: number, tipo: OscillatorType = 'sine'): void => {
+      const o = ctx.createOscillator();
+      o.type = tipo;
+      o.frequency.value = f;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t0 + quando);
+      g.gain.exponentialRampToValueAtTime(vol, t0 + quando + ataque);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + quando + dur);
+      o.connect(g).connect(mesa);
+      o.start(t0 + quando);
+      o.stop(t0 + quando + dur + 0.05);
+    };
+    // Um acorde por plano: claro na vila, tenso no medo, fundo na descida.
+    const acordes = [
+      [146.8, 220, 370], [146.8, 220, 349.2], [138.6, 207.7, 293.7], [174.6, 261.6, 440], [146.8, 220, 329.6],
+      [196, 293.7, 493.9], [185, 277.2, 370], [73.4, 103.8, 155.6], [174.6, 220, 329.6], [146.8, 220, 440],
+    ];
+    inicios.forEach((em, n) => {
+      const i = primeiro + n;
+      const dur = (inicios[n + 1] ?? em + 13) - em + 2;
+      for (const f of acordes[i] ?? []) soar(f, em, dur, 0.022, 2.2, i === 7 ? 'triangle' : 'sine');
+      if (i === 0 || i === 1 || i === 3 || i === 9)
+        CANCAO.forEach((f, k) => {
+          if (i === 9 && k > 2) return;
+          for (const [h, v] of [[1, 0.06], [3, 0.008]] as const) soar(f * h, em + 1.4 + k * 0.85, 1.9 / h, v, 0.02);
+        });
+    });
+    return () => {
+      mesa.gain.setTargetAtTime(0, ctx.currentTime, 0.25);
+      window.setTimeout(() => mesa.disconnect(), 1500);
+    };
+  }
+
   private tom(f: number, dur: number, vol: number, tipo: OscillatorType = 'sine', quando = 0, deslize = 1): void {
     const ctx = this.ctx;
     if (!ctx || !this.ligado) return;
