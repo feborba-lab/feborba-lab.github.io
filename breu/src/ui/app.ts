@@ -1,7 +1,7 @@
 /** Liga o núcleo à cena, ao som, aos gestos e às telas. */
 import { acoes, estadoInicial, passo } from '../core/step.ts';
 import type { Acao, Direcao, Estado, Fase } from '../core/types.ts';
-import { mundo, posVaga } from '../core/world.ts';
+import { mundo, vizinho } from '../core/world.ts';
 import { FASES } from '../levels/index.ts';
 import type { Som, Superficie } from '../audio/audio.ts';
 import type { Cena } from '../render/scene.ts';
@@ -11,7 +11,7 @@ import { carregar, gravar } from './save.ts';
 const $ = <T extends HTMLElement = HTMLElement>(id: string): T => document.getElementById(id) as T;
 
 const ARRASTE = 24;
-const SEGURAR = 420;
+const SEGURAR = 550;
 
 /** Um desenho por poder: chama, troca, giz, fio, sino, boneco duplo e meia-lua. */
 const ICONES = {
@@ -45,6 +45,8 @@ export class Jogo {
     $('reiniciar').addEventListener('click', () => this.reiniciar());
     $('dica').addEventListener('click', () => this.abrirDica());
     $('pausa').addEventListener('click', () => this.telaPausa());
+    $('quem-nina').addEventListener('click', () => this.escolher('nina'));
+    $('quem-vaga').addEventListener('click', () => this.escolher('vaga'));
     $('poder').addEventListener('click', () => {
       this.som.acordar();
       this.usarPoder();
@@ -68,6 +70,7 @@ export class Jogo {
     this.estado = estadoInicial(this.fase);
     this.historico = [];
     this.armado = false;
+    this.quem = 'nina';
     this.dicas = 0;
     this.travado = false;
     this.salvo.atual = this.fase.json.id;
@@ -97,6 +100,43 @@ export class Jogo {
   }
 
   private armado = false;
+  private quem: 'nina' | 'vaga' = 'nina';
+
+  private escolher(quem: 'nina' | 'vaga'): void {
+    if (this.travado || (quem === 'vaga' && this.estado.vaga === -2)) return;
+    this.som.acordar();
+    this.som.toque();
+    this.quem = quem;
+    this.armado = false;
+    this.atualizarCabecalho();
+  }
+
+  /** Casas vizinhas para onde um passo faz alguma coisa (sem convidar para um buraco à vista). */
+  private passos(): { p: number; d: Direcao }[] {
+    const { terreno } = mundo(this.fase, this.estado);
+    const r: { p: number; d: Direcao }[] = [];
+    for (const a of acoes(this.fase, this.estado)) {
+      if (a.t !== 'andar' || passo(this.fase, this.estado, a).estado === this.estado) continue;
+      const p = vizinho(this.fase, this.estado.nina, a.d);
+      if (p >= 0 && terreno[p] !== '_') r.push({ p, d: a.d });
+    }
+    return r;
+  }
+
+  private atualizarQuem(): void {
+    if (this.estado.vaga === -2) this.quem = 'nina';
+    for (const q of ['nina', 'vaga'] as const) {
+      const b = $<HTMLButtonElement>(`quem-${q}`);
+      b.setAttribute('aria-pressed', String(this.quem === q));
+      b.setAttribute('aria-label', t(q === 'nina' ? 'nina' : 'luzinha'));
+    }
+    $<HTMLButtonElement>('quem-vaga').disabled = this.estado.vaga === -2;
+    this.cena.guiar({
+      quem: this.quem,
+      passos: this.quem === 'nina' ? this.passos() : [],
+      voos: this.quem === 'vaga' ? acoes(this.fase, this.estado).flatMap((a) => (a.t === 'vaga' && passo(this.fase, this.estado, a).estado !== this.estado ? [a.p] : [])) : [],
+    });
+  }
 
   private atualizarPoder(): void {
     const botao = $<HTMLButtonElement>('poder');
@@ -129,6 +169,7 @@ export class Jogo {
 
   private atualizarCabecalho(): void {
     this.atualizarPoder();
+    this.atualizarQuem();
     $('numero').textContent = String(this.fase.json.id);
     $('nome').textContent = tx(this.fase.json.nome);
     $<HTMLButtonElement>('desfazer').disabled = this.historico.length === 0;
@@ -261,11 +302,31 @@ export class Jogo {
       this.atualizarPoder();
       return;
     }
-    const emVaga = p === posVaga(this.estado);
-    const acao: Acao = p === this.estado.nina || (emVaga && this.estado.vaga >= 0) ? { t: 'chamar' } : { t: 'vaga', p };
-    const ok = this.agir(acao);
-    this.cena.marcar(p, ok);
-    if (!ok) this.som.negar();
+    const nina = this.estado.nina;
+    const separada = this.estado.vaga >= 0;
+    const emVaga = separada && p === this.estado.vaga;
+    if (this.quem === 'vaga') {
+      // Tocar em Nina ou na própria Vaga chama; em qualquer outra casa, manda.
+      if (p === nina && !separada) return this.escolher('nina');
+      const ok = this.agir(p === nina || emVaga ? { t: 'chamar' } : { t: 'vaga', p });
+      this.cena.marcar(p, ok);
+      if (!ok) return this.som.negar();
+      return this.escolher('nina');
+    }
+    if (emVaga) return this.escolher('vaga');
+    if (p === nina) {
+      // Tocar na Nina: chama a Vaga de volta; com ela junto, espera um turno.
+      if (this.agir(separada ? { t: 'chamar' } : { t: 'esperar' })) this.cena.marcar(p, true);
+      return;
+    }
+    const vizinha = this.passos().find((v) => v.p === p);
+    if (vizinha) return this.andar(vizinha.d);
+    // Longe demais para Nina: o retrato da Vaga pisca, mostrando quem vai lá.
+    this.som.negar();
+    const botao = $('quem-vaga');
+    botao.classList.remove('chama');
+    void botao.offsetWidth;
+    botao.classList.add('chama');
   }
 
   private ligarGestos(): void {
@@ -284,8 +345,10 @@ export class Jogo {
       palco.setPointerCapture(e.pointerId);
       timer = window.setTimeout(() => {
         if (!inicio) return;
+        // Só consome o gesto se houve espera: um deslize lento continua valendo.
+        if (!this.agir({ t: 'esperar' })) return;
         inicio.usado = true;
-        if (this.agir({ t: 'esperar' })) this.som.toque();
+        this.som.toque();
       }, SEGURAR);
     });
     palco.addEventListener('pointermove', (e) => {
@@ -316,6 +379,7 @@ export class Jogo {
       else if (e.key === 'r') this.reiniciar();
       else if (e.key === ' ') this.agir({ t: 'esperar' });
       else if (e.key === 'p') this.usarPoder();
+      else if (e.key === 'v') this.escolher(this.quem === 'nina' ? 'vaga' : 'nina');
     });
   }
 

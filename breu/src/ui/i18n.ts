@@ -14,6 +14,8 @@ const TEXTOS = {
   reiniciar: { pt: 'Reiniciar', en: 'Restart' },
   dica: { pt: 'Dica', en: 'Hint' },
   poder: { pt: 'Poder', en: 'Power' },
+  nina: { pt: 'Mexer a Nina', en: 'Move Nina' },
+  luzinha: { pt: 'Mexer a Vaga', en: 'Move Vaga' },
   outraDica: { pt: 'Mais uma dica', en: 'Another hint' },
   fechar: { pt: 'Fechar', en: 'Close' },
   som: { pt: 'Som', en: 'Sound' },

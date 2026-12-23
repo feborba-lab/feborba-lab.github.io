@@ -23,6 +23,12 @@ interface Particula {
   dura: number;
 }
 
+export interface Guias {
+  quem: 'nina' | 'vaga';
+  passos: { p: number; d: number }[];
+  voos: number[];
+}
+
 export class Cena {
   readonly app = new Application();
   movimento = true;
@@ -57,6 +63,9 @@ export class Cena {
   private olhos: Graphics[] = [];
   private mariposas: Graphics[] = [];
   private olhar!: Graphics;
+  private guia!: Graphics;
+  /** Quem o dedo está mexendo e para onde pode ir: marcado no chão. */
+  private guias: Guias = { quem: 'nina', passos: [], voos: [] };
   private lanternas: Graphics[] = [];
   private espelhos: Graphics[] = [];
   private alavancas: Graphics[] = [];
@@ -117,7 +126,7 @@ export class Cena {
     const H = this.app.screen.height;
     // A página de comparação tem um botão a mais no alto.
     const topo = document.getElementById('visual') ? 140 : 92;
-    const base = 92;
+    const base = 168; // botões e, acima deles, a escolha de quem mexer
     this.s = Math.floor(Math.min((W - 8) / this.fase.w, (H - topo - base) / this.fase.h, 88));
     this.origem = { x: Math.round((W - this.s * this.fase.w) / 2), y: Math.round(topo + (H - topo - base - this.s * this.fase.h) / 2) };
     this.grao.width = W;
@@ -258,6 +267,8 @@ export class Cena {
       this.sala.addChild(g);
       return g;
     };
+    this.guia = new Graphics();
+    this.sala.addChild(this.guia);
     this.quietos = estado.quietos.map((q) => criar(q.pos));
     this.olhos = estado.olhos.map(criar);
     this.mariposas = estado.mariposas.map(criar);
@@ -378,6 +389,7 @@ export class Cena {
       desenharCulpado(this.culpado.g, s, this.culpado.t);
     }
     this.nina.medo = this.emPerigo();
+    this.desenharGuias();
     this.olhar.clear();
     const passo = [-this.fase.w, 1, this.fase.w, -1];
     // O boi preparado mostra por onde vai passar.
@@ -514,6 +526,41 @@ export class Cena {
     g.position.set(c.x, c.y);
     this.sala.addChild(g);
     this.culpado = { g, t: 0 };
+  }
+
+  guiar(g: Guias): void {
+    this.guias = g;
+  }
+
+  private desenharGuias(): void {
+    const g = this.guia.clear();
+    if (this.estado.status !== 'jogando') return;
+    const s = this.s;
+    const pulsa = this.movimento ? 0.5 + 0.5 * Math.sin(this.tempo * 3.2) : 0.5;
+    if (this.guias.quem === 'nina') {
+      // Setas nas casas vizinhas: é para lá que um deslize (ou um toque) leva.
+      for (const { p, d } of this.guias.passos) {
+        const c = this.centro(p);
+        const [dx, dy] = [[0, -1], [1, 0], [0, 1], [-1, 0]][d]!;
+        const ox = c.x - dx! * s * (0.2 - pulsa * 0.05);
+        const oy = c.y - dy! * s * (0.2 - pulsa * 0.05);
+        const pontos = [ox - dy! * s * 0.15, oy + dx! * s * 0.15, ox + dx! * s * 0.13, oy + dy! * s * 0.13, ox + dy! * s * 0.15, oy - dx! * s * 0.15];
+        for (const [largura, cor] of [[0.11, 0x1a1020], [0.055, 0xfff4dc]] as const) {
+          g.moveTo(pontos[0]!, pontos[1]!).lineTo(pontos[2]!, pontos[3]!).lineTo(pontos[4]!, pontos[5]!)
+            .stroke({ width: s * largura, color: cor, alpha: 0.9, cap: 'round', join: 'round' });
+        }
+      }
+    } else {
+      for (const p of this.guias.voos) {
+        const c = this.centro(p);
+        g.circle(c.x, c.y, s * (0.3 + pulsa * 0.03)).fill({ color: 0xffe2a0, alpha: 0.12 }).stroke({ width: s * 0.05, color: 0xffd27a, alpha: 0.95 });
+      }
+    }
+    // Um anel no chão mostra quem está escolhido.
+    const quem = this.guias.quem === 'nina' ? this.nina : this.vaga;
+    const y = quem.y + (this.guias.quem === 'nina' ? s * 0.33 : s * 0.12);
+    g.ellipse(quem.x, y, s * (0.36 + pulsa * 0.04), s * (0.15 + pulsa * 0.02))
+      .stroke({ width: s * 0.06, color: this.guias.quem === 'nina' ? 0xfff4dc : 0xffd27a });
   }
 
   /** A Vaga se desprende de Nina e sobe pelo poço até sumir. */

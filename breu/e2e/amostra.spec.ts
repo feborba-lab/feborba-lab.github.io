@@ -47,7 +47,10 @@ test('joga as fases em sequência, do título ao fim da amostra', async ({ page 
     await page.waitForFunction((id) => window.breu.jogo.fase.json.id === id && window.breu.jogo.estado.turno === 0, fase.json.id);
     for (const [i, a] of resolver(fase).solucao!.entries()) {
       if (a.t === 'andar') await arrastar(page, a.d);
-      else if (a.t === 'vaga') await tocar(page, a.p);
+      else if (a.t === 'vaga') {
+        await page.locator('#quem-vaga').tap();
+        await tocar(page, a.p);
+      }
       else if (a.t === 'chamar') await tocar(page, await page.evaluate(() => window.breu.jogo.estado.nina));
       else if (a.t === 'poder') {
         await page.locator('#poder').tap();
@@ -55,7 +58,7 @@ test('joga as fases em sequência, do título ao fim da amostra', async ({ page 
         else if (a.p !== undefined) await tocar(page, a.p);
       } else {
         await page.mouse.down();
-        await page.waitForTimeout(500);
+        await page.waitForTimeout(700);
         await page.mouse.up();
       }
       await expect.poll(() => turno(page), { message: `fase ${fase.json.id}, ação ${i + 1}` }).toBe(i + 1);

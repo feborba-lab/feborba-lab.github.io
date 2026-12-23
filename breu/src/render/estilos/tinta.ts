@@ -156,22 +156,39 @@ function saida(c: Ctx, x: number, y: number, s: number, luz: boolean): void {
   c.strokeRect(x + s * 0.08, y + s * 0.06, s * 0.84, s * 0.9);
 }
 
+/** O sinal que liga placa e porta: o mesmo desenho nas duas. */
+function sinal(c: Ctx, cx: number, cy: number, r: number, cor: string): void {
+  c.fillStyle = cor;
+  c.beginPath();
+  c.moveTo(cx, cy - r);
+  c.lineTo(cx + r, cy);
+  c.lineTo(cx, cy + r);
+  c.lineTo(cx - r, cy);
+  c.closePath();
+  c.fill();
+}
+
+/**
+ * Laje de pressão quase do tamanho da casa: escura sobre o piso claro, com aro
+ * claro, para se ver mesmo com alguém em cima. Solta, está alta; apertada,
+ * afunda e o sinal acende.
+ */
 function placa(c: Ctx, x: number, y: number, s: number, apertada: boolean, luz: boolean): void {
-  const cy = y + s * (apertada ? 0.55 : 0.5);
-  c.fillStyle = 'rgba(0,0,0,.45)';
-  c.beginPath();
-  c.ellipse(x + s / 2, y + s * 0.57, s * 0.34, s * 0.27, 0, 0, TAU);
-  c.fill();
-  c.fillStyle = luz ? '#c8a24a' : '#6fae9e';
-  c.beginPath();
-  c.ellipse(x + s / 2, cy, s * 0.32, s * 0.25, 0, 0, TAU);
-  c.fill();
-  c.strokeStyle = '#2a1c0c';
-  c.lineWidth = Math.max(1.5, s * 0.03);
-  c.stroke();
-  c.beginPath();
-  c.ellipse(x + s / 2, cy, s * 0.18, s * 0.13, 0, 0, TAU);
-  c.stroke();
+  const alto = apertada ? 0 : s * 0.07;
+  const m = s * 0.07;
+  c.fillStyle = 'rgba(0,0,0,.55)';
+  c.fillRect(x + m, y + m + s * 0.03, s - m * 2, s - m * 2);
+  c.fillStyle = luz ? '#5a3418' : '#0c2a33';
+  c.fillRect(x + m, y + m + s * 0.02, s - m * 2, s - m * 2.3);
+  c.fillStyle = luz ? '#1f4a55' : '#2f6d72';
+  c.fillRect(x + m, y + m + s * 0.07 - alto, s - m * 2, s - m * 2.3 - s * 0.07);
+  c.strokeStyle = apertada ? '#9dffd0' : '#fff6de';
+  c.lineWidth = Math.max(2, s * 0.06);
+  c.strokeRect(x + m + s * 0.04, y + m + s * 0.11 - alto, s - m * 2 - s * 0.08, s - m * 2.3 - s * 0.15);
+  // Cantos com rebite, que aparecem em volta de quem estiver pisando.
+  c.fillStyle = '#fff6de';
+  for (const px of [0.14, 0.86]) for (const py of [0.2, 0.78]) c.fillRect(x + px * s - s * 0.035, y + py * s - alto, s * 0.07, s * 0.07);
+  sinal(c, x + s / 2, y + s * 0.52 - alto, s * 0.17, apertada ? '#9dffd0' : '#f2c078');
 }
 
 function porta(c: Ctx, x: number, y: number, s: number, aberta: boolean, luz: boolean): void {
@@ -188,6 +205,8 @@ function porta(c: Ctx, x: number, y: number, s: number, aberta: boolean, luz: bo
   ret(c, metal, x, y, s, s * 0.14);
   ret(c, fio, x, y + s * 0.14, s, s * 0.025);
   if (!aberta) ret(c, fio, x + s * 0.14, y + s * 0.62, s * 0.72, s * 0.045);
+  sinal(c, x + s / 2, y + s * 0.14, s * 0.13, '#1a0f08');
+  sinal(c, x + s / 2, y + s * 0.14, s * 0.09, aberta ? '#9dffd0' : '#f2c078');
 }
 
 function caixa(g: Graphics, s: number, luz: boolean): void {

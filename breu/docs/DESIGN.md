@@ -148,3 +148,10 @@ Ordem do turno: ação → luz → quedas → Quietos → mariposas → placas �
 ### Arco do ato
 1–10 descobrir a luz e as criaturas · 11–15 empurrar luz e pegar poderes · fim do 15: a Vaga sobe sozinha ·
 16–18 Nina sem ela · 19 volta um andar para buscá-la · 20 o boi do farol.
+
+## Controles (revisto em 23/12, a pedido do dono)
+- Dois retratos grandes, **Nina** e **Vaga**: o aceso é quem o dedo mexe. Um anel no chão marca a escolhida.
+- Com Nina: setas nas casas para onde dá para andar; deslizar ou tocar na seta. Tocar nela chama a Vaga (ou espera, se já juntas).
+- Com a Vaga: anéis nas casas que ela alcança; tocar manda e a escolha volta para Nina.
+- Deslizar sempre anda com Nina. Tocar longe com Nina pisca o retrato da Vaga.
+- Morte: **recomeça a sala** (substitui qualquer menção anterior a "voltar um turno").

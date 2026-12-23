@@ -25,6 +25,17 @@ svg { display: block; }
 #barra button:active { background: rgba(242,192,120,.25); transform: scale(.95); }
 #barra button:disabled { opacity: .3; }
 #poder[hidden] { display: none; }
+#quem { position: absolute; bottom: calc(env(safe-area-inset-bottom) + 82px); left: 0; right: 0; display: flex; justify-content: center; gap: 1.2rem; pointer-events: none; }
+#quem button { pointer-events: auto; width: 68px; height: 68px; border-radius: 50%; border: 2px solid rgba(243,227,200,.25); background: rgba(10,11,20,.75); opacity: .6; }
+#quem button svg { width: 42px; height: 42px; margin: auto; fill: currentColor; }
+#quem button .olho { stroke: #0a0b14; stroke-width: 2.4; stroke-linecap: round; fill: none; }
+#quem button[aria-pressed="true"] { opacity: 1; border-width: 3px; transform: scale(1.06); }
+#quem-nina[aria-pressed="true"] { border-color: #f3e3c8; background: #3a2b52; box-shadow: 0 0 14px rgba(243,227,200,.55); }
+#quem-vaga { color: #ffd27a; }
+#quem-vaga[aria-pressed="true"] { border-color: #ffd27a; background: #5a3a14; box-shadow: 0 0 18px #ffb84a; }
+#quem button:disabled { opacity: .15; }
+#quem button.chama { animation: chama .6s ease 2; }
+@keyframes chama { 50% { transform: scale(1.22); opacity: 1; } }
 #barra #poder { border-color: #c9b8ff; background: rgba(80,60,140,.55); }
 #barra #poder.armado { background: #e9deff; color: #1c1236; box-shadow: 0 0 16px #c9b8ff; }
 #cortina { position: absolute; inset: 0; background: var(--fundo); opacity: 0; pointer-events: none; transition: opacity .4s; }
