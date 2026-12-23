@@ -1,7 +1,7 @@
 /** Liga o núcleo à cena, ao som, aos gestos e às telas. */
 import { AVISOS } from './avisos.ts';
-import { tocarAbertura } from './abertura.ts';
-import { CENAS, tocarCena } from './cenas.ts';
+import { CENAS } from './cenas.ts';
+import { tocarFilme } from './filme.ts';
 import { acoes, estadoInicial, passo } from '../core/step.ts';
 import type { Acao, Direcao, Estado, Fase } from '../core/types.ts';
 import { mundo, vizinho } from '../core/world.ts';
@@ -100,36 +100,26 @@ export class Jogo {
     this.botao(el, '[data-a=ok]', () => this.fecharTela());
   }
 
-  /** Toca uma cena uma única vez e depois segue; a sala fica parada enquanto isso. */
-  private cenar(nome: keyof typeof CENAS, depois: () => void): void {
-    if (this.salvo.cenas.includes(nome)) return depois();
-    this.salvo.cenas.push(nome);
-    gravar(this.salvo);
-    this.travado = true;
-    this.som.cancao(nome === 'reencontro' ? 3 : 2, 0.4);
-    tocarCena(CENAS[nome]!, this.salvo.idioma, this.salvo.menosMovimento, () => {
-      this.travado = false;
-      depois();
-    });
-  }
-
-  private filme(depois: () => void): void {
+  private filme(nome: string, depois: () => void): void {
     this.travado = true;
     this.som.acordar();
-    tocarAbertura(this.salvo.idioma, this.salvo.menosMovimento, (inicios, primeiro) => this.som.trilha(inicios, primeiro), () => {
+    tocarFilme(CENAS[nome]!, this.salvo.idioma, this.salvo.menosMovimento, (inicios, primeiro) => this.som.trilha(inicios, primeiro), () => {
       this.travado = false;
       this.som.clima(1);
       depois();
     });
   }
 
+  /** Toca uma cena uma única vez e depois segue; a sala fica parada enquanto isso. */
+  private cenar(nome: string, depois: () => void): void {
+    if (this.salvo.cenas.includes(nome)) return depois();
+    this.salvo.cenas.push(nome);
+    gravar(this.salvo);
+    this.filme(nome, depois);
+  }
+
   private anunciar(): void {
-    if (this.fase.json.id === 1 && !this.salvo.cenas.includes('abertura')) {
-      this.salvo.cenas.push('abertura');
-      gravar(this.salvo);
-      return this.filme(() => this.apresentar());
-    }
-    const cena = ({ 3: 'voz', 9: 'cacador' } as const)[this.fase.json.id as 3 | 9];
+    const cena = ({ 1: 'abertura', 3: 'voz', 9: 'cacador' } as const)[this.fase.json.id as 1 | 3 | 9];
     if (cena) return this.cenar(cena, () => this.apresentar());
     this.apresentar();
   }
@@ -486,7 +476,7 @@ export class Jogo {
        <button data-a="opcoes">${t('opcoes')}</button>
        <button data-a="historia">${t('historia')}</button></nav>`,
     );
-    this.botao(el, '[data-a=historia]', () => this.filme(() => {}));
+    this.botao(el, '[data-a=historia]', () => this.filme('abertura', () => {}));
     this.botao(el, '[data-a=jogar]', () => {
       this.fecharTela();
       this.abrir(this.salvo.atual);

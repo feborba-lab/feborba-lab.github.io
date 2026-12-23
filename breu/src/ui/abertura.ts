@@ -1,181 +1,10 @@
 /**
- * A abertura: dez planos em silhueta, com narração curta. Tudo desenhado em código
- * sobre um palco de 360 × 640; cada plano é uma função do seu próprio tempo.
+ * A abertura: dez planos em silhueta, narrados por Nina anos depois.
+ * Cada plano é uma função do seu próprio tempo.
  */
-import { elipse, fundo, halo, mistura, passo, poligono, TAU, vaga } from './cenas.ts';
-
-type C = CanvasRenderingContext2D;
-type Fala = [de: number, pt: string, en: string];
-
-export interface Plano {
-  dur: number;
-  falas: Fala[];
-  desenhar: (c: C, t: number) => void;
-}
-
-/** Número fixo por índice, para espalhar estrelas e poeira sem sorteio. */
-const fixo = (i: number, k = 1): number => {
-  const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453;
-  return v - Math.floor(v);
-};
-
-function ceu(c: C, cima: string, baixo: string): void {
-  const g = c.createLinearGradient(0, -80, 0, 520);
-  g.addColorStop(0, cima);
-  g.addColorStop(1, baixo);
-  c.fillStyle = g;
-  c.fillRect(-360, -640, 1080, 1920);
-}
-
-/** Aproxima a câmera de (x, y) por um fator. */
-function camera(c: C, x: number, y: number, zoom: number, desenho: () => void): void {
-  c.save();
-  c.translate(180, 320);
-  c.scale(zoom, zoom);
-  c.translate(-x, -y);
-  desenho();
-  c.restore();
-}
-
-function estrelas(c: C, t: number, alfa: number): void {
-  for (let i = 0; i < 70; i++) {
-    const a = alfa * (0.35 + 0.65 * Math.abs(Math.sin(t * (0.4 + fixo(i, 3)) + i)));
-    elipse(c, fixo(i) * 440 - 40, fixo(i, 2) * 380 - 40, 0.6 + fixo(i, 4) * 1.1, 0.6 + fixo(i, 4) * 1.1, `rgba(226,234,255,${a})`);
-  }
-}
-
-function lua(c: C, x: number, y: number): void {
-  halo(c, x, y, 90, '200,215,255', 0.5);
-  elipse(c, x, y, 22, 22, '#eef1ff');
-  elipse(c, x - 7, y - 4, 5, 5, 'rgba(150,165,205,.35)');
-  elipse(c, x + 8, y + 7, 3.5, 3.5, 'rgba(150,165,205,.35)');
-}
-
-function ondas(c: C, y: number, cor: string, t: number, amp: number, vel: number): void {
-  c.fillStyle = cor;
-  c.beginPath();
-  c.moveTo(-200, 900);
-  for (let x = -200; x <= 560; x += 12) c.lineTo(x, y + Math.sin(x * 0.035 + t * vel) * amp + Math.sin(x * 0.011 - t * vel * 0.6) * amp * 1.6);
-  c.lineTo(560, 900);
-  c.fill();
-}
-
-function torreDoFarol(c: C, x: number, y: number, h: number, cor: string): void {
-  poligono(c, cor, x - h * 0.15, y, x - h * 0.085, y - h, x + h * 0.085, y - h, x + h * 0.15, y);
-  c.fillStyle = cor;
-  c.fillRect(x - h * 0.13, y - h - 7, h * 0.26, 7);
-  c.fillRect(x - h * 0.07, y - h - h * 0.16, h * 0.14, h * 0.16);
-  poligono(c, cor, x - h * 0.11, y - h * 1.16 - 6, x, y - h * 1.28 - 6, x + h * 0.11, y - h * 1.16 - 6);
-}
-
-/** Facho de luz a partir de (x, y), no ângulo `a`. */
-function facho(c: C, x: number, y: number, a: number, alfa: number, alcance = 460): void {
-  c.save();
-  c.translate(x, y);
-  c.rotate(a);
-  const g = c.createLinearGradient(0, 0, alcance, 0);
-  g.addColorStop(0, `rgba(255,222,150,${0.75 * alfa})`);
-  g.addColorStop(1, 'rgba(255,222,150,0)');
-  c.fillStyle = g;
-  c.beginPath();
-  c.moveTo(0, -5);
-  c.lineTo(alcance, -alcance * 0.14);
-  c.lineTo(alcance, alcance * 0.14);
-  c.lineTo(0, 5);
-  c.fill();
-  c.restore();
-}
-
-function casa(c: C, x: number, y: number, w: number, h: number, janela: number, cor = '#0d1022'): void {
-  c.fillStyle = cor;
-  c.fillRect(x - w / 2, y - h, w, h);
-  poligono(c, cor, x - w * 0.62, y - h, x, y - h - w * 0.42, x + w * 0.62, y - h);
-  if (janela <= 0) return;
-  halo(c, x, y - h * 0.5, w * 0.8, '255,190,100', janela * 0.6);
-  c.fillStyle = `rgba(255,205,120,${janela})`;
-  c.fillRect(x - w * 0.14, y - h * 0.68, w * 0.28, h * 0.36);
-}
-
-interface Pose {
-  /** 1 = olhando para a direita. */
-  lado?: number;
-  /** Fase do passo; 0 = parada. */
-  anda?: number;
-  olhos?: number;
-  cabeca?: number;
-}
-
-/** Nina de corpo inteiro: capa que balança, pernas que andam, olhos que piscam. */
-function menina(c: C, x: number, y: number, h: number, t: number, p: Pose = {}): void {
-  const lado = p.lado ?? 1;
-  const passada = p.anda ? Math.sin(p.anda * 7) : 0;
-  const sobe = p.anda ? Math.abs(Math.cos(p.anda * 7)) * h * 0.03 : Math.sin(t * 1.8) * h * 0.008;
-  const vento = Math.sin(t * 2.1) * h * 0.035 - (p.anda ? lado * h * 0.07 : 0);
-  c.strokeStyle = '#1a1022';
-  c.lineWidth = h * 0.08;
-  c.lineCap = 'round';
-  c.beginPath();
-  for (const l of [-1, 1]) {
-    c.moveTo(x + l * h * 0.05, y - h * 0.22);
-    c.lineTo(x + l * h * 0.07 + passada * l * h * 0.14, y - (passada * l > 0 ? h * 0.04 : 0));
-  }
-  c.stroke();
-  const topo = y - h * 0.62 - sobe;
-  c.fillStyle = '#8c2f3c';
-  c.beginPath();
-  c.moveTo(x - h * 0.13, topo);
-  c.quadraticCurveTo(x - h * 0.26 + vento, y - h * 0.34, x - h * 0.3 + vento, y - h * 0.09);
-  c.quadraticCurveTo(x + vento * 0.5, y - h * 0.2, x + h * 0.3 + vento, y - h * 0.11);
-  c.quadraticCurveTo(x + h * 0.24, y - h * 0.36, x + h * 0.13, topo);
-  c.fill();
-  poligono(c, '#1a1022', x - h * 0.08, topo, x + h * 0.08, topo, x + h * 0.14, y - h * 0.2, x - h * 0.14, y - h * 0.2);
-  const cy = topo - h * 0.13 + (p.cabeca ?? 0) * h * 0.05;
-  const cx = x + (p.cabeca ?? 0) * lado * h * 0.03;
-  elipse(c, cx, cy, h * 0.19, h * 0.19, '#1a1022');
-  elipse(c, cx - lado * h * 0.17, cy + h * 0.02, h * 0.075, h * 0.09, '#1a1022');
-  const pisca = t % 3.7 < 0.13 ? 0.15 : (p.olhos ?? 1);
-  for (const l of [-1, 1]) elipse(c, cx + lado * h * 0.035 + l * h * 0.062, cy + h * 0.015, h * 0.024, h * 0.032 * pisca, '#f3e9d8');
-}
-
-/** A mãe: saia longa, coque e braços que se estendem até (mx, my). */
-function mulher(c: C, x: number, y: number, h: number, t: number, maos?: [number, number], inclina = 0, alfa = 1): void {
-  c.save();
-  c.globalAlpha *= alfa;
-  c.translate(x, y);
-  c.rotate(inclina);
-  const bal = Math.sin(t * 1.6) * h * 0.012;
-  c.fillStyle = '#3a2b52';
-  c.beginPath();
-  c.moveTo(-h * 0.085, -h * 0.72);
-  c.quadraticCurveTo(-h * 0.11, -h * 0.4, -h * 0.25 + bal, 0);
-  c.quadraticCurveTo(0, -h * 0.05, h * 0.24 + bal, 0);
-  c.quadraticCurveTo(h * 0.1, -h * 0.4, h * 0.085, -h * 0.72);
-  c.fill();
-  const cy = -h * 0.84 + Math.sin(t * 1.6) * h * 0.006;
-  elipse(c, 0, cy, h * 0.11, h * 0.125, '#2a1d3c');
-  elipse(c, -h * 0.085, cy - h * 0.09, h * 0.065, h * 0.06, '#2a1d3c');
-  c.restore();
-  if (!maos) return;
-  c.save();
-  c.globalAlpha *= alfa;
-  c.strokeStyle = '#3a2b52';
-  c.lineWidth = h * 0.05;
-  c.lineCap = 'round';
-  const ox = x + Math.sin(inclina) * h * 0.66;
-  const oy = y - Math.cos(inclina) * h * 0.66;
-  c.beginPath();
-  c.moveTo(ox, oy);
-  c.quadraticCurveTo((ox + maos[0]) / 2, Math.max(oy, maos[1]) + h * 0.08, maos[0], maos[1]);
-  c.stroke();
-  c.restore();
-}
-
-function poeira(c: C, t: number, cor: string, n = 26): void {
-  for (let i = 0; i < n; i++) {
-    const y = ((fixo(i, 2) * 560 - t * (6 + fixo(i, 3) * 14)) % 560 + 560) % 560;
-    elipse(c, fixo(i) * 360 + Math.sin(t * 0.6 + i) * 12, y, 1 + fixo(i, 4), 1 + fixo(i, 4), cor);
-  }
-}
+import { camera, casa, ceu, elipse, estrelas, facho, fixo, fundo, halo, lua, menina, mistura, mulher, ondas, passo, poeira, poligono, TAU, torreDoFarol, vaga } from './desenho.ts';
+import type { C } from './desenho.ts';
+import type { Plano } from './filme.ts';
 
 /** O quarto de Nina; `vela` de 0 a 1 é a força da luz. */
 function quarto(c: C, t: number, vela: number): void {
@@ -263,8 +92,8 @@ export const ABERTURA: Plano[] = [
   {
     dur: 10,
     falas: [
-      [1.2, 'Havia uma vila na beira do mar.', 'There was a village by the sea.'],
-      [5.4, 'E ali, como em todo lugar, anoitecia.', 'And there, as everywhere, night would fall.'],
+      [1.2, 'Lá em casa, a noite chegava com cheiro de querosene.', 'At home, night arrived smelling of lamp oil.'],
+      [5.6, 'Mamãe subia para acender o farol e eu ficava contando sapos.', 'Mama went up to light the lamp, and I stayed counting frogs.'],
     ],
     desenhar(c, t) {
       ceu(c, '#070a1c', '#22305c');
@@ -286,7 +115,8 @@ export const ABERTURA: Plano[] = [
   {
     dur: 9,
     falas: [
-      [0.8, 'Toda noite, a faroleira cantava para a filha dormir.', 'Every night, the lighthouse keeper sang her daughter to sleep.'],
+      [0.8, 'Ela descia com as mãos ainda mornas e cantava.', 'She came down with her hands still warm, and sang.'],
+      [5, 'Desafinava sempre no mesmo lugar.', 'She always went flat in the same place.'],
     ],
     desenhar(c, t) {
       camera(c, mistura(160, 205, passo(t, 0, 9)), mistura(330, 368, passo(t, 0, 9)), mistura(1.02, 1.22, passo(t, 0, 9)), () => {
@@ -304,8 +134,8 @@ export const ABERTURA: Plano[] = [
   {
     dur: 10,
     falas: [
-      [0.8, 'Nina gostava da canção.', 'Nina loved the song.'],
-      [4.4, 'Do que ela não gostava era do que vinha depois.', 'What she did not love was what came after.'],
+      [0.8, 'Eu fingia que dormia.', 'I pretended to sleep.'],
+      [4.4, 'Só abria os olhos quando a vela acabava.', 'I only opened my eyes when the candle ran out.'],
     ],
     desenhar(c, t) {
       const vela = 1 - passo(t, 2.6, 3.6);
@@ -346,8 +176,8 @@ export const ABERTURA: Plano[] = [
   {
     dur: 10,
     falas: [
-      [1, '“Nada vai te machucar”, a mãe prometeu.', '“Nothing will ever hurt you,” her mother promised.'],
-      [5.6, '“Nem o escuro.”', '“Not even the dark.”'],
+      [1, 'Uma noite gritei tanto que ela veio descalça.', 'One night I screamed so much she came barefoot.'],
+      [5.6, '“Pronto, passou”, ela disse. “Mãe não deixa.”', '“There, it’s over,” she said. “Mama won’t let it.”'],
     ],
     desenhar(c, t) {
       const luz = passo(t, 1.6, 4);
@@ -375,8 +205,8 @@ export const ABERTURA: Plano[] = [
   {
     dur: 10,
     falas: [
-      [0.8, 'Naquela madrugada, ela subiu os degraus do farol.', 'Before dawn, she climbed the lighthouse stairs.'],
-      [5.6, 'Todos eles. Sem parar.', 'Every one of them. Without stopping.'],
+      [0.8, 'Naquela madrugada ela subiu de novo.', 'Before dawn she went up again.'],
+      [5, 'Logo ela, que reclamava do joelho.', 'She, who always complained about her knee.'],
     ],
     desenhar(c, t) {
       const sobe = (t / 10) * 620;
@@ -418,8 +248,8 @@ export const ABERTURA: Plano[] = [
   {
     dur: 11,
     falas: [
-      [1, 'Lá em cima, segurou a grande lâmpada…', 'At the top, she took hold of the great lamp…'],
-      [5.2, '…e a virou para dentro.', '…and turned it inward.'],
+      [1, 'Encostou o ombro na lâmpada', 'She set her shoulder against the lamp'],
+      [5.2, 'e empurrou, como quem empurra um barco para a água.', 'and pushed, the way you push a boat into the water.'],
     ],
     desenhar(c, t) {
       const gira = passo(t, 3.4, 7);
@@ -463,8 +293,9 @@ export const ABERTURA: Plano[] = [
   {
     dur: 11,
     falas: [
-      [0.8, 'Desde então, não anoiteceu mais.', 'Since then, night has not fallen.'],
-      [4.8, 'Ninguém mais dormiu. Nada mais terminava.', 'No one slept. Nothing ever ended.'],
+      [0.8, 'Depois disso, não escureceu mais.', 'After that, it never got dark again.'],
+      [4.6, 'O vizinho remendou a mesma rede até os dedos abrirem.', 'Our neighbour mended the same net until his fingers split.'],
+      [8.2, 'Ninguém sabia a hora de parar.', 'No one knew when to stop.'],
     ],
     desenhar(c, t) {
       ceu(c, '#fdf6e3', '#efd9a8');
@@ -511,8 +342,8 @@ export const ABERTURA: Plano[] = [
   {
     dur: 12,
     falas: [
-      [1, 'Mas a noite não sumiu.', 'But the night did not disappear.'],
-      [5.4, 'Expulsa, ela escorreu para baixo do farol, e levou junto os seus bichos.', 'Cast out, it poured down beneath the lighthouse, and took its creatures with it.'],
+      [1, 'Mas noite não morre.', 'But night doesn’t die.'],
+      [5.4, 'Ela se encolheu embaixo do farol, com os sapos, os gatos e tudo que era dela.', 'It curled up under the lighthouse, with the frogs, the cats and all that was its own.'],
     ],
     desenhar(c, t) {
       const desce = passo(t, 2.4, 10) * 560;
@@ -548,8 +379,9 @@ export const ABERTURA: Plano[] = [
   {
     dur: 12,
     falas: [
-      [1, 'Quando Nina subiu atrás da mãe, a sala da lâmpada estava vazia.', 'When Nina climbed up after her mother, the lamp room was empty.'],
-      [7, 'Só havia uma luzinha.', 'There was only a little light.'],
+      [1, 'Subi chamando por minha mãe.', 'I climbed up calling for my mother.'],
+      [5, 'Achei o xale.', 'I found her shawl.'],
+      [7.4, 'E uma luzinha do tamanho de um caroço de pêssego.', 'And a little light the size of a peach stone.'],
     ],
     desenhar(c, t) {
       const nasce = passo(t, 4.6, 6.4);
@@ -595,9 +427,9 @@ export const ABERTURA: Plano[] = [
   {
     dur: 13,
     falas: [
-      [0.8, 'A luzinha conhecia a canção.', 'The little light knew the song.'],
-      [4.6, 'E apontava para baixo.', 'And it was pointing down.'],
-      [8.4, 'Então Nina desceu.', 'So Nina went down.'],
+      [0.8, 'A luzinha cantou. Desafinou no mesmo lugar.', 'The little light sang. It went flat in the same place.'],
+      [5.4, 'Peguei o chinelo da mamãe, para quando a encontrasse.', 'I took Mama’s slippers, for when I found her.'],
+      [9.6, 'E desci.', 'And I went down.'],
     ],
     desenhar(c, t) {
       const vai = passo(t, 6, 12);
@@ -647,108 +479,4 @@ function cama_manta(c: C, t: number): void {
   c.lineTo(322, 466);
   c.lineTo(146, 466);
   c.fill();
-}
-
-const FUSAO = 1.1;
-
-/** Toca o filme por cima do jogo. Tocar na tela adianta um plano; "Pular" sai. */
-export function tocarAbertura(idioma: 'pt' | 'en', parado: boolean, trilha: (inicios: number[], primeiro: number) => () => void, fim: () => void): void {
-  const tela = document.createElement('div');
-  tela.id = 'cena';
-  const canvas = document.createElement('canvas');
-  const frase = document.createElement('p');
-  frase.setAttribute('aria-live', 'polite');
-  const pular = document.createElement('button');
-  pular.id = 'pular';
-  pular.textContent = idioma === 'pt' ? 'Pular' : 'Skip';
-  tela.append(canvas, frase, pular);
-  document.getElementById('jogo')!.append(tela);
-
-  const res = Math.min(window.devicePixelRatio || 1, 2);
-  const { width: w, height: h } = tela.getBoundingClientRect();
-  canvas.width = w * res;
-  canvas.height = h * res;
-  const outro = document.createElement('canvas');
-  outro.width = canvas.width;
-  outro.height = canvas.height;
-  const c = canvas.getContext('2d')!;
-  const d = outro.getContext('2d')!;
-  const escala = Math.min(w / 360, h / 640) * res;
-  const dx = (canvas.width - 360 * escala) / 2;
-  const dy = (canvas.height - 640 * escala) / 2;
-
-  const inicios = ABERTURA.reduce<number[]>((a, p) => [...a, a[a.length - 1]! + p.dur], [0]);
-  const total = inicios[ABERTURA.length]!;
-  let relogio = 0;
-  let antes = 0;
-  let quadro = 0;
-  let calar = trilha(inicios.slice(0, -1), 0);
-
-  const pintarPlano = (alvo: C, i: number, t: number): void => {
-    const p = ABERTURA[i]!;
-    alvo.setTransform(escala, 0, 0, escala, dx, dy);
-    alvo.globalAlpha = 1;
-    // Com movimento reduzido, cada plano é um quadro parado.
-    p.desenhar(alvo, parado ? p.dur * 0.75 : Math.min(t, p.dur));
-  };
-
-  const acabar = (): void => {
-    cancelAnimationFrame(quadro);
-    calar();
-    tela.remove();
-    fim();
-  };
-
-  const pintar = (agora: number): void => {
-    relogio += antes ? Math.min(0.1, (agora - antes) / 1000) : 0;
-    antes = agora;
-    if (relogio >= total) return acabar();
-    const i = inicios.findIndex((v) => v > relogio) - 1;
-    const t = relogio - inicios[i]!;
-    const p = ABERTURA[i]!;
-    pintarPlano(c, i, t);
-    // Fusão: o plano anterior ainda está sumindo por cima.
-    if (i > 0 && t < FUSAO) {
-      pintarPlano(d, i - 1, ABERTURA[i - 1]!.dur);
-      c.setTransform(1, 0, 0, 1, 0, 0);
-      c.globalAlpha = 1 - passo(t, 0, FUSAO);
-      c.drawImage(outro, 0, 0);
-      c.globalAlpha = 1;
-    }
-    // Vinheta e base escura para o texto.
-    c.setTransform(1, 0, 0, 1, 0, 0);
-    const v = c.createRadialGradient(canvas.width / 2, canvas.height * 0.45, canvas.width * 0.35, canvas.width / 2, canvas.height * 0.45, canvas.height * 0.75);
-    v.addColorStop(0, 'rgba(3,4,10,0)');
-    v.addColorStop(1, 'rgba(3,4,10,.75)');
-    c.fillStyle = v;
-    c.fillRect(0, 0, canvas.width, canvas.height);
-    const base = c.createLinearGradient(0, canvas.height * 0.72, 0, canvas.height);
-    base.addColorStop(0, 'rgba(3,4,10,0)');
-    base.addColorStop(0.55, 'rgba(3,4,10,.85)');
-    c.fillStyle = base;
-    c.fillRect(0, canvas.height * 0.72, canvas.width, canvas.height * 0.28);
-
-    const n = p.falas.reduce((a, f, k) => (t >= f[0] ? k : a), -1);
-    const fala = p.falas[n];
-    if (fala) {
-      const texto = fala[idioma === 'pt' ? 1 : 2];
-      if (frase.textContent !== texto) frase.textContent = texto;
-      const ate = p.falas[n + 1]?.[0] ?? p.dur;
-      const a = passo(t, fala[0], fala[0] + 0.8) * (1 - passo(t, ate - 0.5, ate));
-      frase.style.opacity = String(a);
-      frase.style.transform = `translateY(${(1 - passo(t, fala[0], fala[0] + 1.2)) * 8}px)`;
-    } else frase.style.opacity = '0';
-    tela.dataset.plano = String(i + 1);
-    quadro = requestAnimationFrame(pintar);
-  };
-
-  tela.addEventListener('click', (e) => {
-    if (e.target === pular) return acabar();
-    const i = inicios.findIndex((v) => v > relogio) - 1;
-    relogio = inicios[i + 1]!;
-    // A música acompanha o salto.
-    calar();
-    calar = trilha(inicios.slice(i + 1, -1).map((v) => v - relogio), i + 1);
-  });
-  quadro = requestAnimationFrame(pintar);
 }

@@ -49,5 +49,5 @@ export const tx = (x: Texto): string => x[idioma];
 
 /** Uma frase por ato, no primeiro andar dele. */
 export const HISTORIA: Record<number, Texto> = {
-  1: { pt: 'Na vila de Nina, faz anos que não anoitece.', en: "In Nina's village, night has not fallen for years." },
+  1: { pt: 'Lá embaixo estava escuro. Segurei a barra da capa.', en: 'It was dark down there. I held on to the hem of my cape.' },
 };

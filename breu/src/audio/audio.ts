@@ -114,7 +114,7 @@ export class Som {
       [196, 293.7, 493.9], [185, 277.2, 370], [73.4, 103.8, 155.6], [174.6, 220, 329.6], [146.8, 220, 440],
     ];
     inicios.forEach((em, n) => {
-      const i = primeiro + n;
+      const i = (primeiro + n) % acordes.length;
       const dur = (inicios[n + 1] ?? em + 13) - em + 2;
       for (const f of acordes[i] ?? []) soar(f, em, dur, 0.022, 2.2, i === 7 ? 'triangle' : 'sine');
       if (i === 0 || i === 1 || i === 3 || i === 9)
