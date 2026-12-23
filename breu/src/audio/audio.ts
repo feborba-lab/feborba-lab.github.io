@@ -162,6 +162,27 @@ export class Som {
     this.chiado(1800, 0.5, 0.25, 0.7, 0, 100);
     this.vibrar(120);
   }
+  /** O sino no pescoço do boi: avisa que ele abaixou a cabeça. */
+  sino(): void {
+    for (const [f, v] of [[784, 0.09], [2093, 0.02], [392, 0.05]] as const) this.tom(f, 1.3, v, 'sine', 0, 0.995);
+    this.vibrar([20, 60, 20]);
+  }
+  investir(): void {
+    for (let i = 0; i < 4; i++) this.tom(70 - i * 6, 0.16, 0.22, 'sine', i * 0.07, 0.6);
+    this.chiado(200, 0.45, 0.5, 0.8, 0, 80);
+    this.vibrar([30, 40, 30, 40, 60]);
+  }
+  /** Um timbre para cada poder, tudo curto. */
+  poder(nome: string): void {
+    if (nome === 'cantiga') this.cancao(3, 0);
+    else if (nome === 'troca') (this.chiado(400, 0.3, 0.25, 5, 0, 2600), this.tom(330, 0.3, 0.05, 'sine', 0, 2));
+    else (this.tom(nome === 'pavio' ? 990 : 520, 0.25, 0.05, 'triangle'), this.chiado(1200, 0.18, 0.12, 2, 0, 500));
+  }
+  /** Cera derretendo ou coisa mole caindo. */
+  derreter(): void {
+    this.tom(420, 0.7, 0.07, 'sine', 0, 0.3);
+    this.chiado(900, 0.6, 0.12, 3, 0, 200);
+  }
   negar(): void {
     this.tom(140, 0.09, 0.07, 'triangle');
   }

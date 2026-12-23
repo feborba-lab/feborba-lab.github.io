@@ -145,6 +145,7 @@ export class Jogo {
     this.cena.animar(estado, eventos);
     this.atualizarCabecalho();
     const superficie = this.superficie();
+    if (estado.bois.some((b, i) => b.rumo >= 0 && antes.bois[i]!.rumo < 0)) this.som.sino();
     // Na escada sem a Vaga: ela brilha, pedindo para ser levada.
     if (estado.status === 'jogando' && estado.vaga >= 0 && mundo(this.fase, estado).terreno[estado.nina] === '>') this.cena.emocionar();
     for (const e of eventos) {
@@ -153,8 +154,11 @@ export class Jogo {
       else if (e.t === 'voou') this.som.voar(Math.abs((e.para % this.fase.w) - (e.de % this.fase.w)) + Math.abs(Math.floor(e.para / this.fase.w) - Math.floor(e.de / this.fase.w)));
       else if (e.t === 'caiu' || e.t === 'quebrou') this.som.cair();
       else if (e.t === 'alavanca') this.som.porta(true);
-      else if (e.t === 'investiu' || e.t === 'desceu') this.som.cair();
-      else if (e.t === 'poder' || e.t === 'passou') this.som.toque();
+      else if (e.t === 'investiu') this.som.investir();
+      else if (e.t === 'desceu') this.som.cair();
+      else if (e.t === 'poder') this.som.poder(e.poder);
+      else if (e.t === 'derreteu') this.som.derreter();
+      else if (e.t === 'passou') this.som.toque();
       else if (e.t === 'porta') this.som.porta(e.aberta);
       else if (e.t === 'morreu') this.morrer();
       else if (e.t === 'venceu') this.vencer();

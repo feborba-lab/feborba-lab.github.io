@@ -29,6 +29,8 @@ export class Nina extends Container {
   private fita: Ponto[] = [];
   private rumo = 0;
   luz = 1;
+  /** Há perigo por perto: olhos arregalados e um tremor. */
+  medo = false;
 
   constructor() {
     super();
@@ -50,6 +52,9 @@ export class Nina extends Container {
 
   desenhar(s: number, tempo: number, dt: number, pulo: number, movimento: boolean): void {
     const y = -pulo * s * 0.16;
+    // Passada: enquanto o passo dura, uma perna sobe e depois a outra.
+    const passada = movimento ? Math.sin(pulo * Math.PI * 2) * s * 0.07 : 0;
+    this.corpo.x = this.medo && movimento ? Math.sin(tempo * 31) * s * 0.012 : 0;
     const vento = movimento ? Math.sin(tempo * 1.7) * s * 0.012 : 0;
     const corrente = (lista: Ponto[], ox: number, oy: number, n: number, passo: number): void => {
       // Cadeia que segue o ombro com atraso: capa e cabelo reagem ao movimento.
@@ -90,8 +95,8 @@ export class Nina extends Container {
       .fill(capa)
       .stroke({ width: s * 0.028, color: contorno, alpha: 0.9 });
     // Pernas e vestido.
-    g.roundRect(-s * 0.09, y + s * 0.2, s * 0.065, s * 0.13, s * 0.03).fill(TINTA);
-    g.roundRect(s * 0.025, y + s * 0.2, s * 0.065, s * 0.13, s * 0.03).fill(TINTA);
+    g.roundRect(-s * 0.09, y + s * 0.2 - Math.max(0, passada), s * 0.065, s * 0.13, s * 0.03).fill(TINTA);
+    g.roundRect(s * 0.025, y + s * 0.2 - Math.max(0, -passada), s * 0.065, s * 0.13, s * 0.03).fill(TINTA);
     g.moveTo(-s * 0.08, y - s * 0.09).lineTo(s * 0.08, y - s * 0.09).lineTo(s * 0.15, y + s * 0.22).lineTo(-s * 0.15, y + s * 0.22).closePath().fill(TINTA);
     // Cabelo em fita.
     const [f0, f1, f2, f3] = this.fita.map(rel) as [Ponto, Ponto, Ponto, Ponto];
@@ -102,7 +107,9 @@ export class Nina extends Container {
     // Olhos: dois pontos claros, voltados para onde ela anda.
     const ox = this.rumo * s * 0.045;
     const pisca = movimento && tempo % 4.3 < 0.12 ? 0.2 : 1;
-    g.ellipse(ox - s * 0.05, y - s * 0.19, s * 0.017, s * 0.022 * pisca).ellipse(ox + s * 0.05, y - s * 0.19, s * 0.017, s * 0.022 * pisca).fill(olhos);
+    const olho = this.medo ? 1.7 : 1;
+    g.ellipse(ox - s * 0.05, y - s * 0.19, s * 0.017 * olho, s * 0.022 * olho * pisca).ellipse(ox + s * 0.05, y - s * 0.19, s * 0.017 * olho, s * 0.022 * olho * pisca).fill(olhos);
+    if (this.medo) g.moveTo(-s * 0.025, y - s * 0.115).quadraticCurveTo(0, y - s * 0.14, s * 0.025, y - s * 0.115).stroke({ width: s * 0.014, color: olhos });
   }
 }
 

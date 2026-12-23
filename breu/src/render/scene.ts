@@ -377,6 +377,7 @@ export class Cena {
       this.culpado.g.clear();
       desenharCulpado(this.culpado.g, s, this.culpado.t);
     }
+    this.nina.medo = this.emPerigo();
     this.olhar.clear();
     const passo = [-this.fase.w, 1, this.fase.w, -1];
     e.olhos.forEach((o, i) => {
@@ -396,6 +397,19 @@ export class Cena {
         if (p !== o) desenharOlhar(this.olhar, s, g.x, g.y, this.centro(p).x, this.centro(p).y);
       }
     });
+  }
+
+  /** Algo que mata a até duas casas, um boi preparado, ou um Olho aberto na mesma linha. */
+  private emPerigo(): boolean {
+    const e = this.estado;
+    const w = this.fase.w;
+    const dist = (p: number): number => Math.abs((p % w) - (e.nina % w)) + Math.abs(Math.floor(p / w) - Math.floor(e.nina / w));
+    return (
+      e.quietos.some((q) => q.pos >= 0 && !q.estatua && dist(q.pos) <= 2) ||
+      e.ceras.some((c) => c.pos >= 0 && !!this.lit[c.pos] && dist(c.pos) <= 2) ||
+      e.bois.some((b) => b.pos >= 0 && b.rumo >= 0) ||
+      e.olhos.some((o) => o >= 0 && !!this.lit[o] && (o % w === e.nina % w || Math.floor(o / w) === Math.floor(e.nina / w)))
+    );
   }
 
   private alvoVaga(): { x: number; y: number } {
@@ -477,8 +491,9 @@ export class Cena {
 
   /** Mostra quem matou: o Olho que viu, o Quieto, ou o chão que sumiu. */
   private apontar(causa: string): void {
+    const boi = causa === 'boi' ? this.estado.bois.find((b) => b.pos === this.estado.nina) : undefined;
     const i = causa === 'olho' ? olhar(this.fase, this.estado, { lit: this.lit, terreno: this.terreno }) : -1;
-    const p = i >= 0 ? this.estado.olhos[i]! : this.estado.nina;
+    const p = boi ? boi.pos : i >= 0 ? this.estado.olhos[i]! : this.estado.nina;
     const g = new Graphics();
     const c = this.centro(p);
     g.position.set(c.x, c.y);
