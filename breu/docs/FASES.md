@@ -18,9 +18,9 @@ As linhas 1 a 10 são as salas que existem hoje (`python3 scripts/tabela.py`). D
 | 8 | Asa e olho | Sem caixa: a própria mariposa, atraída pela luz, pode cegar o Olho. | duplas | R |
 | 9 | O peso já estava lá | A sua própria luz mantém a porta fechada: atrás da parede já há um peso sobre a placa. | placa, caixa | 2 |
 | 10 | Sombra da caixa | A caixa não serve de ponte nem de peso: serve de sombra. | caixa, sombra | 3 |
-| 11 | Lamparina | A luz que se empurra abre o chão debaixo do Olho. | duplas | 2 |
-| 12 | Pavio curto | Menos luz abre mais caminho. | vaga | 1 |
-| 13 | Trocar de lugar | A Vaga voa sobre o vão; trocar de lugar leva Nina junto. | caixa, duplas | 3 |
+| 11 | Lamparina | Uma luz voa, a outra se empurra; só as duas juntas passam pelo Olho. | duplas | 2 |
+| 12 | Pavio curto | Menos luz abre mais caminho, e deixa o Olho dormir. | vaga | 1 |
+| 13 | Trocar de lugar | Trocar leva Nina até a Vaga e a Vaga até onde Nina estava; por isso importa onde se começa. | caixa, duplas | 3 |
 | 14 | A alavanca | Há coisas que se usam esbarrando, e uma cortina que barra a luz sem barrar gente. | vaga | 2 |
 | 15 | O andar de cima | O que cai em cima aparece embaixo, onde faz falta. | caixa | 3 |
 | 16 | Sozinha | Sem a Vaga, resta empurrar a luz que houver. | vaga, sombra | 3 |

@@ -27,3 +27,13 @@
 | Dez salas novas, com criatura desde a fase 2 | pedido do dono | as anteriores estão em `rascunhos/ato1-anterior/` |
 | Criaturas originais (Quieto, Olho, Mariposa) | referências servem só de princípio | — |
 | A tabela das 100 fases ainda não distribui as criaturas novas da 11 em diante | falta o seu aval do bestiário | replanejar `FASES.md` |
+
+## Terceira rodada (20 perguntas, noite longa)
+| Decisão | Por quê | Como desfazer |
+|---|---|---|
+| Ajuste de posição das peças com `scripts/ajustar.ts` | a sala e a ideia são desenhadas à mão; a bancada só testa onde cada peça fica e descarta atalhos. Não é geração aleatória | posições ficam fixas nos JSON |
+| Tirei o número que cai | o dono não gostou | está no histórico do git |
+| Boi só vê o que está aceso | no chefe a Vaga não servia para nada | `src/core/step.ts`, `andarBois` |
+| Perda da Vaga no meio do Ato 1 (16–19) | pedido do dono: ficar sem ela e voltar para buscar | `vaga` nas fases 16–18 |
+| Visual único: tinta refinada | preferência do dono | `?estilo=` continua funcionando |
+| Sem texto de história novo | regra de uma frase por ato; a perda é contada por animação | — |

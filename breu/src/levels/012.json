@@ -5,8 +5,8 @@
   "en": "Short wick"
  },
  "ideia": {
-  "pt": "Menos luz abre mais caminho.",
-  "en": "Less light opens more of the way."
+  "pt": "Menos luz abre mais caminho, e deixa o Olho dormir.",
+  "en": "Less light opens more of the way, and lets the Eye sleep."
  },
  "principal": [
   "poder"
@@ -15,34 +15,40 @@
   "##>##",
   "#####",
   "##.##",
-  "##.##",
-  "#####"
+  "#...#",
+  "#...#"
  ],
  "breu": [
   "##>##",
   "##.##",
   "##_##",
-  "##.##",
-  "#####"
+  "#...#",
+  "#...#"
  ],
  "nina": [
   2,
-  3
+  4
  ],
  "vaga": "junto",
+ "olhos": [
+  [
+   1,
+   3
+  ]
+ ],
  "poder": "pavio",
  "dicas": [
   {
-   "pt": "Há um botão novo.",
-   "en": "There is a new button."
+   "pt": "Há um botão novo: a chama.",
+   "en": "There is a new button: the flame."
   },
   {
    "pt": "Com o pavio curto, a Vaga ilumina um passo só.",
    "en": "With a short wick Vaga lights one step only."
   },
   {
-   "pt": "Suba um, encurte o pavio e deixe a Vaga para trás.",
-   "en": "Step up, shorten the wick and leave Vaga behind."
+   "pt": "Estacione a Vaga onde ela acende o chão e mais nada.",
+   "en": "Park Vaga where she lights the floor and nothing else."
   }
  ]
 }

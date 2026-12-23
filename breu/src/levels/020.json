@@ -5,12 +5,13 @@
   "en": "The lighthouse ox"
  },
  "ideia": {
-  "pt": "O guardião derruba o que fecha o caminho e acaba sendo o peso da porta.",
-  "en": "The keeper breaks what blocks the way and ends up being the weight on the door."
+  "pt": "O guardião só investe no que vê aceso; quem manda na luz manda nele, até ele virar o peso da porta.",
+  "en": "The keeper only charges what it sees lit; whoever rules the light rules it, until it becomes the weight on the door."
  },
  "principal": [
   "boi",
-  "placa"
+  "placa",
+  "vaga"
  ],
  "luz": [
   "##>##",
@@ -18,16 +19,16 @@
   "#.p.#",
   "#...#",
   "#...#",
-  "#a..#",
+  "#..a#",
   "##.##"
  ],
  "breu": [
   "##>##",
   "##A##",
   "#.p.#",
+  "#._.#",
   "#...#",
-  "#...#",
-  "#a..#",
+  "#..a#",
   "##.##"
  ],
  "nina": [
@@ -37,22 +38,22 @@
  "vaga": "junto",
  "bois": [
   [
-   2,
-   2
+   3,
+   3
   ]
  ],
  "dicas": [
   {
-   "pt": "Só a corrida dele quebra o pilar.",
-   "en": "Only its charge breaks the pillar."
+   "pt": "Só a corrida dele quebra o pilar, e a porta pede peso na placa.",
+   "en": "Only its charge breaks the pillar, and the door wants weight on the plate."
   },
   {
-   "pt": "A porta pede peso na placa, e ele pesa.",
-   "en": "The door wants weight on the plate, and it is heavy."
+   "pt": "No escuro ele não vê Nina. Mande a Vaga embora para pensar.",
+   "en": "In the dark it cannot see Nina. Send Vaga away to think."
   },
   {
-   "pt": "Espere ele ficar tonto e leve a briga para perto da placa.",
-   "en": "Wait while it is dazed and lead it towards the plate."
+   "pt": "Escolha de onde ele vai ver Nina: é para lá que ele corre.",
+   "en": "Choose where it will see her from: that is where it runs."
   }
  ]
 }

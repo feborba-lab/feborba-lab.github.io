@@ -1,78 +1,103 @@
 /** Desenho das criaturas e objetos do ato. Cada um muda de forma (não só de cor) com o estado. */
 import type { Graphics } from 'pixi.js';
 
-/** Quieto: vulto de olhos abertos no breu; pedra trincada, de olhos fechados, na luz. */
+/**
+ * Contorno recortado à mão: um círculo irregular cuja borda respira devagar,
+ * como tinta. É a linguagem comum a todas as criaturas.
+ */
+function recorte(s: number, tempo: number, cx: number, cy: number, rx: number, ry: number, n: number, rugosidade: number, semente = 0): number[] {
+  const p: number[] = [];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    const k = 1 + rugosidade * (Math.sin(i * 2.7 + semente + tempo * 1.9) * 0.6 + Math.sin(i * 4.3 - tempo * 1.1 + semente * 2) * 0.4);
+    p.push(cx + Math.cos(a) * rx * k * s, cy + Math.sin(a) * ry * k * s);
+  }
+  return p;
+}
+
+/** Quieto: fiapo de sombra que se arrasta no breu; na luz, uma criança de pedra dormindo. */
 export function desenharQuieto(g: Graphics, s: number, tempo: number, estatua: boolean, acordando: boolean): void {
-  g.clear().ellipse(0, s * 0.34, s * 0.34, s * 0.08).fill({ color: 0x000000, alpha: 0.4 });
+  g.clear().ellipse(0, s * 0.35, s * 0.3, s * 0.075).fill({ color: 0x000000, alpha: 0.4 });
   if (estatua) {
-    g.poly([-s * 0.34, s * 0.34, -s * 0.3, -s * 0.14, -s * 0.12, -s * 0.36, s * 0.16, -s * 0.34, s * 0.32, -s * 0.08, s * 0.34, s * 0.34])
-      .fill(0x9b9283)
-      .stroke({ width: s * 0.045, color: 0x3c362e })
-      .moveTo(-s * 0.16, -s * 0.08)
-      .lineTo(-s * 0.05, -s * 0.08)
-      .moveTo(s * 0.05, -s * 0.08)
-      .lineTo(s * 0.16, -s * 0.08)
-      .moveTo(s * 0.02, -s * 0.34)
-      .lineTo(-s * 0.04, -s * 0.2)
-      .lineTo(s * 0.08, s * 0.02)
-      .stroke({ width: s * 0.03, color: 0x3c362e });
+    g.moveTo(-s * 0.3, s * 0.35)
+      .bezierCurveTo(-s * 0.36, s * 0.02, -s * 0.24, -s * 0.34, s * 0.02, -s * 0.37)
+      .bezierCurveTo(s * 0.28, -s * 0.34, s * 0.3, -s * 0.02, s * 0.31, s * 0.35)
+      .closePath()
+      .fill(0x948b7d)
+      .stroke({ width: s * 0.035, color: 0x332d26 });
+    // Capuz, pálpebras baixas e mãos juntas.
+    g.moveTo(-s * 0.2, -s * 0.06).bezierCurveTo(-s * 0.18, -s * 0.3, s * 0.18, -s * 0.3, s * 0.2, -s * 0.04).stroke({ width: s * 0.03, color: 0x5d554a });
+    for (const l of [-1, 1]) g.moveTo(l * s * 0.04, -s * 0.07).quadraticCurveTo(l * s * 0.09, -s * 0.03, l * s * 0.14, -s * 0.08);
+    g.moveTo(-s * 0.09, s * 0.12).quadraticCurveTo(0, s * 0.2, s * 0.09, s * 0.12).moveTo(s * 0.04, -s * 0.37).lineTo(-s * 0.03, -s * 0.22).lineTo(s * 0.05, -s * 0.14).stroke({ width: s * 0.022, color: 0x332d26 });
     return;
   }
-  const r = 1 + Math.sin(tempo * 2) * 0.05;
-  const pontas: number[] = [];
-  for (let i = 0; i < 16; i++) {
-    const a = (i / 16) * Math.PI * 2;
-    const k = (i % 2 ? 0.3 : 0.41 + Math.sin(tempo * 3 + i) * 0.03) * s * r;
-    pontas.push(Math.cos(a) * k, Math.sin(a) * k * 0.95);
+  const ondula = Math.sin(tempo * 2.4) * s * 0.025;
+  g.poly(recorte(s, tempo, ondula / s, -0.06, 0.27, 0.31, 22, 0.13)).fill(0x0a050e).stroke({ width: s * 0.028, color: 0x7ff0d8, alpha: 0.85 });
+  // Fiapos que arrastam no chão.
+  for (let i = 0; i < 4; i++) {
+    const x = (i - 1.5) * s * 0.13;
+    g.moveTo(x, s * 0.16)
+      .quadraticCurveTo(x + Math.sin(tempo * 3 + i * 1.7) * s * 0.09, s * 0.28, x + Math.sin(tempo * 2 + i) * s * 0.11, s * 0.4)
+      .stroke({ width: s * (0.05 - i * 0.006), color: 0x0a050e, cap: 'round' });
   }
-  g.poly(pontas).fill(0x0c0610).stroke({ width: s * 0.035, color: 0x7ff0d8 });
-  const abre = acordando ? 0.25 : 1;
-  for (const lado of [-1, 1]) g.ellipse(lado * s * 0.11, -s * 0.04, s * 0.065, s * 0.08 * abre).fill(0xeafff8);
+  const abre = acordando ? 0.2 : Math.sin(tempo * 0.9) > 0.97 ? 0.15 : 1;
+  for (const lado of [-1, 1]) g.ellipse(ondula + lado * s * 0.095, -s * 0.09, s * 0.048, s * 0.075 * abre).fill(0xeafff8);
 }
 
-/** Olho de pedra: fechado no breu, arregalado na luz. */
-export function desenharOlho(g: Graphics, s: number, tempo: number, aberto: boolean): void {
-  g.clear()
-    .ellipse(0, s * 0.36, s * 0.36, s * 0.08)
-    .fill({ color: 0x000000, alpha: 0.4 })
-    .roundRect(-s * 0.32, -s * 0.4, s * 0.64, s * 0.74, s * 0.28)
-    .fill(0x5d5468)
-    .stroke({ width: s * 0.045, color: 0x1c1524 });
+/**
+ * O Olho: um vigia de manto. Dorme no breu; na luz abre um olho enorme que
+ * acompanha Nina (`mx`, `my` entre -1 e 1).
+ */
+export function desenharOlho(g: Graphics, s: number, tempo: number, aberto: boolean, mx = 0, my = 0): void {
+  const folego = 1 + Math.sin(tempo * (aberto ? 3.4 : 1.4)) * 0.025;
+  g.clear().ellipse(0, s * 0.37, s * 0.34, s * 0.075).fill({ color: 0x000000, alpha: 0.4 });
+  g.moveTo(-s * 0.3 * folego, s * 0.3)
+    .bezierCurveTo(-s * 0.3, -s * 0.2, -s * 0.18, -s * 0.44, 0, -s * 0.45 * folego)
+    .bezierCurveTo(s * 0.18, -s * 0.44, s * 0.3, -s * 0.2, s * 0.3 * folego, s * 0.3);
+  // Franjas na barra do manto.
+  for (let i = 0; i < 6; i++) {
+    const x = s * (0.3 - i * 0.1) * folego;
+    g.lineTo(x - s * 0.05, s * 0.4 + Math.sin(tempo * 2.2 + i) * s * 0.015).lineTo(x - s * 0.1, s * 0.3);
+  }
+  g.closePath().fill(0x2c2238).stroke({ width: s * 0.03, color: 0x8d7da8, alpha: 0.8 });
+  const cy = -s * 0.1;
   if (!aberto) {
-    g.moveTo(-s * 0.2, -s * 0.06).quadraticCurveTo(0, s * 0.08, s * 0.2, -s * 0.06).stroke({ width: s * 0.05, color: 0x1c1524, cap: 'round' });
-    for (const x of [-0.12, 0, 0.12]) g.moveTo(x * s, s * 0.02).lineTo(x * s * 1.3, s * 0.11);
-    g.stroke({ width: s * 0.025, color: 0x1c1524 });
+    g.moveTo(-s * 0.19, cy).quadraticCurveTo(0, cy + s * 0.13, s * 0.19, cy).stroke({ width: s * 0.04, color: 0xbfb0d6, cap: 'round' });
+    for (const x of [-0.11, 0, 0.11]) g.moveTo(x * s, cy + s * 0.07).lineTo(x * s * 1.35, cy + s * 0.14);
+    g.stroke({ width: s * 0.022, color: 0xbfb0d6 });
     return;
   }
-  g.moveTo(-s * 0.28, -s * 0.06)
-    .quadraticCurveTo(0, -s * 0.34, s * 0.28, -s * 0.06)
-    .quadraticCurveTo(0, s * 0.22, -s * 0.28, -s * 0.06)
+  const pisca = tempo % 3.7 < 0.1 ? 0.15 : 1;
+  g.moveTo(-s * 0.24, cy)
+    .quadraticCurveTo(0, cy - s * 0.27 * pisca, s * 0.24, cy)
+    .quadraticCurveTo(0, cy + s * 0.25 * pisca, -s * 0.24, cy)
     .fill(0xfff2e0)
-    .stroke({ width: s * 0.035, color: 0x1c1524 })
-    .circle(Math.sin(tempo * 1.3) * s * 0.04, -s * 0.06, s * 0.1)
-    .fill(0xc22f3c)
-    .circle(Math.sin(tempo * 1.3) * s * 0.04, -s * 0.06, s * 0.045)
-    .fill(0x12060a);
+    .stroke({ width: s * 0.035, color: 0x12060a });
+  if (pisca < 1) return;
+  g.circle(mx * s * 0.07, cy + my * s * 0.045, s * 0.095).fill(0xc22f3c).circle(mx * s * 0.085, cy + my * s * 0.055, s * 0.043).fill(0x12060a);
+  g.circle(mx * s * 0.07 - s * 0.03, cy + my * s * 0.045 - s * 0.03, s * 0.018).fill(0xffffff);
 }
 
+/** Mariposa: asas que batem de verdade e um corpo felpudo; hesita no ar. */
 export function desenharMariposa(g: Graphics, s: number, tempo: number): void {
-  const bate = 0.6 + Math.abs(Math.sin(tempo * 9)) * 0.4;
-  g.clear().ellipse(0, s * 0.36, s * 0.22, s * 0.06).fill({ color: 0x000000, alpha: 0.3 });
-  for (const lado of [-1, 1]) {
-    g.moveTo(0, -s * 0.08)
-      .quadraticCurveTo(lado * s * 0.48 * bate, -s * 0.46, lado * s * 0.42 * bate, -s * 0.06)
-      .quadraticCurveTo(lado * s * 0.28 * bate, s * 0.02, 0, 0)
-      .fill(0xc9b7e8)
-      .stroke({ width: s * 0.03, color: 0x2a1d44 });
-    g.moveTo(0, 0)
-      .quadraticCurveTo(lado * s * 0.36 * bate, s * 0.04, lado * s * 0.24 * bate, s * 0.26)
-      .quadraticCurveTo(lado * s * 0.1, s * 0.22, 0, s * 0.08)
-      .fill(0x9a86c8)
-      .stroke({ width: s * 0.03, color: 0x2a1d44 });
-    g.circle(lado * s * 0.24 * bate, -s * 0.18, s * 0.06).fill(0x2a1d44);
-    g.moveTo(lado * s * 0.02, -s * 0.16).lineTo(lado * s * 0.13, -s * 0.36).stroke({ width: s * 0.022, color: 0x2a1d44 });
+  const bate = 0.3 + Math.abs(Math.sin(tempo * 8)) * 0.7;
+  const y = Math.sin(tempo * 3.3) * s * 0.035 - s * 0.04;
+  g.clear().ellipse(0, s * 0.36, s * 0.2 * (0.6 + bate * 0.4), s * 0.05).fill({ color: 0x000000, alpha: 0.3 });
+  for (const l of [-1, 1]) {
+    g.moveTo(0, y - s * 0.07)
+      .bezierCurveTo(l * s * 0.2 * bate, y - s * 0.42, l * s * 0.52 * bate, y - s * 0.34, l * s * 0.42 * bate, y - s * 0.04)
+      .bezierCurveTo(l * s * 0.34 * bate, y + s * 0.02, l * s * 0.15 * bate, y, 0, y)
+      .fill({ color: 0xcdbcec, alpha: 0.95 })
+      .stroke({ width: s * 0.022, color: 0x2a1d44 });
+    g.moveTo(0, y)
+      .bezierCurveTo(l * s * 0.36 * bate, y + s * 0.02, l * s * 0.34 * bate, y + s * 0.26, l * s * 0.16 * bate, y + s * 0.27)
+      .bezierCurveTo(l * s * 0.06 * bate, y + s * 0.22, 0, y + s * 0.13, 0, y + s * 0.08)
+      .fill({ color: 0x8f79c2, alpha: 0.95 })
+      .stroke({ width: s * 0.022, color: 0x2a1d44 });
+    g.circle(l * s * 0.27 * bate, y - s * 0.17, s * 0.05).fill(0x2a1d44).circle(l * s * 0.27 * bate, y - s * 0.17, s * 0.02).fill(0xfff1c4);
+    g.moveTo(l * s * 0.02, y - s * 0.14).quadraticCurveTo(l * s * 0.05, y - s * 0.3, l * s * 0.15, y - s * 0.33).stroke({ width: s * 0.018, color: 0x2a1d44, cap: 'round' });
   }
-  g.ellipse(0, 0, s * 0.06, s * 0.19).fill(0x2a1d44);
+  g.poly(recorte(s, tempo * 2, 0, y / s + 0.01, 0.055, 0.17, 14, 0.18)).fill(0x2a1d44);
 }
 
 /** Linha do olhar: tracejada, do Olho até o primeiro obstáculo. */
@@ -159,39 +184,51 @@ export function desenharCulpado(g: Graphics, s: number, t: number): void {
 }
 
 /**
- * O boi do farol: corpo baixo e largo. Preparado, abaixa a cabeça na direção
- * que vai investir e raspa o chão; tonto, gira pontinhos em volta.
+ * O boi do farol: corcova pesada, quatro patas, sino em pêndulo. Preparado,
+ * abaixa a cabeça para onde vai e raspa o chão; tonto, cambaleia.
  */
 export function desenharBoi(g: Graphics, s: number, tempo: number, rumo: number, tonto: number): void {
   const [dx, dy] = rumo < 0 ? [0, 0] : [[0, -1], [1, 0], [0, 1], [-1, 0]][rumo]!;
-  const tremor = rumo >= 0 ? Math.sin(tempo * 26) * s * 0.018 : 0;
-  const bafo = 1 + Math.sin(tempo * 2.2) * 0.025;
-  const cx = dx! * s * 0.14;
-  const cy = dy! * s * 0.14 + (rumo >= 0 ? s * 0.04 : -s * 0.12);
-  g.clear()
-    .ellipse(0, s * 0.34, s * 0.4, s * 0.1)
-    .fill({ color: 0x000000, alpha: 0.45 })
-    .ellipse(tremor, s * 0.06, s * 0.38 * bafo, s * 0.28 * bafo)
-    .fill(0x3b2a33)
-    .stroke({ width: s * 0.04, color: 0xd9a86a, alpha: 0.85 })
-    .circle(cx + tremor, cy, s * 0.2)
-    .fill(0x46323c)
-    .stroke({ width: s * 0.035, color: 0xd9a86a, alpha: 0.85 });
-  for (const lado of [-1, 1])
-    g.moveTo(cx + tremor + lado * s * 0.13, cy - s * 0.1)
-      .quadraticCurveTo(cx + lado * s * 0.34, cy - s * 0.14, cx + lado * s * 0.27, cy - s * 0.3)
-      .stroke({ width: s * 0.065, color: 0xf0e2c4, cap: 'round' });
-  const olho = rumo >= 0 ? 0xff8a5a : 0xffe9c4;
+  const preparado = rumo >= 0;
+  const tremor = preparado ? Math.sin(tempo * 28) * s * 0.014 : tonto > 0 ? Math.sin(tempo * 5) * s * 0.04 : 0;
+  const folego = 1 + Math.sin(tempo * (preparado ? 9 : 1.8)) * 0.03;
+  g.clear().ellipse(0, s * 0.36, s * 0.42, s * 0.09).fill({ color: 0x000000, alpha: 0.45 });
+  for (const [i, x] of [-0.24, -0.1, 0.1, 0.24].entries()) {
+    const raspa = preparado && i === 1 ? Math.abs(Math.sin(tempo * 12)) * s * 0.07 : 0;
+    g.roundRect(x * s - s * 0.045, s * 0.17 - raspa, s * 0.09, s * 0.19, s * 0.035).fill(0x1d131a);
+  }
+  g.poly(recorte(s, tempo * 0.4, tremor / s, 0.03, 0.39 * folego, 0.27 * folego, 26, 0.045, 2)).fill(0x33222c).stroke({ width: s * 0.03, color: 0xd9a86a, alpha: 0.8 });
+  const cx = dx! * s * 0.17 + tremor;
+  const cy = preparado ? dy! * s * 0.17 + s * 0.04 : -s * 0.15;
+  for (const l of [-1, 1])
+    g.moveTo(cx + l * s * 0.12, cy - s * 0.08)
+      .bezierCurveTo(cx + l * s * 0.34, cy - s * 0.06, cx + l * s * 0.38, cy - s * 0.24, cx + l * s * 0.22, cy - s * 0.34)
+      .stroke({ width: s * 0.06, color: 0xefe2c4, cap: 'round' });
+  g.poly(recorte(s, tempo * 0.3, cx / s, cy / s, 0.185, 0.19, 18, 0.04)).fill(0x46313c).stroke({ width: s * 0.028, color: 0xd9a86a, alpha: 0.8 });
+  g.ellipse(cx, cy + s * 0.11, s * 0.11, s * 0.07).fill(0x6b4a52);
+  const vapor = preparado ? (tempo * 2.5) % 1 : -1;
+  for (const l of [-1, 1]) {
+    g.circle(cx + l * s * 0.045, cy + s * 0.11, s * 0.018).fill(0x1d131a);
+    if (vapor >= 0) g.circle(cx + l * s * (0.06 + vapor * 0.18), cy + s * (0.14 + vapor * 0.08), s * (0.025 + vapor * 0.05)).fill({ color: 0xf3e3c8, alpha: 0.5 * (1 - vapor) });
+  }
+  const olho = preparado ? 0xff8a5a : 0xffe9c4;
   if (tonto > 0) {
-    for (const lado of [-1, 1])
-      g.moveTo(cx + lado * s * 0.08 - s * 0.03, cy).lineTo(cx + lado * s * 0.08 + s * 0.03, cy).stroke({ width: s * 0.025, color: olho });
+    for (const l of [-1, 1])
+      g.moveTo(cx + l * s * 0.08 - s * 0.03, cy - s * 0.04).lineTo(cx + l * s * 0.08 + s * 0.03, cy).stroke({ width: s * 0.022, color: olho });
     for (let i = 0; i < tonto + 1; i++) {
       const a = tempo * 3 + (i * Math.PI * 2) / (tonto + 1);
-      g.circle(cx + Math.cos(a) * s * 0.24, cy - s * 0.27 + Math.sin(a) * s * 0.06, s * 0.035).fill(0xfff1c4);
+      g.circle(cx + Math.cos(a) * s * 0.24, cy - s * 0.3 + Math.sin(a) * s * 0.06, s * 0.03).fill(0xfff1c4);
     }
-  } else g.circle(cx + tremor - s * 0.08, cy, s * 0.028).circle(cx + tremor + s * 0.08, cy, s * 0.028).fill(olho);
-  // O sino do farol no pescoço.
-  g.circle(tremor, s * 0.22, s * 0.075).fill(0xc7a15a).circle(tremor, s * 0.27, s * 0.02).fill(0x3b2a33);
+  } else g.ellipse(cx - s * 0.085, cy - s * 0.03, s * 0.026, s * (preparado ? 0.018 : 0.03)).ellipse(cx + s * 0.085, cy - s * 0.03, s * 0.026, s * (preparado ? 0.018 : 0.03)).fill(olho);
+  // O sino do farol, balançando no pescoço.
+  const b = Math.sin(tempo * (preparado ? 14 : 2)) * s * (preparado ? 0.07 : 0.02);
+  g.moveTo(cx * 0.5, s * 0.14).lineTo(cx * 0.5 + b, s * 0.2).stroke({ width: s * 0.02, color: 0x8a6a45 });
+  g.moveTo(cx * 0.5 + b - s * 0.07, s * 0.29)
+    .quadraticCurveTo(cx * 0.5 + b, s * 0.13, cx * 0.5 + b + s * 0.07, s * 0.29)
+    .closePath()
+    .fill(0xc7a15a)
+    .circle(cx * 0.5 + b * 1.5, s * 0.31, s * 0.022)
+    .fill(0xc7a15a);
 }
 
 /** Boneca de cera: três gotas em cima dizem quantos passos restam. */

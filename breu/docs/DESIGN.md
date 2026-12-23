@@ -134,3 +134,17 @@ Nenhuma é explicada em texto: o jogo mostra, e morrer só volta um turno (autom
 | Chão rachado (`r`) | desaba depois que Nina sai | dá para cruzar uma vez | regra pronta, sem sala ainda |
 
 Ordem do turno: ação → luz → quedas → Quietos → mariposas → placas → parede/vazio/Quieto matam → escada vence → Olho.
+
+## Ato 1 ampliado (noite de 23/12/2026)
+
+- **A escada só leva adiante com a Vaga junto.** Exceção: salas em que ela está perdida (16 a 18).
+- **Morrer recomeça a sala**, depois de mostrar o culpado. O desfazer ainda devolve o turno anterior.
+- **Dois andares** na mesma sala, ligados por escada em espiral; o que cai no vão de cima aparece na mesma casa de baixo.
+- **Poderes** (botão que só aparece na sala que o empresta): pavio curto (12), trocar de lugar (13), cantiga (18). Prontos no motor e ainda sem sala: giz, fio, eco, sombra.
+- **Peças:** lamparina empurrável, alavanca, cortina (passa gente, não passa luz), espelho e farol, espinhos em ritmo, chão rachado, pilar rachado. Sem sala ainda: espelho, farol, espinhos, chão rachado.
+- **Boi:** só enxerga Nina **iluminada**, em linha reta; abaixa a cabeça (linha tracejada), investe no turno seguinte, não freia no vão, quebra pilar rachado, fica tonto dois turnos.
+- **Boneca de cera:** só anda iluminada, três passos, derrete e vira chão. Sem sala ainda.
+
+### Arco do ato
+1–10 descobrir a luz e as criaturas · 11–15 empurrar luz e pegar poderes · fim do 15: a Vaga sobe sozinha ·
+16–18 Nina sem ela · 19 volta um andar para buscá-la · 20 o boi do farol.

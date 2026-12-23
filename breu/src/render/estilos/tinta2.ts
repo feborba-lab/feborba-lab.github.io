@@ -3,7 +3,7 @@
  * parece caixote), chão do breu em lajes (não parece água) e poço redondo.
  */
 import type { Estilo } from './base.ts';
-import { granulado, mancha, ret, TAU } from './base.ts';
+import { granulado, ret, TAU } from './base.ts';
 import { tinta } from './tinta.ts';
 
 export const tinta2: Estilo = {
@@ -11,11 +11,17 @@ export const tinta2: Estilo = {
   id: 'tinta2',
   nome: 'A · Tinta refinada',
   parede(c, rnd, x, y, s, luz, abertos) {
-    ret(c, luz ? '#3b2119' : '#06121a', x, y, s, s);
-    for (let i = 0; i < 9; i++) {
-      mancha(c, rnd, x + rnd() * s, y + rnd() * s, s * (0.1 + rnd() * 0.16), s * (0.07 + rnd() * 0.1), 7, 0.3);
-      c.fillStyle = (luz ? ['#4a2a1f', '#331c15', '#452619'] : ['#0b1c26', '#050e14', '#0e222c'])[Math.floor(rnd() * 3)]!;
-      c.fill();
+    // Recorte liso e escuro, com poucos veios: nada de pedras soltas que pareçam chão.
+    ret(c, luz ? '#2a1610' : '#040d13', x, y, s, s);
+    c.strokeStyle = luz ? 'rgba(150,92,60,.22)' : 'rgba(70,120,135,.16)';
+    c.lineWidth = Math.max(1, s * 0.018);
+    for (let i = 0; i < 3; i++) {
+      const px = x + rnd() * s;
+      const py = y + rnd() * s;
+      c.beginPath();
+      c.moveTo(px - s * 0.18, py);
+      c.quadraticCurveTo(px, py + (rnd() - 0.5) * s * 0.18, px + s * 0.2, py + (rnd() - 0.5) * s * 0.08);
+      c.stroke();
     }
     // Só a beira que encara o chão recebe um fio de luz.
     const lados = [[x, y, s, s * 0.07], [x + s * 0.93, y, s * 0.07, s], [x, y + s * 0.82, s, s * 0.18], [x, y, s * 0.07, s]] as const;
@@ -38,6 +44,30 @@ export const tinta2: Estilo = {
     c.moveTo(x + s * (0.15 + rnd() * 0.3), y + s * (0.2 + rnd() * 0.6));
     c.lineTo(x + s * (0.5 + rnd() * 0.35), y + s * (0.2 + rnd() * 0.6));
     c.stroke();
+  },
+  saida(c, x, y, s, luz) {
+    // Arco recortado, com degraus que afundam na sombra.
+    const arco = (folga: number): void => {
+      c.beginPath();
+      c.moveTo(x + s * (0.12 + folga), y + s * 0.96);
+      c.lineTo(x + s * (0.12 + folga), y + s * 0.44);
+      c.arc(x + s / 2, y + s * 0.44, s * (0.38 - folga), Math.PI, 0);
+      c.lineTo(x + s * (0.88 - folga), y + s * 0.96);
+      c.closePath();
+    };
+    c.fillStyle = luz ? '#e9bb78' : '#7fd8cc';
+    arco(0);
+    c.fill();
+    c.fillStyle = '#05080c';
+    arco(0.07);
+    c.fill();
+    c.fillStyle = luz ? '#f2c078' : '#9be8da';
+    for (let i = 0; i < 4; i++) {
+      const larg = s * (0.56 - i * 0.11);
+      c.globalAlpha = 0.95 - i * 0.24;
+      c.fillRect(x + (s - larg) / 2 + i * s * 0.035, y + s * (0.86 - i * 0.13), larg, s * 0.055);
+    }
+    c.globalAlpha = 1;
   },
   vazio(c, _rnd, x, y, s, luz) {
     ret(c, luz ? '#6f4020' : '#16323e', x, y, s, s);

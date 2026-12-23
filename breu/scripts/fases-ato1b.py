@@ -11,16 +11,16 @@ if __name__ == '__main__':
          breu=['##>##', '##.##', '#...#', '#...#', '#...#', '##.##'], lanternas=[[2, 3]], olhos=[[1, 4]])
 
     fase(12, T('Pavio curto', 'Short wick'),
-         T('Menos luz abre mais caminho.', 'Less light opens more of the way.'),
-         ['poder'], ['##>##', '#####', '##.##', '##.##', '#####'], [2, 3],
-         D(('Há um botão novo.', 'There is a new button.'), ('Com o pavio curto, a Vaga ilumina um passo só.', 'With a short wick Vaga lights one step only.'), ('Suba um, encurte o pavio e deixe a Vaga para trás.', 'Step up, shorten the wick and leave Vaga behind.')),
-         breu=['##>##', '##.##', '##_##', '##.##', '#####'], poder='pavio')
+         T('Menos luz abre mais caminho, e deixa o Olho dormir.', 'Less light opens more of the way, and lets the Eye sleep.'),
+         ['poder'], ['##>##', '#####', '##.##', '#...#', '#...#'], [2, 4],
+         D(('Há um botão novo: a chama.', 'There is a new button: the flame.'), ('Com o pavio curto, a Vaga ilumina um passo só.', 'With a short wick Vaga lights one step only.'), ('Estacione a Vaga onde ela acende o chão e mais nada.', 'Park Vaga where she lights the floor and nothing else.')),
+         breu=['##>##', '##.##', '##_##', '#...#', '#...#'], olhos=[[1, 3]], poder='pavio')
 
     fase(13, T('Trocar de lugar', 'Trading places'),
-         T('A Vaga voa sobre o vão; trocar de lugar leva Nina junto.', 'Vaga flies over the gap; trading places carries Nina across.'),
-         ['poder'], ['##>##', '#...#', '#___#', '#...#', '##.##'], [2, 4],
-         D(('O botão troca as duas de lugar.', 'The button swaps you both.'), ('A Vaga vai onde Nina não vai.', 'Vaga goes where Nina cannot.'), ('A caixa do alto bloqueia o voo. Olhe para as outras colunas.', 'The box up there blocks the flight. Try other columns.')),
-         caixas=[[2, 1]], poder='troca')
+         T('Trocar leva Nina até a Vaga e a Vaga até onde Nina estava; por isso importa onde se começa.', 'Trading takes Nina to Vaga and Vaga to where Nina was, so where you start matters.'),
+         ['poder'], ['##>##', '#...#', '#___#', '#...#', '#___#', '#...#'], [2, 5],
+         D(('O botão troca as duas de lugar.', 'The button swaps you both.'), ('São dois vãos: serão duas trocas.', 'Two gaps: two swaps.'), ('Antes de trocar, pense onde a Vaga vai ficar depois.', 'Before swapping, think about where Vaga will end up.')),
+         olhos=[[1, 1]], caixas=[[2, 3]], poder='troca')
 
     fase(14, T('A alavanca', 'The lever'),
          T('Há coisas que se usam esbarrando, e uma cortina que barra a luz sem barrar gente.', 'Some things work by bumping them, and a curtain stops light but not people.'),
@@ -60,8 +60,9 @@ if __name__ == '__main__':
          andares=2, passagens=[[[3, 8], [3, 3]]], olhos=[[3, 2]], lanternas=[[2, 7]])
 
     fase(20, T('O boi do farol', 'The lighthouse ox'),
-         T('O guardião derruba o que fecha o caminho e acaba sendo o peso da porta.', 'The keeper breaks what blocks the way and ends up being the weight on the door.'),
-         ['boi', 'placa'], ['##>##', '##A##', '#.p.#', '#...#', '#...#', '#a..#', '##.##'], [2, 6],
-         D(('Só a corrida dele quebra o pilar.', 'Only its charge breaks the pillar.'), ('A porta pede peso na placa, e ele pesa.', 'The door wants weight on the plate, and it is heavy.'), ('Espere ele ficar tonto e leve a briga para perto da placa.', 'Wait while it is dazed and lead it towards the plate.')),
-         bois=[[2, 2]])
+         T('O guardião só investe no que vê aceso; quem manda na luz manda nele, até ele virar o peso da porta.', 'The keeper only charges what it sees lit; whoever rules the light rules it, until it becomes the weight on the door.'),
+         ['boi', 'placa', 'vaga'], ['##>##', '##A##', '#.p.#', '#...#', '#...#', '#..a#', '##.##'], [2, 6],
+         D(('Só a corrida dele quebra o pilar, e a porta pede peso na placa.', 'Only its charge breaks the pillar, and the door wants weight on the plate.'), ('No escuro ele não vê Nina. Mande a Vaga embora para pensar.', 'In the dark it cannot see Nina. Send Vaga away to think.'), ('Escolha de onde ele vai ver Nina: é para lá que ele corre.', 'Choose where it will see her from: that is where it runs.')),
+         breu=['##>##', '##A##', '#.p.#', '#._.#', '#...#', '#..a#', '##.##'], bois=[[3, 3]])
+
     print('salas 11 a 20 geradas')

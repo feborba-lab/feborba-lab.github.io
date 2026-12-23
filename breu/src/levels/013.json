@@ -5,8 +5,8 @@
   "en": "Trading places"
  },
  "ideia": {
-  "pt": "A Vaga voa sobre o vão; trocar de lugar leva Nina junto.",
-  "en": "Vaga flies over the gap; trading places carries Nina across."
+  "pt": "Trocar leva Nina até a Vaga e a Vaga até onde Nina estava; por isso importa onde se começa.",
+  "en": "Trading takes Nina to Vaga and Vaga to where Nina was, so where you start matters."
  },
  "principal": [
   "poder"
@@ -16,24 +16,32 @@
   "#...#",
   "#___#",
   "#...#",
-  "##.##"
+  "#___#",
+  "#...#"
  ],
  "breu": [
   "##>##",
   "#...#",
   "#___#",
   "#...#",
-  "##.##"
+  "#___#",
+  "#...#"
  ],
  "nina": [
   2,
-  4
+  5
  ],
  "vaga": "junto",
+ "olhos": [
+  [
+   1,
+   1
+  ]
+ ],
  "caixas": [
   [
    2,
-   1
+   3
   ]
  ],
  "poder": "troca",
@@ -43,12 +51,12 @@
    "en": "The button swaps you both."
   },
   {
-   "pt": "A Vaga vai onde Nina não vai.",
-   "en": "Vaga goes where Nina cannot."
+   "pt": "São dois vãos: serão duas trocas.",
+   "en": "Two gaps: two swaps."
   },
   {
-   "pt": "A caixa do alto bloqueia o voo. Olhe para as outras colunas.",
-   "en": "The box up there blocks the flight. Try other columns."
+   "pt": "Antes de trocar, pense onde a Vaga vai ficar depois.",
+   "en": "Before swapping, think about where Vaga will end up."
   }
  ]
 }

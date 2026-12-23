@@ -397,7 +397,9 @@ export class Cena {
       const g = this.olhos[i]!;
       if (!mover(g, o)) return;
       const aberto = !!this.lit[o] && this.terreno[o] !== '#';
-      desenharOlho(g, s, tempo, aberto);
+      const n = this.centro(e.nina);
+      const d = Math.hypot(n.x - g.x, n.y - g.y) || 1;
+      desenharOlho(g, s, tempo, aberto, (n.x - g.x) / d, (n.y - g.y) / d);
       if (!aberto) return;
       // Quatro direções, até o primeiro obstáculo.
       for (let d = 0; d < 4; d++) {
@@ -427,7 +429,7 @@ export class Cena {
 
   private alvoVaga(): { x: number; y: number } {
     const c = this.centro(posVaga(this.estado));
-    return this.estado.vaga < 0 ? { x: c.x + this.s * 0.3, y: c.y - this.s * 0.36 } : c;
+    return this.estado.vaga < 0 ? { x: c.x + this.s * 0.36, y: c.y - this.s * 0.4 } : c;
   }
 
   /** Recalcula o que é real e repinta as camadas e contornos. */

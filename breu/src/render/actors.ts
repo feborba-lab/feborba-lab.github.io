@@ -79,7 +79,16 @@ export class Nina extends Container {
     corrente(this.capa, 0, y - s * 0.08, 4, s * 0.11);
     corrente(this.fita, -this.rumo * s * 0.1, y - s * 0.32, 4, s * 0.065);
 
-    this.sombra.clear().ellipse(0, s * 0.33, s * 0.24 * (1 - pulo * 0.25), s * 0.085).fill({ color: 0x000000, alpha: 0.42 });
+    // Sombra comprida, para o lado oposto da luz que ela carrega, tremendo com a chama.
+    const treme = movimento ? Math.sin(tempo * 11) * s * 0.012 : 0;
+    this.sombra.clear()
+      .ellipse(0, s * 0.33, s * 0.23 * (1 - pulo * 0.25), s * 0.08)
+      .fill({ color: 0x000000, alpha: 0.42 })
+      .poly([-s * 0.14, s * 0.31, s * 0.08, s * 0.35, -s * 0.34 + treme, s * 0.5 + treme, -s * 0.44 + treme, s * 0.44])
+      .fill({ color: 0x000000, alpha: this.luz > 0.5 ? 0.22 : 0 });
+    // Respiração lenta e a cabeça um pouco caída.
+    const folego = movimento ? Math.sin(tempo * 2.1) * s * 0.008 : 0;
+    const inclina = this.rumo * s * 0.022;
 
     const g = this.corpo.clear();
     const rel = (p: Ponto) => ({ x: p.x - this.x, y: p.y - this.y });
@@ -98,17 +107,23 @@ export class Nina extends Container {
     g.roundRect(-s * 0.09, y + s * 0.2 - Math.max(0, passada), s * 0.065, s * 0.13, s * 0.03).fill(TINTA);
     g.roundRect(s * 0.025, y + s * 0.2 - Math.max(0, -passada), s * 0.065, s * 0.13, s * 0.03).fill(TINTA);
     g.moveTo(-s * 0.08, y - s * 0.09).lineTo(s * 0.08, y - s * 0.09).lineTo(s * 0.15, y + s * 0.22).lineTo(-s * 0.15, y + s * 0.22).closePath().fill(TINTA);
-    // Cabelo em fita.
+    // Cabelo: duas fitas que arrastam atrás.
     const [f0, f1, f2, f3] = this.fita.map(rel) as [Ponto, Ponto, Ponto, Ponto];
-    g.moveTo(f0.x, f0.y).bezierCurveTo(f1.x, f1.y, f2.x, f2.y, f3.x, f3.y).stroke({ width: s * 0.085, color: TINTA, cap: 'round' });
+    g.moveTo(f0.x, f0.y).bezierCurveTo(f1.x, f1.y, f2.x, f2.y, f3.x, f3.y).stroke({ width: s * 0.075, color: TINTA, cap: 'round' });
+    g.moveTo(f0.x + s * 0.05, f0.y).bezierCurveTo(f1.x + s * 0.1, f1.y, f2.x + s * 0.02, f2.y + s * 0.03, f3.x + s * 0.09, f3.y + s * 0.02).stroke({ width: s * 0.03, color: TINTA, cap: 'round' });
     // Cabeça.
-    g.circle(0, y - s * 0.22, s * 0.165).fill(TINTA).stroke({ width: s * 0.028, color: contorno, alpha: 0.95 });
-    g.moveTo(-s * 0.16, y - s * 0.23).quadraticCurveTo(0, y - s * 0.46, s * 0.17, y - s * 0.22).quadraticCurveTo(s * 0.02, y - s * 0.3, -s * 0.16, y - s * 0.23).fill(TINTA);
-    // Olhos: dois pontos claros, voltados para onde ela anda.
+    const cy = y - s * 0.22 + folego;
+    g.circle(inclina, cy, s * 0.165).fill(TINTA).stroke({ width: s * 0.028, color: contorno, alpha: 0.95 });
+    g.moveTo(inclina - s * 0.17, cy)
+      .quadraticCurveTo(inclina - s * 0.12, cy - s * 0.26, inclina + s * 0.02, cy - s * 0.2)
+      .quadraticCurveTo(inclina + s * 0.19, cy - s * 0.2, inclina + s * 0.175, cy + s * 0.02)
+      .quadraticCurveTo(inclina + s * 0.06, cy - s * 0.1, inclina - s * 0.17, cy)
+      .fill(TINTA);
+    // Olhos: dois pontos claros, voltados para onde ela anda; piscam fora de compasso.
     const ox = this.rumo * s * 0.045;
-    const pisca = movimento && tempo % 4.3 < 0.12 ? 0.2 : 1;
+    const pisca = movimento && (tempo % 4.3 < 0.12 || (tempo % 11.7 > 0.3 && tempo % 11.7 < 0.4)) ? 0.2 : 1;
     const olho = this.medo ? 1.7 : 1;
-    g.ellipse(ox - s * 0.05, y - s * 0.19, s * 0.017 * olho, s * 0.022 * olho * pisca).ellipse(ox + s * 0.05, y - s * 0.19, s * 0.017 * olho, s * 0.022 * olho * pisca).fill(olhos);
+    g.ellipse(inclina + ox - s * 0.05, cy + s * 0.03, s * 0.017 * olho, s * 0.022 * olho * pisca).ellipse(inclina + ox + s * 0.05, cy + s * 0.03, s * 0.017 * olho, s * 0.022 * olho * pisca).fill(olhos);
     if (this.medo) g.moveTo(-s * 0.025, y - s * 0.115).quadraticCurveTo(0, y - s * 0.14, s * 0.025, y - s * 0.115).stroke({ width: s * 0.014, color: olhos });
   }
 }
@@ -140,22 +155,29 @@ export class Vaga extends Container {
     this.halo.alpha = 0.42 + this.emocao * 0.25;
     this.halo.y = flutua;
 
-    if (this.cauda.length !== 5) this.cauda = Array.from({ length: 5 }, () => ({ x: this.x, y: this.y }));
-    let ant: Ponto = { x: this.x, y: this.y + flutua };
+    if (this.cauda.length !== 8) this.cauda = Array.from({ length: 8 }, () => ({ x: this.x, y: this.y }));
+    // Flutua em oito, devagar.
+    const vx = movimento ? Math.sin(tempo * 1.3) * s * 0.045 : 0;
+    const vy = flutua + (movimento ? Math.sin(tempo * 2.6) * s * 0.022 : 0);
+    let ant: Ponto = { x: this.x + vx, y: this.y + vy };
     const g = this.corpo.clear();
     this.cauda.forEach((p, i) => {
-      p.x = amortecer(p.x, ant.x, 20 - i * 2, dt);
-      p.y = amortecer(p.y, ant.y + s * 0.035, 20 - i * 2, dt);
+      p.x = amortecer(p.x, ant.x + Math.sin(tempo * 3 - i * 0.8) * s * 0.006 * (movimento ? i : 0), 22 - i * 2, dt);
+      p.y = amortecer(p.y, ant.y + s * 0.032, 22 - i * 2, dt);
       ant = p;
-      g.circle(p.x - this.x, p.y - this.y, s * (0.075 - i * 0.012) * pulsa).fill({ color: 0xffdf9a, alpha: 0.6 - i * 0.1 });
+      g.circle(p.x - this.x, p.y - this.y, s * (0.07 - i * 0.0075) * pulsa).fill({ color: 0xffc97a, alpha: 0.55 - i * 0.06 });
     });
-    g.circle(0, flutua, s * 0.185 * pulsa).fill(0xfff1c4).stroke({ width: s * 0.022, color: 0xb5651d, alpha: 0.9 });
-    // Duas antenas e olhos miúdos.
-    for (const lado of [-1, 1])
-      g.moveTo(lado * s * 0.05, flutua - s * 0.11)
-        .quadraticCurveTo(lado * s * 0.11, flutua - s * 0.24, lado * s * (0.15 + this.emocao * 0.05), flutua - s * 0.2)
-        .stroke({ width: s * 0.018, color: 0xfff1c4, cap: 'round' });
-    g.circle(-s * 0.055, flutua, s * 0.025).circle(s * 0.055, flutua, s * 0.025).fill(0x5a2c12);
+    const r = s * 0.13 * pulsa;
+    const ponta = movimento ? Math.sin(tempo * 7) * r * 0.25 : 0;
+    g.moveTo(vx + ponta, vy - r * 2)
+      .bezierCurveTo(vx + r * 0.3, vy - r * 1.3, vx + r * 1.1, vy - r * 0.7, vx + r, vy + r * 0.1)
+      .bezierCurveTo(vx + r * 0.95, vy + r * 1.25, vx - r * 0.95, vy + r * 1.25, vx - r, vy + r * 0.1)
+      .bezierCurveTo(vx - r * 1.1, vy - r * 0.7, vx - r * 0.3, vy - r * 1.3, vx + ponta, vy - r * 2)
+      .fill(0xfff1c4)
+      .stroke({ width: s * 0.024, color: 0xc4641a, alpha: 0.9 });
+    g.ellipse(vx, vy + r * 0.3, r * 0.62, r * 0.5).fill({ color: 0xffffff, alpha: 0.75 });
+    const pisca = movimento && tempo % 5.1 < 0.14 ? 0.2 : 1;
+    g.ellipse(vx - r * 0.34, vy, r * 0.13, r * 0.19 * pisca).ellipse(vx + r * 0.34, vy, r * 0.13, r * 0.19 * pisca).fill(0x5a2c12);
   }
 }
 
