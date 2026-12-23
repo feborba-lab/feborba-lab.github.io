@@ -33,7 +33,9 @@ svg { display: block; }
 #quem-nina[aria-pressed="true"] { border-color: #f3e3c8; background: #3a2b52; box-shadow: 0 0 14px rgba(243,227,200,.55); }
 #quem-vaga { color: #ffd27a; }
 #quem-vaga[aria-pressed="true"] { border-color: #ffd27a; background: #5a3a14; box-shadow: 0 0 18px #ffb84a; }
-#quem button:disabled { opacity: .15; }
+#quem button:disabled { opacity: .55; border: 2px dashed rgba(255,210,122,.6); background: transparent; }
+#quem button:disabled svg { fill: none; stroke: #ffd27a; stroke-width: 1.4; stroke-dasharray: 2 2; }
+#quem button:disabled .olho { stroke: none; }
 #quem button.chama { animation: chama .6s ease 2; }
 @keyframes chama { 50% { transform: scale(1.22); opacity: 1; } }
 #barra #poder { border-color: #c9b8ff; background: rgba(80,60,140,.55); }

@@ -86,16 +86,16 @@ if __name__ == '__main__':
            ('A caixa não precisa ir a buraco nenhum.', 'The box does not belong in any hole.'),
            ('Empurre a caixa para cima, entre o Olho e você.', 'Push the box up, between the Eye and you.')), olhos=[[0, 2]], caixas=[[1, 3]], lampioes=[{'em': [0, 1], 'raio': 1}])
 
-    fase(9, T('Asas', 'Wings'),
-         T('A mariposa barra a escada, mas vai para onde a luz for.', 'The moth bars the stairs, but goes where the light goes.'),
+    fase(9, T('Caça-luz', 'Light chaser'),
+         T('O gato barra a escada, mas vai para onde a luz for.', 'The cat bars the stairs, but goes where the light goes.'),
          ['vaga'], ['##>##', '##...', '##.##', '##.##'], [2, 3],
-         D(('Ela gosta de alguma coisa.', 'It likes something.'),
-           ('Leve a luz para o lado, e ela vai atrás.', 'Move the light aside and it follows.'),
-           ('Suba um passo e mande Vaga para onde a mariposa possa ir.', 'Step up and send Vaga where the moth can go.')), mariposas=[[2, 1]])
+         D(('Ele gosta de alguma coisa.', 'It likes something.'),
+           ('Leve a luz para o lado, e ele vai atrás.', 'Move the light aside and it follows.'),
+           ('Suba um passo e mande Vaga para onde o gato possa ir.', 'Step up and send Vaga where the cat can go.')), mariposas=[[2, 1]])
 
-    fase(10, T('Asa e olho', 'Wing and eye'),
-         T('Sem caixa: a própria mariposa, atraída pela luz, pode cegar o Olho.', 'No box: the moth, lured by light, can blind the Eye.'),
+    fase(10, T('Gato e olho', 'Cat and eye'),
+         T('Sem caixa: o próprio gato, atraído pela luz, pode cegar o Olho.', 'No box: the cat, lured by light, can blind the Eye.'),
          ['vaga'], ['##>##', '##L##', '.....', '##.##', '##.##'], [2, 4],
-         D(('Ela também tapa a vista.', 'It blocks sight too.'),
-           ('Onde a mariposa precisa estar?', 'Where does the moth need to be?'),
-           ('Atraia a mariposa para junto do Olho e chame Vaga de volta.', 'Lure the moth next to the Eye, then call Vaga back.')), olhos=[[0, 2]], mariposas=[[4, 2]])
+         D(('Ele também tapa a vista.', 'It blocks sight too.'),
+           ('Onde o gato precisa estar?', 'Where does the cat need to be?'),
+           ('Atraia o gato para junto do Olho e chame Vaga de volta.', 'Lure the cat next to the Eye, then call Vaga back.')), olhos=[[0, 2]], mariposas=[[4, 2]])

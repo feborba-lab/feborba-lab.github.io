@@ -11,7 +11,7 @@ const FASES = readdirSync('src/levels')
 
 interface Breu {
   jogo: { fase: { json: { id: number } }; estado: { turno: number; status: string; nina: number; vaga: number; caixas: number[] } };
-  cena: { pontoNaTela(p: number): { x: number; y: number } };
+  cena: { raptando: boolean; pontoNaTela(p: number): { x: number; y: number } };
 }
 declare global {
   interface Window {
@@ -44,7 +44,7 @@ test('joga as fases em sequência, do título ao fim da amostra', async ({ page 
   await page.goto('/');
   await page.getByRole('button', { name: 'Descer' }).tap();
   for (const fase of FASES) {
-    await page.waitForFunction((id) => window.breu.jogo.fase.json.id === id && window.breu.jogo.estado.turno === 0, fase.json.id);
+    await page.waitForFunction((id) => window.breu.jogo.fase.json.id === id && window.breu.jogo.estado.turno === 0 && !window.breu.cena.raptando, fase.json.id);
     for (const [i, a] of resolver(fase).solucao!.entries()) {
       if (a.t === 'andar') await arrastar(page, a.d);
       else if (a.t === 'vaga') {

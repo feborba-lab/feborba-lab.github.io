@@ -1,12 +1,12 @@
 {
  "id": 10,
  "nome": {
-  "pt": "Asa e olho",
-  "en": "Wing and eye"
+  "pt": "Gato e olho",
+  "en": "Cat and eye"
  },
  "ideia": {
-  "pt": "Sem caixa: a própria mariposa, atraída pela luz, pode cegar o Olho.",
-  "en": "No box: the moth, lured by light, can blind the Eye."
+  "pt": "Sem caixa: o próprio gato, atraído pela luz, pode cegar o Olho.",
+  "en": "No box: the cat, lured by light, can blind the Eye."
  },
  "principal": [
   "vaga"
@@ -44,16 +44,16 @@
  ],
  "dicas": [
   {
-   "pt": "Ela também tapa a vista.",
+   "pt": "Ele também tapa a vista.",
    "en": "It blocks sight too."
   },
   {
-   "pt": "Onde a mariposa precisa estar?",
-   "en": "Where does the moth need to be?"
+   "pt": "Onde o gato precisa estar?",
+   "en": "Where does the cat need to be?"
   },
   {
-   "pt": "Atraia a mariposa para junto do Olho e chame Vaga de volta.",
-   "en": "Lure the moth next to the Eye, then call Vaga back."
+   "pt": "Atraia o gato para junto do Olho e chame Vaga de volta.",
+   "en": "Lure the cat next to the Eye, then call Vaga back."
   }
  ]
 }

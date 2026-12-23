@@ -44,13 +44,13 @@ if __name__ == '__main__':
          T('Quem guarda a porta também pode ser o peso dela: é preciso levá-lo até a placa.', 'What guards the door can also be its weight: you have to bring it onto the plate.'),
          ['boi', 'placa'], ['#>###', '#A###', '#...#', '#a..#', '#...#'], [2, 4],
          D(('A porta abre enquanto algo pesado estiver na placa.', 'The door stays open while something heavy sits on the plate.'), ('Aqui só há uma coisa pesada além de Nina.', 'Only one thing here is heavy besides Nina.'), ('Ele corre até bater: escolha de onde ele vai ver Nina.', 'It runs until it hits something: choose where it sees you from.')),
-         vaga='nenhuma', bois=[[2, 3]], lampioes=[{'em': [3, 3], 'raio': 6}])
+         vaga='nenhuma', bois=[[2, 3]], lampioes=[{'em': [4, 2], 'raio': 3}])
 
     fase(18, T('Cantiga', 'Lullaby'),
          T('Cantando, os vultos dão um passo para onde se pede, até para dentro do vão.', 'When you sing, the shapes step where asked, even into the gap.'),
          ['poder'], ['##>##', '##_##', '#._.#', '#...#', '##.##'], [2, 4],
          D(('O botão canta; deslize para escolher o lado.', 'The button sings; swipe to choose the side.'), ('Todos andam juntos, até os de pedra.', 'They all move together, even the stone ones.'), ('São dois buracos para dois vultos.', 'Two holes for two shapes.')),
-         vaga='nenhuma', quietos=[[1, 3], [3, 3]], lampioes=[{'em': [2, 3], 'raio': 6}], poder='cantiga')
+         vaga='nenhuma', quietos=[[1, 3], [3, 3]], lampioes=[{'em': [4, 3], 'raio': 3}], poder='cantiga')
 
     fase(19, T('Onde ela ficou', 'Where she stayed'),
          T('Voltar um andar: ela esperava lá em cima.', 'Go back up a floor: she was waiting there.'),

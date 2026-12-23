@@ -15,33 +15,43 @@ function recorte(s: number, tempo: number, cx: number, cy: number, rx: number, r
   return p;
 }
 
-/** Quieto: fiapo de sombra que se arrasta no breu; na luz, uma criança de pedra dormindo. */
+/**
+ * Quieto: um sapo. No breu fica de olhos acesos e bocarra, inchando antes do
+ * pulo; na luz se encolhe, fecha os olhos e vira pedra (que se empurra).
+ */
 export function desenharQuieto(g: Graphics, s: number, tempo: number, estatua: boolean, acordando: boolean): void {
-  g.clear().ellipse(0, s * 0.35, s * 0.3, s * 0.075).fill({ color: 0x000000, alpha: 0.4 });
+  g.clear().ellipse(0, s * 0.34, s * 0.4, s * 0.085).fill({ color: 0x000000, alpha: 0.4 });
+  const pele = estatua ? 0x948b7d : 0x1d4a38;
+  const traco = estatua ? 0x332d26 : 0x8ff0b0;
+  const papo = estatua ? 0 : Math.sin(tempo * 3.2) * s * 0.018;
+  const linha = { width: s * 0.032, color: traco, alpha: 0.95 };
+  // Patas traseiras dobradas, dos lados.
+  for (const l of [-1, 1]) g.ellipse(l * s * 0.3, s * 0.19, s * 0.14, s * 0.16).fill(pele).stroke(linha);
+  // Corpo largo e baixo, com os dois calombos dos olhos.
+  g.ellipse(0, s * 0.08, s * 0.3 + papo, s * 0.25 + papo * 0.6).fill(pele).stroke(linha);
+  for (const l of [-1, 1]) g.circle(l * s * 0.17, -s * 0.17, s * 0.13).fill(pele).stroke(linha);
+  // Patas da frente com três dedos.
+  for (const l of [-1, 1]) {
+    for (const d of [-1, 0, 1]) {
+      g.moveTo(l * s * 0.14, s * 0.24).lineTo(l * s * 0.14 + d * s * 0.075, s * 0.36).stroke({ width: s * 0.045, color: pele, cap: 'round' });
+      g.circle(l * s * 0.14 + d * s * 0.075, s * 0.36, s * 0.025).fill(traco);
+    }
+  }
   if (estatua) {
-    g.moveTo(-s * 0.3, s * 0.35)
-      .bezierCurveTo(-s * 0.36, s * 0.02, -s * 0.24, -s * 0.34, s * 0.02, -s * 0.37)
-      .bezierCurveTo(s * 0.28, -s * 0.34, s * 0.3, -s * 0.02, s * 0.31, s * 0.35)
-      .closePath()
-      .fill(0x948b7d)
-      .stroke({ width: s * 0.035, color: 0x332d26 });
-    // Capuz, pálpebras baixas e mãos juntas.
-    g.moveTo(-s * 0.2, -s * 0.06).bezierCurveTo(-s * 0.18, -s * 0.3, s * 0.18, -s * 0.3, s * 0.2, -s * 0.04).stroke({ width: s * 0.03, color: 0x5d554a });
-    for (const l of [-1, 1]) g.moveTo(l * s * 0.04, -s * 0.07).quadraticCurveTo(l * s * 0.09, -s * 0.03, l * s * 0.14, -s * 0.08);
-    g.moveTo(-s * 0.09, s * 0.12).quadraticCurveTo(0, s * 0.2, s * 0.09, s * 0.12).moveTo(s * 0.04, -s * 0.37).lineTo(-s * 0.03, -s * 0.22).lineTo(s * 0.05, -s * 0.14).stroke({ width: s * 0.022, color: 0x332d26 });
+    for (const l of [-1, 1]) g.moveTo(l * s * 0.1, -s * 0.18).quadraticCurveTo(l * s * 0.17, -s * 0.13, l * s * 0.24, -s * 0.18);
+    g.moveTo(-s * 0.2, s * 0.07).lineTo(s * 0.2, s * 0.07);
+    // Rachaduras de pedra.
+    g.moveTo(s * 0.04, -s * 0.16).lineTo(-s * 0.03, -s * 0.05).lineTo(s * 0.04, s * 0.02).moveTo(-s * 0.2, s * 0.12).lineTo(-s * 0.12, s * 0.2).stroke({ width: s * 0.022, color: 0x332d26 });
     return;
   }
-  const ondula = Math.sin(tempo * 2.4) * s * 0.025;
-  g.poly(recorte(s, tempo, ondula / s, -0.06, 0.27, 0.31, 22, 0.13)).fill(0x0a050e).stroke({ width: s * 0.028, color: 0x7ff0d8, alpha: 0.85 });
-  // Fiapos que arrastam no chão.
-  for (let i = 0; i < 4; i++) {
-    const x = (i - 1.5) * s * 0.13;
-    g.moveTo(x, s * 0.16)
-      .quadraticCurveTo(x + Math.sin(tempo * 3 + i * 1.7) * s * 0.09, s * 0.28, x + Math.sin(tempo * 2 + i) * s * 0.11, s * 0.4)
-      .stroke({ width: s * (0.05 - i * 0.006), color: 0x0a050e, cap: 'round' });
+  const abre = acordando ? 0.25 : Math.sin(tempo * 0.9) > 0.97 ? 0.15 : 1;
+  for (const l of [-1, 1]) {
+    g.ellipse(l * s * 0.17, -s * 0.18, s * 0.078, s * 0.085 * abre).fill(0xffd94a);
+    g.ellipse(l * s * 0.17, -s * 0.18, s * 0.022, s * 0.062 * abre).fill(0x14100c);
   }
-  const abre = acordando ? 0.2 : Math.sin(tempo * 0.9) > 0.97 ? 0.15 : 1;
-  for (const lado of [-1, 1]) g.ellipse(ondula + lado * s * 0.095, -s * 0.09, s * 0.048, s * 0.075 * abre).fill(0xeafff8);
+  // Bocarra de um lado ao outro, com a língua.
+  g.moveTo(-s * 0.23, s * 0.02).quadraticCurveTo(0, s * 0.22 + papo, s * 0.23, s * 0.02).quadraticCurveTo(0, s * 0.07, -s * 0.23, s * 0.02).fill(0x2a0710).stroke({ width: s * 0.022, color: traco });
+  g.ellipse(0, s * 0.11, s * 0.07, s * 0.028).fill(0xff6f7d);
 }
 
 /**
@@ -78,26 +88,34 @@ export function desenharOlho(g: Graphics, s: number, tempo: number, aberto: bool
   g.circle(mx * s * 0.07 - s * 0.03, cy + my * s * 0.045 - s * 0.03, s * 0.018).fill(0xffffff);
 }
 
-/** Mariposa: asas que batem de verdade e um corpo felpudo; hesita no ar. */
+/**
+ * Mariposa nas regras, gato na tela: corre atrás da luz e, quando a alcança,
+ * senta em cima e abafa. Rabo que balança, orelhas em ponta.
+ */
 export function desenharMariposa(g: Graphics, s: number, tempo: number): void {
-  const bate = 0.3 + Math.abs(Math.sin(tempo * 8)) * 0.7;
-  const y = Math.sin(tempo * 3.3) * s * 0.035 - s * 0.04;
-  g.clear().ellipse(0, s * 0.36, s * 0.2 * (0.6 + bate * 0.4), s * 0.05).fill({ color: 0x000000, alpha: 0.3 });
+  const pelo = 0xd8cfc0;
+  const linha = { width: s * 0.028, color: 0x2a1d24 };
+  const rabo = Math.sin(tempo * 2.6) * s * 0.12;
+  const olhar = Math.sin(tempo * 0.7) * s * 0.012;
+  g.clear().ellipse(0, s * 0.36, s * 0.3, s * 0.07).fill({ color: 0x000000, alpha: 0.35 });
+  g.moveTo(s * 0.14, s * 0.28).bezierCurveTo(s * 0.46, s * 0.3, s * 0.28 + rabo, -s * 0.02, s * 0.34 + rabo, -s * 0.16).stroke({ width: s * 0.11, color: 0x2a1d24, cap: 'round' });
+  g.moveTo(s * 0.14, s * 0.28).bezierCurveTo(s * 0.46, s * 0.3, s * 0.28 + rabo, -s * 0.02, s * 0.34 + rabo, -s * 0.16).stroke({ width: s * 0.065, color: pelo, cap: 'round' });
+  // Corpo sentado e patinhas.
+  g.moveTo(-s * 0.2, s * 0.33).bezierCurveTo(-s * 0.24, s * 0.02, -s * 0.12, -s * 0.04, 0, -s * 0.04).bezierCurveTo(s * 0.12, -s * 0.04, s * 0.24, s * 0.02, s * 0.2, s * 0.33).closePath().fill(pelo).stroke(linha);
+  for (const l of [-1, 1]) g.ellipse(l * s * 0.075, s * 0.31, s * 0.06, s * 0.045).fill(pelo).stroke(linha);
+  // Cabeça com orelhas.
   for (const l of [-1, 1]) {
-    g.moveTo(0, y - s * 0.07)
-      .bezierCurveTo(l * s * 0.2 * bate, y - s * 0.42, l * s * 0.52 * bate, y - s * 0.34, l * s * 0.42 * bate, y - s * 0.04)
-      .bezierCurveTo(l * s * 0.34 * bate, y + s * 0.02, l * s * 0.15 * bate, y, 0, y)
-      .fill({ color: 0xcdbcec, alpha: 0.95 })
-      .stroke({ width: s * 0.022, color: 0x2a1d44 });
-    g.moveTo(0, y)
-      .bezierCurveTo(l * s * 0.36 * bate, y + s * 0.02, l * s * 0.34 * bate, y + s * 0.26, l * s * 0.16 * bate, y + s * 0.27)
-      .bezierCurveTo(l * s * 0.06 * bate, y + s * 0.22, 0, y + s * 0.13, 0, y + s * 0.08)
-      .fill({ color: 0x8f79c2, alpha: 0.95 })
-      .stroke({ width: s * 0.022, color: 0x2a1d44 });
-    g.circle(l * s * 0.27 * bate, y - s * 0.17, s * 0.05).fill(0x2a1d44).circle(l * s * 0.27 * bate, y - s * 0.17, s * 0.02).fill(0xfff1c4);
-    g.moveTo(l * s * 0.02, y - s * 0.14).quadraticCurveTo(l * s * 0.05, y - s * 0.3, l * s * 0.15, y - s * 0.33).stroke({ width: s * 0.018, color: 0x2a1d44, cap: 'round' });
+    g.poly([l * s * 0.22, -s * 0.18, l * s * 0.19, -s * 0.43, l * s * 0.04, -s * 0.3]).fill(pelo).stroke(linha);
+    g.poly([l * s * 0.18, -s * 0.24, l * s * 0.17, -s * 0.36, l * s * 0.09, -s * 0.29]).fill(0xd98a94);
   }
-  g.poly(recorte(s, tempo * 2, 0, y / s + 0.01, 0.055, 0.17, 14, 0.18)).fill(0x2a1d44);
+  g.ellipse(0, -s * 0.15, s * 0.23, s * 0.18).fill(pelo).stroke(linha);
+  const pisca = tempo % 4.7 < 0.13 ? 0.15 : 1;
+  for (const l of [-1, 1]) {
+    g.ellipse(l * s * 0.095, -s * 0.17, s * 0.055, s * 0.062 * pisca).fill(0x9fdc6a).stroke({ width: s * 0.016, color: 0x2a1d24 });
+    g.ellipse(l * s * 0.095 + olhar, -s * 0.17, s * 0.018, s * 0.05 * pisca).fill(0x14100c);
+    for (const d of [0, 1]) g.moveTo(l * s * 0.07, -s * 0.08 + d * s * 0.035).lineTo(l * s * 0.3, -s * 0.11 + d * s * 0.07).stroke({ width: s * 0.012, color: 0x2a1d24 });
+  }
+  g.poly([-s * 0.028, -s * 0.095, s * 0.028, -s * 0.095, 0, -s * 0.062]).fill(0xd98a94);
 }
 
 /** Linha do olhar: tracejada, do Olho até o primeiro obstáculo. */

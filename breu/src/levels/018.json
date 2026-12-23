@@ -43,10 +43,10 @@
  "lampioes": [
   {
    "em": [
-    2,
+    4,
     3
    ],
-   "raio": 6
+   "raio": 3
   }
  ],
  "poder": "cantiga",

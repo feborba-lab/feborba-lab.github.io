@@ -1,12 +1,12 @@
 {
  "id": 9,
  "nome": {
-  "pt": "Asas",
-  "en": "Wings"
+  "pt": "Caça-luz",
+  "en": "Light chaser"
  },
  "ideia": {
-  "pt": "A mariposa barra a escada, mas vai para onde a luz for.",
-  "en": "The moth bars the stairs, but goes where the light goes."
+  "pt": "O gato barra a escada, mas vai para onde a luz for.",
+  "en": "The cat bars the stairs, but goes where the light goes."
  },
  "principal": [
   "vaga"
@@ -36,16 +36,16 @@
  ],
  "dicas": [
   {
-   "pt": "Ela gosta de alguma coisa.",
+   "pt": "Ele gosta de alguma coisa.",
    "en": "It likes something."
   },
   {
-   "pt": "Leve a luz para o lado, e ela vai atrás.",
+   "pt": "Leve a luz para o lado, e ele vai atrás.",
    "en": "Move the light aside and it follows."
   },
   {
-   "pt": "Suba um passo e mande Vaga para onde a mariposa possa ir.",
-   "en": "Step up and send Vaga where the moth can go."
+   "pt": "Suba um passo e mande Vaga para onde o gato possa ir.",
+   "en": "Step up and send Vaga where the cat can go."
   }
  ]
 }

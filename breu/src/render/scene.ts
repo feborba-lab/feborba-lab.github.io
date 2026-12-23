@@ -112,7 +112,7 @@ export class Cena {
   private ceras: Graphics[] = [];
   private eco!: Graphics;
   private giz!: Graphics;
-  private partida: { g: Sprite; k: number; x: number; y: number } | null = null;
+  private rapto: { g: Graphics; t: number; lado: number; fim: () => void } | null = null;
   private culpado: { g: Graphics; t: number } | null = null;
   private lampioes: { g: Graphics; halo: Sprite }[] = [];
   private particulas: Particula[] = [];
@@ -325,7 +325,7 @@ export class Cena {
     this.sala.addChild(this.feixes);
     for (const f of fase.json.fachos ?? []) desenharFarol(criar(em(f.em)), this.s, f.d);
     this.culpado = null;
-    this.partida = null;
+    this.rapto = null;
     this.nina.cores = this.estilo.nina;
     this.sala.addChild(this.nina, this.vaga);
     // Mariposa pousa por cima da Vaga: dá para ver quem abafou a luz.
@@ -413,16 +413,6 @@ export class Cena {
         else this.feixes.moveTo(c.x, c.y);
       });
       this.feixes.stroke({ width: s * 0.2, color: 0xffe9b0, alpha: 0.28, cap: 'round' });
-    }
-    if (this.partida) {
-      const p = this.partida;
-      p.k += dt / 3.2;
-      p.g.position.set(p.x + Math.sin(p.k * 9) * s * 0.3 * p.k, p.y - p.k * p.k * (p.y + this.origem.y + s));
-      p.g.alpha = Math.min(1, 2 * (1 - p.k));
-      if (p.k >= 1) {
-        p.g.visible = false;
-        this.partida = null;
-      }
     }
     if (this.culpado) {
       this.culpado.t += dt;
@@ -666,16 +656,64 @@ export class Cena {
   }
 
   /** A Vaga se desprende de Nina e sobe pelo poço até sumir. */
-  despedida(): void {
-    if (!this.movimento) return;
-    const g = new Sprite(this.texBrilho);
-    g.anchor.set(0.5);
-    g.blendMode = 'add';
-    g.width = g.height = this.s * 1.8;
+  /** O escuro arranca a Vaga de Nina: a causa de ela faltar nas salas seguintes. */
+  raptar(fim: () => void): void {
+    const g = new Graphics();
+    this.sala.addChildAt(g, this.sala.getChildIndex(this.nina));
     const n = this.centro(this.estado.nina);
-    g.position.set(n.x, n.y);
-    this.sala.addChild(g);
-    this.partida = { g, k: 0, x: n.x, y: n.y };
+    this.rapto = { g, t: 0, lado: n.x < (this.fase.w * this.s) / 2 ? 1 : -1, fim };
+  }
+
+  get raptando(): boolean {
+    return !!this.rapto;
+  }
+
+  private quadroRapto(dt: number): void {
+    const r = this.rapto!;
+    const s = this.s;
+    r.t += dt;
+    const fase = (de: number, ate: number): number => {
+      const k = Math.min(1, Math.max(0, (r.t - de) / (ate - de)));
+      return k * k * (3 - 2 * k);
+    };
+    const n = this.centro(this.estado.nina);
+    const fenda = { x: n.x + r.lado * s * 0.95, y: n.y + s * 0.25 };
+    const solta = { x: n.x + r.lado * s * 0.6, y: n.y - s * 0.6 };
+    const puxa = fase(1.7, 2.7);
+    const debate = this.movimento && r.t > 1.4 && puxa < 1 ? Math.sin(r.t * 34) * s * 0.07 * (1 - puxa) : 0;
+    const x = n.x + r.lado * s * 0.36 + (solta.x - n.x - r.lado * s * 0.36) * fase(0.2, 1) + (fenda.x - solta.x) * puxa + debate;
+    const y = n.y - s * 0.4 + (solta.y - n.y + s * 0.4) * fase(0.2, 1) + (fenda.y - solta.y) * puxa;
+    this.vaga.visible = puxa < 0.98;
+    this.vaga.position.set(x, y);
+    this.vaga.scale.set(1 - puxa * 0.75);
+    this.vaga.desenhar(s, this.tempo, dt, this.movimento);
+    this.nina.virar(r.lado);
+    this.nina.medo = r.t > 0.7;
+
+    const abre = fase(0.4, 1.1) * (1 - fase(2.8, 3.4));
+    const g = r.g.clear();
+    g.ellipse(fenda.x, fenda.y, s * 0.62 * abre, s * 0.3 * abre).fill(0x020105).stroke({ width: s * 0.05, color: 0x8a6ad0, alpha: abre });
+    // Três braços de sombra sobem, agarram e descem com ela.
+    const sobe = fase(0.9, 1.6) * (1 - fase(2.6, 3));
+    if (sobe > 0) {
+      for (const [i, desvio] of [-0.34, 0, 0.34].entries()) {
+        const px = fenda.x + desvio * s;
+        const tx = px + (x + desvio * s * 0.4 - px) * sobe;
+        const ty = fenda.y + (y + s * 0.05 - fenda.y) * sobe;
+        const mx = (px + tx) / 2 + (desvio + (this.movimento ? Math.sin(r.t * 5 + i * 2) * 0.2 : 0)) * s;
+        const my = (fenda.y + ty) / 2;
+        for (const [largura, cor] of [[0.2, 0x8a6ad0], [0.14, 0x05030a]] as const) {
+          g.moveTo(px, fenda.y).quadraticCurveTo(mx, my, tx, ty).stroke({ width: s * largura * sobe, color: cor, cap: 'round' });
+        }
+      }
+    }
+    if (r.t >= 3.5) {
+      r.g.destroy();
+      this.rapto = null;
+      this.vaga.visible = false;
+      this.vaga.scale.set(1);
+      r.fim();
+    }
   }
 
   emocionar(): void {
@@ -801,6 +839,7 @@ export class Cena {
     this.vaga.scale.set(this.estado.pavio ? 0.7 : 1);
     this.nina.corpoAlpha(this.estado.sombra ? 0.45 : 1);
     this.vaga.desenhar(s, this.tempo, dt, this.movimento);
+    if (this.rapto) this.quadroRapto(dt);
 
     this.criaturas(dt);
 
