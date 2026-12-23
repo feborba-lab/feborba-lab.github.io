@@ -46,6 +46,13 @@ export function estadoBruto(fase: Fase): Estado {
     cheioLuz: [],
     cheioBreu: [],
     portas: { a: false, b: false },
+    plantas: (j.plantas ?? []).map(() => 0),
+    cheia: false,
+    balsas: [],
+    palitos: j.palitos ?? 0,
+    chama: 0,
+    soando: -1,
+    eco_sino: 0,
     status: 'jogando',
     turno: 0,
   };

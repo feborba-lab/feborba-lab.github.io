@@ -16,6 +16,7 @@ const TEXTOS = {
   poder: { pt: 'Poder', en: 'Power' },
   esperar: { pt: 'Esperar um turno', en: 'Wait a turn' },
   historia: { pt: 'Ver a história', en: 'Watch the story' },
+  fosforo: { pt: 'Fósforo', en: 'Match' },
   objetivo: { pt: 'Leve a Nina até a escada ⓘ', en: 'Take Nina to the stairs ⓘ' },
   objetivoVaga: { pt: 'Leve a Nina e a Vaga até a escada ⓘ', en: 'Take Nina and Vaga to the stairs ⓘ' },
   entendi: { pt: 'Entendi', en: 'Got it' },
@@ -50,4 +51,8 @@ export const tx = (x: Texto): string => x[idioma];
 /** Uma frase por ato, no primeiro andar dele. */
 export const HISTORIA: Record<number, Texto> = {
   1: { pt: 'Lá embaixo estava escuro. Segurei a barra da capa.', en: 'It was dark down there. I held on to the hem of my cape.' },
+  21: { pt: 'Havia raízes. Cheiravam a terra molhada, como a nossa horta.', en: 'There were roots. They smelled of wet soil, like our garden.' },
+  41: { pt: 'O mar estava em cima de mim. Eu ouvia as conchas.', en: 'The sea was above me. I could hear the shells.' },
+  61: { pt: 'Pela primeira vez, andei sem ela.', en: 'For the first time, I walked without her.' },
+  81: { pt: 'Ela voltou menor. Fingi que não vi.', en: 'She came back smaller. I pretended not to see.' },
 };

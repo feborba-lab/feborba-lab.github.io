@@ -18,7 +18,7 @@ const SEGURAR = 550;
 
 /** Um desenho por poder: chama, troca, giz, fio, sino, boneco duplo e meia-lua. */
 const ICONES = {
-  pavio: 'M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9ZM12 17v4',
+  fosforo: 'M14 4c2 2 3 3 3 5a3 3 0 0 1-6 0c0-1 1-3 3-5ZM11 12 4 20', pavio: 'M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9ZM12 17v4',
   troca: 'M7 7h11l-3-3M17 17H6l3 3',
   giz: 'M5 19l3-1 11-11-2-2L6 16ZM14 8l2 2',
   fio: 'M4 20c6-2 2-10 9-11s5-4 7-6M17 3h3v3',
@@ -205,7 +205,7 @@ export class Jogo {
   usarPoder(): void {
     const poder = this.fase.json.poder;
     if (!poder || this.travado) return;
-    if (poder === 'pavio' || poder === 'troca' || poder === 'sombra') {
+    if (poder === 'pavio' || poder === 'troca' || poder === 'sombra' || poder === 'fosforo') {
       if (!this.agir({ t: 'poder' })) this.som.negar();
     } else {
       this.armado = !this.armado;
@@ -221,7 +221,8 @@ export class Jogo {
     const espera = $('esperar');
     espera.hidden = !acoes(this.fase, this.estado).some((a) => a.t === 'esperar');
     espera.setAttribute('aria-label', t('esperar'));
-    for (const [id, chave] of [['quem-nina', 'Nina'], ['quem-vaga', 'Vaga'], ['desfazer', t('desfazer')], ['reiniciar', t('reiniciar')], ['esperar', t('rotuloEsperar')], ['dica', t('dica')], ['poder', t('poder')]] as const) $(id).dataset.nome = chave;
+    const poder = this.fase.json.poder;
+    for (const [id, chave] of [['quem-nina', 'Nina'], ['quem-vaga', 'Vaga'], ['desfazer', t('desfazer')], ['reiniciar', t('reiniciar')], ['esperar', t('rotuloEsperar')], ['dica', t('dica')], ['poder', poder === 'fosforo' ? `${t('fosforo')} · ${this.estado.palitos}` : t('poder')]] as const) $(id).dataset.nome = chave;
     $('objetivo').textContent = t(this.fase.json.vaga === 'nenhuma' ? 'objetivo' : 'objetivoVaga');
     $('numero').textContent = String(this.fase.json.id);
     $('nome').textContent = tx(this.fase.json.nome);
@@ -263,6 +264,8 @@ export class Jogo {
       else if (e.t === 'investiu') this.som.investir();
       else if (e.t === 'desceu') this.som.cair();
       else if (e.t === 'poder') this.som.poder(e.poder);
+      else if (e.t === 'sino') this.som.sino();
+      else if (e.t === 'mare') this.som.derreter();
       else if (e.t === 'derreteu') this.som.derreter();
       else if (e.t === 'passou') this.som.toque();
       else if (e.t === 'porta') this.som.porta(e.aberta);

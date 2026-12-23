@@ -32,4 +32,32 @@ export const AVISOS: Record<number, { pt: string[]; en: string[] }> = {
     pt: ['O touro abaixa a cabeça quando vê a Nina iluminada.', 'No turno seguinte ele corre até bater, mesmo que a luz mude. ESPERAR passa um turno.'],
     en: ['The ox lowers its head when it sees Nina lit.', 'Next turn it runs until it hits something, even if the light changes. WAIT passes a turn.'],
   },
+  29: {
+    pt: ['A semente só cresce no escuro, e a luz seca a planta.', 'Crescida, fecha o caminho ou faz ponte.'],
+    en: ['The seed only grows in the dark, and light withers the plant.', 'Grown, it blocks a path or bridges a gap.'],
+  },
+  41: {
+    pt: ['O espelho dobra a luz. Empurre-o para mandar o facho aonde quiser.'],
+    en: ['A mirror bends light. Push it to send the beam where you need.'],
+  },
+  45: {
+    pt: ['A alavanca sobe e desce a água.', 'No poço cheio não se anda, mas uma caixa boia.'],
+    en: ['The lever raises and lowers the water.', 'You cannot walk in a full pool, but a box floats.'],
+  },
+  61: {
+    pt: ['A Vaga não está aqui. No escuro também se anda.'],
+    en: ['Vaga is not here. You can walk in the dark too.'],
+  },
+  63: {
+    pt: ['Risque um fósforo: ele ilumina ao seu redor por três jogadas.', 'São poucos.'],
+    en: ['Strike a match: it lights around you for three moves.', 'There are only a few.'],
+  },
+  68: {
+    pt: ['Esbarre no sino para tocar.', 'Por um tempo, o que anda no escuro vai até o som.'],
+    en: ['Bump into the bell to ring it.', 'For a while, whatever walks in the dark goes to the sound.'],
+  },
+  82: {
+    pt: ['A Vaga pode entrar no lampião. Empurre o lampião e ela vai junto.'],
+    en: ['Vaga can get inside a lamp. Push the lamp and she goes with it.'],
+  },
 };

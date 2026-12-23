@@ -6,7 +6,7 @@
 export type Terreno = '#' | '.' | '_' | '>' | 'a' | 'b' | 'A' | 'B' | 'r' | 'c' | 's' | 'z' | 'p';
 
 /** Habilidade emprestada por uma ou poucas salas. */
-export type Poder = 'pavio' | 'troca' | 'giz' | 'fio' | 'cantiga' | 'eco' | 'sombra';
+export type Poder = 'pavio' | 'troca' | 'giz' | 'fio' | 'cantiga' | 'eco' | 'sombra' | 'fosforo';
 
 export type Ponto = [number, number];
 
@@ -15,7 +15,7 @@ export interface Texto {
   en: string;
 }
 
-export type Mecanica = 'vaga' | 'duplas' | 'caixa' | 'placa' | 'sombra' | 'quieto' | 'alavanca' | 'facho' | 'poder' | 'boi' | 'cera';
+export type Mecanica = 'vaga' | 'duplas' | 'caixa' | 'placa' | 'sombra' | 'quieto' | 'alavanca' | 'facho' | 'poder' | 'boi' | 'cera' | 'planta' | 'mare' | 'sino' | 'lanterna';
 
 export interface FaseJSON {
   id: number;
@@ -48,7 +48,18 @@ export interface FaseJSON {
   /** Faróis presos na rocha que lançam um facho reto numa direção. */
   fachos?: { em: Ponto; d: Direcao }[];
   /** Esbarrar liga ou desliga; ligada, abre a porta da letra. */
-  alavancas?: { em: Ponto; porta: 'a' | 'b' }[];
+  alavancas?: { em: Ponto; porta: 'a' | 'b' | 'mare' }[];
+  /** Casas com semente: após dois turnos no breu a planta cresce (parede no chão, ponte no vão). A luz a seca. */
+  plantas?: Ponto[];
+  /**
+   * Casas de poço: secas são chão; com a maré cheia são vão, e uma caixa ali boia
+   * e vira passagem. A alavanca de porta `mare` sobe e desce a água.
+   */
+  poco?: Ponto[];
+  /** Esbarrar toca: por três turnos os Quietos no breu andam para o sino. */
+  sinos?: Ponto[];
+  /** Quantos fósforos Nina leva (poder `fosforo`): cada um acende ao redor dela por três turnos. */
+  palitos?: number;
   lampioes?: { em: Ponto; raio: number }[];
   /** Vê Nina em linha reta, abaixa a cabeça e no turno seguinte investe. */
   bois?: Ponto[];
@@ -114,6 +125,17 @@ export interface Estado {
   cheioLuz: number[];
   cheioBreu: number[];
   portas: { a: boolean; b: boolean };
+  /** Idade de cada planta: 0 semente, 1 broto, 2 crescida. */
+  plantas: number[];
+  cheia: boolean;
+  /** Caixas boiando (casas do poço). */
+  balsas: number[];
+  palitos: number;
+  /** Turnos que o fósforo ainda arde. */
+  chama: number;
+  /** Sino que está soando e por quantos turnos. */
+  soando: number;
+  eco_sino: number;
   status: Status;
   turno: number;
 }
@@ -140,6 +162,10 @@ export interface Regras {
   semPoder?: boolean;
   semBoi?: boolean;
   semCera?: boolean;
+  semPlanta?: boolean;
+  semMare?: boolean;
+  semSino?: boolean;
+  semLanterna?: boolean;
 }
 
 export type Evento =
@@ -156,5 +182,7 @@ export type Evento =
   | { t: 'investiu'; de: number; para: number }
   | { t: 'derreteu'; em: number }
   | { t: 'alavanca'; em: number }
+  | { t: 'sino'; em: number }
+  | { t: 'mare'; cheia: boolean }
   | { t: 'quebrou'; em: number }
   | { t: 'venceu' };

@@ -9,6 +9,7 @@ import {
   portaFechada,
   posVaga,
   quietoEm,
+  sinoEm,
   versao,
   vizinho,
 } from './world.ts';
@@ -39,6 +40,13 @@ function clonar(e: Estado): Estado {
     cheioLuz: e.cheioLuz.slice(),
     cheioBreu: e.cheioBreu.slice(),
     portas: { ...e.portas },
+    plantas: e.plantas.slice(),
+    cheia: e.cheia,
+    balsas: e.balsas.slice(),
+    palitos: e.palitos,
+    chama: e.chama,
+    soando: e.soando,
+    eco_sino: e.eco_sino,
     status: e.status,
     turno: e.turno,
   };
@@ -66,6 +74,7 @@ export function vooValido(fase: Fase, e: Estado, destino: number, r: Regras = {}
   const { terreno } = mundo(fase, e, r);
   if (caminho.some((p) => opaco(e, p, terreno[p]!))) return false;
   if (destino === e.nina) return true;
+  if (!r.semLanterna && e.lanternas.includes(destino)) return true;
   // Não pousa em objeto, parede atual nem onde a parede surgiria ao ser iluminada.
   return !opaco(e, destino, terreno[destino]!) && versao(fase, e, destino, true, r) !== '#';
 }
@@ -80,7 +89,7 @@ function quebrar(e: Estado, p: number, ev: Evento[]): void {
 }
 
 function ocupado(fase: Fase, e: Estado, p: number): boolean {
-  return objetoEm(e, p) || (fase.json.alavancas ?? []).some((l) => l.em[1] * fase.w + l.em[0] === p);
+  return objetoEm(e, p) || sinoEm(fase, p) || (fase.json.alavancas ?? []).some((l) => l.em[1] * fase.w + l.em[0] === p);
 }
 
 /** O terreno como Nina o sente: em sombra, é sempre o do breu. */
@@ -115,7 +124,12 @@ function usarPoder(fase: Fase, e: Estado, a: { d?: number; p?: number }, r: Regr
   const poder = fase.json.poder;
   if (!poder || r.semPoder) return false;
   const m = mundo(fase, e, r);
-  if (poder === 'pavio') e.pavio = !e.pavio;
+  if (poder === 'fosforo') {
+    if (e.palitos <= 0 || e.chama > 0) return false;
+    e.palitos--;
+    // Arde três turnos além deste.
+    e.chama = 4;
+  } else if (poder === 'pavio') e.pavio = !e.pavio;
   else if (poder === 'sombra') {
     if (!e.sombra && e.vaga < 0) return false;
     e.sombra = !e.sombra;
@@ -186,8 +200,27 @@ function agir(fase: Fase, e: Estado, a: Acao, r: Regras, ev: Evento[]): boolean 
   const alavanca = (fase.json.alavancas ?? []).findIndex((l) => l.em[1] * fase.w + l.em[0] === alvo);
   if (alavanca >= 0) {
     if (r.semAlavanca) return false;
+    if (fase.json.alavancas![alavanca]!.porta === 'mare') {
+      // A água não desce com Nina em cima de uma caixa que boia.
+      if (r.semMare || (e.cheia && e.balsas.includes(e.nina))) return false;
+      e.cheia = !e.cheia;
+      if (!e.cheia) {
+        e.caixas.push(...e.balsas);
+        e.balsas = [];
+        const livre = e.caixas.filter((p) => p >= 0);
+        e.caixas = [...livre, ...e.caixas.filter((p) => p < 0)];
+      }
+      ev.push({ t: 'mare', cheia: e.cheia });
+    }
     e.alavancas[alavanca] = !e.alavancas[alavanca];
     ev.push({ t: 'alavanca', em: alvo });
+    return true;
+  }
+  if (sinoEm(fase, alvo)) {
+    if (r.semSino) return false;
+    e.soando = alvo;
+    e.eco_sino = 4;
+    ev.push({ t: 'sino', em: alvo });
     return true;
   }
   const c = caixaEm(e, alvo);
@@ -203,13 +236,16 @@ function agir(fase: Fase, e: Estado, a: Acao, r: Regras, ev: Evento[]): boolean 
     if (ocupado(fase, e, dest) || (e.vaga >= 0 && e.vaga === dest)) return false;
     if (c >= 0) e.caixas[c] = dest;
     else if (q >= 0) e.quietos[q]!.pos = dest;
-    else if (lanterna >= 0) e.lanternas[lanterna] = dest;
+    else if (lanterna >= 0) {
+      e.lanternas[lanterna] = dest;
+      if (e.vaga === alvo) e.vaga = dest;
+    }
     else e.espelhos[espelho] = dest;
     ev.push({ t: 'empurrou' });
   } else if (objetoEm(e, alvo)) return false;
   if (terreno[e.nina] === 'r') quebrar(e, e.nina, ev);
   e.nina = alvo;
-  if (e.vaga === alvo) {
+  if (e.vaga === alvo && !e.lanternas.includes(alvo)) {
     e.vaga = -1;
     e.sombra = false;
   }
@@ -234,6 +270,17 @@ function agir(fase: Fase, e: Estado, a: Acao, r: Regras, ev: Evento[]): boolean 
 /** Passos 2–4: recalcula a luz e derruba o que ficou sobre o vazio, até estabilizar. */
 function assentar(fase: Fase, e: Estado, r: Regras, ev: Evento[]): { lit: boolean[]; terreno: Terreno[] } {
   for (;;) {
+    if (e.cheia && fase.json.poco) {
+      const poco = fase.json.poco.map(([x, y]) => y * fase.w + x);
+      for (let i = e.caixas.length - 1; i >= 0; i--) {
+        const p = e.caixas[i]!;
+        if (p < 0 || !poco.includes(p) || e.balsas.includes(p)) continue;
+        e.balsas.push(p);
+        e.balsas.sort((a, b) => a - b);
+        e.caixas.splice(i, 1);
+      }
+    }
+    if (e.vaga >= 0 && e.lanternas.length && !e.lanternas.includes(e.vaga) && versao(fase, e, e.vaga, true, r) === '_') e.vaga = -1;
     const m = mundo(fase, e, r);
     let caiu = false;
     // No andar de cima, o que cai aparece na mesma casa do de baixo, se houver onde.
@@ -300,6 +347,7 @@ function assentar(fase: Fase, e: Estado, r: Regras, ev: Evento[]): { lit: boolea
     for (const lista of [e.lanternas, e.espelhos]) {
       for (let i = 0; i < lista.length && !caiu; i++) {
         if (derrubar(lista[i]!)) {
+          if (lista === e.lanternas && e.vaga === lista[i]) e.vaga = -1;
           lista[i] = -1;
           caiu = true;
         }
@@ -307,6 +355,22 @@ function assentar(fase: Fase, e: Estado, r: Regras, ev: Evento[]): { lit: boolea
     }
     if (!caiu) return m;
   }
+}
+
+/** Plantas crescem no breu, um estágio por turno, e secam na luz. */
+function crescer(fase: Fase, e: Estado, m: { lit: boolean[] }, r: Regras): boolean {
+  if (r.semPlanta) return false;
+  let mudou = false;
+  (fase.json.plantas ?? []).forEach(([x, y], i) => {
+    const p = y * fase.w + x;
+    const antes = e.plantas[i]!;
+    // Não cresce atravessando quem está ali.
+    const ocupada = p === e.nina || p === e.vaga || objetoEm(e, p);
+    const agora = m.lit[p] ? 0 : ocupada ? antes : Math.min(2, antes + 1);
+    if (agora !== antes) mudou = true;
+    e.plantas[i] = agora;
+  });
+  return mudou;
 }
 
 /** Quietos iluminados viram estátua; os que caem no breu começam a acordar. */
@@ -334,8 +398,9 @@ function andarQuietos(fase: Fase, e: Estado, r: Regras, m: { lit: boolean[]; ter
       continue;
     }
     if (q.pos === e.nina) continue;
-    const dx = (e.nina % fase.w) - (q.pos % fase.w);
-    const dy = Math.floor(e.nina / fase.w) - Math.floor(q.pos / fase.w);
+    const alvo = e.soando >= 0 ? e.soando : e.nina;
+    const dx = (alvo % fase.w) - (q.pos % fase.w);
+    const dy = Math.floor(alvo / fase.w) - Math.floor(q.pos / fase.w);
     // Eixo de maior distância primeiro; empate: vertical.
     const dirs = [dy === 0 ? -1 : dy > 0 ? 2 : 0, dx === 0 ? -1 : dx > 0 ? 1 : 3];
     if (Math.abs(dx) > Math.abs(dy)) dirs.reverse();
@@ -546,6 +611,13 @@ export function passo(fase: Fase, anterior: Estado, acao: Acao, r: Regras = {}):
     m = assentar(fase, e, r, ev);
     petrificar(e, m, ev);
   }
+  if (e.eco_sino > 0 && --e.eco_sino === 0) e.soando = -1;
+  let mudou = e.chama > 0 && --e.chama === 0;
+  if (crescer(fase, e, m, r)) mudou = true;
+  if (mudou) {
+    m = assentar(fase, e, r, ev);
+    petrificar(e, m, ev);
+  }
   julgar(fase, e, m, r, ev, atropelo);
   return { estado: e, eventos: ev };
 }
@@ -568,7 +640,7 @@ export function acoes(fase: Fase, e: Estado, r: Regras = {}): Acao[] {
     { t: 'andar', d: 2 },
     { t: 'andar', d: 3 },
   ];
-  if (e.quietos.length || e.mariposas.length || e.bois.length || e.ceras.length || fase.luz.some((t) => t === 's' || t === 'z')) l.push({ t: 'esperar' });
+  if (e.quietos.length || e.mariposas.length || e.bois.length || e.ceras.length || fase.json.plantas || fase.json.palitos || fase.json.sinos || fase.luz.some((t) => t === 's' || t === 'z')) l.push({ t: 'esperar' });
   const poder = fase.json.poder;
   if (poder && !r.semPoder) {
     if (poder === 'fio' || poder === 'cantiga' || poder === 'eco') for (const d of [0, 1, 2, 3] as const) l.push({ t: 'poder', d });

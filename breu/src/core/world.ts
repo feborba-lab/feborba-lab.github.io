@@ -22,11 +22,19 @@ export function posVaga(e: Estado): number {
   return e.vaga < 0 ? e.nina : e.vaga;
 }
 
+const em = (fase: Fase, pontos: [number, number][] | undefined, p: number): number =>
+  pontos ? pontos.findIndex(([x, y]) => y * fase.w + x === p) : -1;
+
 export function versao(fase: Fase, e: Estado, p: number, iluminada: boolean, r: Regras = {}): Terreno {
+  const planta = r.semPlanta ? -1 : em(fase, fase.json.plantas, p);
+  const poco = em(fase, fase.json.poco, p);
+  if (poco >= 0 && e.cheia) return e.balsas.includes(p) ? '.' : '_';
   const luz = r.soCamada ? r.soCamada === 'luz' : iluminada;
   const cheio = luz ? e.cheioLuz : e.cheioBreu;
   if (cheio.includes(p)) return '.';
   const t = (luz ? fase.luz : fase.breu)[p]!;
+  // Planta crescida: fecha o chão e faz ponte sobre o vão.
+  if (planta >= 0 && e.plantas[planta] === 2) return t === '_' ? '.' : '#';
   if (e.quebrado.includes(p)) return t === 'p' || fase.luz[p] === 'p' ? '.' : '_';
   return t === 'p' ? '#' : t;
 }
@@ -44,6 +52,11 @@ export function quietoEm(e: Estado, p: number): number {
 }
 
 /** Qualquer coisa que ocupa a célula. */
+/** Lampião solto, sino: coisas que também ocupam casa. */
+export function sinoEm(fase: Fase, p: number): boolean {
+  return em(fase, fase.json.sinos, p) >= 0;
+}
+
 export function objetoEm(e: Estado, p: number): boolean {
   return (
     caixaEm(e, p) >= 0 || quietoEm(e, p) >= 0 || e.olhos.includes(p) || e.mariposas.includes(p) || e.lanternas.includes(p) || e.espelhos.includes(p) ||
@@ -91,7 +104,10 @@ export function calcularLuz(fase: Fase, e: Estado, r: Regras = {}): boolean[] {
     }
   };
   // Mariposa pousada na Vaga abafa a luz.
-  if (e.vaga !== -2 && (e.vaga < 0 || !e.mariposas.includes(e.vaga))) acender(posVaga(e), e.pavio ? 1 : RAIO_VAGA);
+  // Dentro de um lampião solto a Vaga ilumina um passo a mais.
+  const naLanterna = e.vaga >= 0 && e.lanternas.includes(e.vaga);
+  if (e.vaga !== -2 && (e.vaga < 0 || !e.mariposas.includes(e.vaga))) acender(posVaga(e), e.pavio ? 1 : RAIO_VAGA + (naLanterna ? 1 : 0));
+  if (e.chama > 0) acender(e.nina, RAIO_VAGA);
   for (const l of fase.json.lampioes ?? []) acender(l.em[1] * fase.w + l.em[0], l.raio);
   for (const p of e.lanternas) if (p >= 0) acender(p, RAIO_LANTERNA);
   if (!r.semFacho) for (const f of fase.json.fachos ?? []) for (const p of facho(fase, e, f.em[1] * fase.w + f.em[0], f.d, r)) lit[p] = true;

@@ -1,4 +1,5 @@
 /** A sala na tela: camadas, véu, personagens, partículas e animações. */
+import { TOM_DO_ATO, desenharBalsa, desenharPlanta, desenharPoco, desenharSino } from './atos.ts';
 import { Application, Container, type Filter, Graphics, Sprite, Texture, TilingSprite } from 'pixi.js';
 import type { Estado, Evento, Fase, Terreno } from '../core/types.ts';
 import { mundo, posVaga, versao, opaco, vizinho, facho, objetoEm } from '../core/world.ts';
@@ -108,6 +109,8 @@ export class Cena {
   private espelhos: Graphics[] = [];
   private alavancas: Graphics[] = [];
   private feixes!: Graphics;
+  private chao!: Graphics;
+  private sinos: Graphics[] = [];
   private bois: Graphics[] = [];
   private ceras: Graphics[] = [];
   private eco!: Graphics;
@@ -283,6 +286,9 @@ export class Cena {
     this.sala.addChild(this.veu, contorno);
     this.sulco = new Graphics();
     this.sala.addChild(this.sulco);
+    this.chao = new Graphics();
+    this.sala.addChild(this.chao);
+    this.raiz.tint = TOM_DO_ATO[Math.min(4, Math.floor((fase.json.id - 1) / 20))]!;
     this.sulcos = tracarSulcos(fase);
 
     this.lampioes = (fase.json.lampioes ?? []).map((l) => {
@@ -298,7 +304,7 @@ export class Cena {
       this.sala.addChild(halo, g);
       return { g, halo };
     });
-    this.caixas = estado.caixas.map(() => this.novaCaixa());
+    this.caixas = [...estado.caixas, ...estado.balsas].map(() => this.novaCaixa());
     this.olhar = new Graphics();
     this.sala.addChild(this.olhar);
     const criar = (p: number): Graphics => {
@@ -321,6 +327,7 @@ export class Cena {
     this.espelhos = estado.espelhos.map(criar);
     const em = (p: [number, number]): number => p[1] * fase.w + p[0];
     this.alavancas = (fase.json.alavancas ?? []).map((l) => criar(em(l.em)));
+    this.sinos = (fase.json.sinos ?? []).map((p) => criar(em(p)));
     this.feixes = new Graphics();
     this.sala.addChild(this.feixes);
     for (const f of fase.json.fachos ?? []) desenharFarol(criar(em(f.em)), this.s, f.d);
@@ -404,6 +411,25 @@ export class Cena {
       desenharGiz(this.giz, s);
     }
     this.alavancas.forEach((g, i) => desenharAlavanca(g, s, e.alavancas[i]!));
+    this.sinos.forEach((g, i) => {
+      const [x, y] = this.fase.json.sinos![i]!;
+      desenharSino(g, s, e.soando === y * this.fase.w + x, tempo);
+    });
+    this.chao.clear();
+    for (const [x, y] of this.fase.json.poco ?? []) {
+      const c = this.centro(y * this.fase.w + x);
+      desenharPoco(this.chao, c.x, c.y, s, e.cheia, tempo);
+    }
+    (this.fase.json.plantas ?? []).forEach(([x, y], i) => {
+      const p = y * this.fase.w + x;
+      const c = this.centro(p);
+      const vao = (this.lit[p] ? this.fase.luz : this.fase.breu)[p] === '_';
+      desenharPlanta(this.chao, c.x, c.y, s, e.plantas[i]!, vao, tempo);
+    });
+    for (const p of e.balsas) {
+      const c = this.centro(p);
+      desenharBalsa(this.chao, c.x, c.y, s, tempo);
+    }
     this.feixes.clear();
     for (const f of this.fase.json.fachos ?? []) {
       const caminho = facho(this.fase, e, f.em[1] * this.fase.w + f.em[0], f.d);
@@ -844,6 +870,7 @@ export class Cena {
     this.criaturas(dt);
 
     // Caixas.
+    this.caixas.forEach((c, i) => (c.g.visible = i < this.estado.caixas.length));
     this.estado.caixas.forEach((p, i) => {
       const cx = this.caixas[i]!;
       if (p < 0) {

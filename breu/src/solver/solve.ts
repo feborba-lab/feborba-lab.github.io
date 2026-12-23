@@ -4,7 +4,7 @@ import type { Acao, Estado, Fase, Mecanica, Regras } from '../core/types.ts';
 
 export function chave(e: Estado, ritmo = false): string {
   const q = e.quietos.map((x) => `${x.pos}${x.estatua ? 'e' : x.acordando ? 'a' : 'v'}`).sort();
-  return `${e.nina},${e.vaga},${e.caixas.slice().sort((a, b) => a - b)},${q},${e.olhos},${e.mariposas.slice().sort((a, b) => a - b)},${e.quebrado},${e.lanternas},${e.espelhos},${e.alavancas.map(Number)},${e.cheioLuz},${e.cheioBreu},${+e.portas.a}${+e.portas.b},${e.bois.map((b) => `${b.pos}.${b.rumo}.${b.tonto}`)},${e.ceras.map((c) => `${c.pos}.${c.gotas}`)},${+e.pavio}${+e.sombra},${e.giz},${e.eco},${ritmo ? e.turno % 2 : 0}`;
+  return `${e.nina},${e.vaga},${e.caixas.slice().sort((a, b) => a - b)},${q},${e.olhos},${e.mariposas.slice().sort((a, b) => a - b)},${e.quebrado},${e.lanternas},${e.espelhos},${e.alavancas.map(Number)},${e.cheioLuz},${e.cheioBreu},${+e.portas.a}${+e.portas.b},${e.bois.map((b) => `${b.pos}.${b.rumo}.${b.tonto}`)},${e.ceras.map((c) => `${c.pos}.${c.gotas}`)},${+e.pavio}${+e.sombra},${e.giz},${e.eco},${e.plantas},${+e.cheia},${e.balsas},${e.palitos}.${e.chama},${e.soando}.${e.eco_sino},${ritmo ? e.turno % 2 : 0}`;
 }
 
 export interface Solucao {
@@ -88,6 +88,10 @@ export const DESLIGAR: Record<Mecanica, Regras[]> = {
   poder: [{ semPoder: true }],
   boi: [{ semBoi: true }],
   cera: [{ semCera: true }],
+  planta: [{ semPlanta: true }],
+  mare: [{ semMare: true }],
+  sino: [{ semSino: true }],
+  lanterna: [{ semLanterna: true }],
 };
 
 export interface Veredito {
