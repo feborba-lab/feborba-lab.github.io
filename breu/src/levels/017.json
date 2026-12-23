@@ -1,0 +1,62 @@
+{
+ "id": 17,
+ "nome": {
+  "pt": "O sino",
+  "en": "The bell"
+ },
+ "ideia": {
+  "pt": "Quem investe não freia no vão; visto do lado certo, vira ponte.",
+  "en": "What charges cannot brake at a gap; seen from the right side, it becomes a bridge."
+ },
+ "principal": [
+  "boi"
+ ],
+ "luz": [
+  "##>##",
+  "#._..",
+  "#.#..",
+  "#...#",
+  "##.##"
+ ],
+ "breu": [
+  "##>##",
+  "#._..",
+  "#.#..",
+  "#...#",
+  "##.##"
+ ],
+ "nina": [
+  2,
+  4
+ ],
+ "vaga": "nenhuma",
+ "bois": [
+  [
+   4,
+   1
+  ]
+ ],
+ "lampioes": [
+  {
+   "em": [
+    1,
+    3
+   ],
+   "raio": 9
+  }
+ ],
+ "dicas": [
+  {
+   "pt": "Ele abaixa a cabeça antes de correr.",
+   "en": "It lowers its head before running."
+  },
+  {
+   "pt": "Ele não para na beira do vão.",
+   "en": "It does not stop at the edge."
+  },
+  {
+   "pt": "Apareça do outro lado do buraco e saia da frente.",
+   "en": "Show yourself across the hole, then step aside."
+  }
+ ]
+}

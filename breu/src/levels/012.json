@@ -1,0 +1,48 @@
+{
+ "id": 12,
+ "nome": {
+  "pt": "Pavio curto",
+  "en": "Short wick"
+ },
+ "ideia": {
+  "pt": "Menos luz abre mais caminho.",
+  "en": "Less light opens more of the way."
+ },
+ "principal": [
+  "poder"
+ ],
+ "luz": [
+  "##>##",
+  "#####",
+  "##.##",
+  "##.##",
+  "#####"
+ ],
+ "breu": [
+  "##>##",
+  "##.##",
+  "##_##",
+  "##.##",
+  "#####"
+ ],
+ "nina": [
+  2,
+  3
+ ],
+ "vaga": "junto",
+ "poder": "pavio",
+ "dicas": [
+  {
+   "pt": "Há um botão novo.",
+   "en": "There is a new button."
+  },
+  {
+   "pt": "Com o pavio curto, a Vaga ilumina um passo só.",
+   "en": "With a short wick Vaga lights one step only."
+  },
+  {
+   "pt": "Suba um, encurte o pavio e deixe a Vaga para trás.",
+   "en": "Step up, shorten the wick and leave Vaga behind."
+  }
+ ]
+}

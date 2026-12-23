@@ -1,0 +1,58 @@
+{
+ "id": 20,
+ "nome": {
+  "pt": "O boi do farol",
+  "en": "The lighthouse ox"
+ },
+ "ideia": {
+  "pt": "O guardião derruba o que fecha o caminho e acaba sendo o peso da porta.",
+  "en": "The keeper breaks what blocks the way and ends up being the weight on the door."
+ },
+ "principal": [
+  "boi",
+  "placa"
+ ],
+ "luz": [
+  "##>##",
+  "##A##",
+  "#.p.#",
+  "#...#",
+  "#...#",
+  "#a..#",
+  "##.##"
+ ],
+ "breu": [
+  "##>##",
+  "##A##",
+  "#.p.#",
+  "#...#",
+  "#...#",
+  "#a..#",
+  "##.##"
+ ],
+ "nina": [
+  2,
+  6
+ ],
+ "vaga": "junto",
+ "bois": [
+  [
+   2,
+   2
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "Só a corrida dele quebra o pilar.",
+   "en": "Only its charge breaks the pillar."
+  },
+  {
+   "pt": "A porta pede peso na placa, e ele pesa.",
+   "en": "The door wants weight on the plate, and it is heavy."
+  },
+  {
+   "pt": "Espere ele ficar tonto e leve a briga para perto da placa.",
+   "en": "Wait while it is dazed and lead it towards the plate."
+  }
+ ]
+}

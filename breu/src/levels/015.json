@@ -1,0 +1,76 @@
+{
+ "id": 15,
+ "nome": {
+  "pt": "O andar de cima",
+  "en": "The floor above"
+ },
+ "ideia": {
+  "pt": "O que cai em cima aparece embaixo, onde faz falta.",
+  "en": "What falls upstairs shows up below, where it is needed."
+ },
+ "principal": [
+  "caixa"
+ ],
+ "luz": [
+  "#####",
+  "#._.#",
+  "#...#",
+  "#...#",
+  "#####",
+  "##>##",
+  "##_##",
+  "#...#",
+  "#...#",
+  "#####"
+ ],
+ "breu": [
+  "#####",
+  "#._.#",
+  "#...#",
+  "#...#",
+  "#####",
+  "##>##",
+  "##_##",
+  "#...#",
+  "#...#",
+  "#####"
+ ],
+ "nina": [
+  1,
+  3
+ ],
+ "vaga": "junto",
+ "andares": 2,
+ "passagens": [
+  [
+   [
+    3,
+    3
+   ],
+   [
+    1,
+    8
+   ]
+  ]
+ ],
+ "caixas": [
+  [
+   2,
+   2
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "Há uma escada em espiral ligando os dois andares.",
+   "en": "A spiral stair joins the two floors."
+  },
+  {
+   "pt": "Para onde vai o que cai?",
+   "en": "Where do falling things go?"
+  },
+  {
+   "pt": "Empurre a caixa para o buraco de cima e desça atrás.",
+   "en": "Push the box into the hole upstairs and follow it down."
+  }
+ ]
+}

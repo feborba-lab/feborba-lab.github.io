@@ -1,0 +1,85 @@
+{
+ "id": 19,
+ "nome": {
+  "pt": "Onde ela ficou",
+  "en": "Where she stayed"
+ },
+ "ideia": {
+  "pt": "Voltar um andar: ela esperava lá em cima.",
+  "en": "Go back up a floor: she was waiting there."
+ },
+ "principal": [
+  "vaga"
+ ],
+ "luz": [
+  "#####",
+  "#...#",
+  "#._.#",
+  "#...#",
+  "#####",
+  "##>##",
+  "##_##",
+  "#...#",
+  "#...#",
+  "#####"
+ ],
+ "breu": [
+  "#####",
+  "#...#",
+  "#...#",
+  "#...#",
+  "#####",
+  "##>##",
+  "##.##",
+  "#...#",
+  "#...#",
+  "#####"
+ ],
+ "nina": [
+  2,
+  8
+ ],
+ "vaga": [
+  3,
+  1
+ ],
+ "andares": 2,
+ "passagens": [
+  [
+   [
+    3,
+    8
+   ],
+   [
+    3,
+    3
+   ]
+  ]
+ ],
+ "olhos": [
+  [
+   3,
+   2
+  ]
+ ],
+ "lanternas": [
+  [
+   2,
+   7
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "Suba pela espiral.",
+   "en": "Take the spiral up."
+  },
+  {
+   "pt": "Ela ainda obedece ao toque.",
+   "en": "She still answers to your tap."
+  },
+  {
+   "pt": "Traga a Vaga e desça com ela: a escada só leva as duas.",
+   "en": "Fetch Vaga and go down together: the stairs take only both."
+  }
+ ]
+}

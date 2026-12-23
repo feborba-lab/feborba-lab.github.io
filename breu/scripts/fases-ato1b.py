@@ -1,0 +1,67 @@
+"""Gera as salas 11 a 20. Posições escolhidas com scripts/ajustar.ts (ver scripts/projetos/)."""
+import runpy, pathlib
+b = runpy.run_path(str(pathlib.Path(__file__).with_name('fases-ato1.py')), run_name='biblioteca')
+fase, T, D = b['fase'], b['T'], b['D']
+
+if __name__ == '__main__':
+    fase(11, T('Lamparina', 'Little lamp'),
+         T('A luz que se empurra abre o chão debaixo do Olho.', 'The light you push opens the floor under the Eye.'),
+         ['caixa'], ['##>##', '##_##', '#...#', '#...#', '##.##'], [2, 4],
+         D(('A lamparina anda se você empurrar.', 'The lamp moves if you push it.'), ('Onde a luz chega, o chão do Olho não existe.', 'Where light reaches, there is no floor under the Eye.'), ('Leve a luz até ele.', 'Bring the light to it.')),
+         breu=['##>##', '##.##', '#...#', '#...#', '##.##'], lanternas=[[2, 2]], olhos=[[2, 1]])
+
+    fase(12, T('Pavio curto', 'Short wick'),
+         T('Menos luz abre mais caminho.', 'Less light opens more of the way.'),
+         ['poder'], ['##>##', '#####', '##.##', '##.##', '#####'], [2, 3],
+         D(('Há um botão novo.', 'There is a new button.'), ('Com o pavio curto, a Vaga ilumina um passo só.', 'With a short wick Vaga lights one step only.'), ('Suba um, encurte o pavio e deixe a Vaga para trás.', 'Step up, shorten the wick and leave Vaga behind.')),
+         breu=['##>##', '##.##', '##_##', '##.##', '#####'], poder='pavio')
+
+    fase(13, T('Trocar de lugar', 'Trading places'),
+         T('A Vaga voa sobre o vão; trocar de lugar leva Nina junto.', 'Vaga flies over the gap; trading places carries Nina across.'),
+         ['poder'], ['##>##', '#...#', '#___#', '#...#', '##.##'], [2, 4],
+         D(('O botão troca as duas de lugar.', 'The button swaps you both.'), ('A Vaga vai onde Nina não vai.', 'Vaga goes where Nina cannot.'), ('A caixa do alto bloqueia o voo. Olhe para as outras colunas.', 'The box up there blocks the flight. Try other columns.')),
+         caixas=[[2, 1]], poder='troca')
+
+    fase(14, T('A alavanca', 'The lever'),
+         T('Há coisas que se usam esbarrando, e uma cortina que barra a luz sem barrar gente.', 'Some things work by bumping them, and a curtain stops light but not people.'),
+         ['alavanca'], ['##>##', '##A##', '#...#', '#.c.#', '#...#', '##.##'], [2, 5],
+         D(('Ande contra a alavanca.', 'Walk into the lever.'), ('O Olho vê longe, mas não através do pano.', 'The Eye sees far, but not through cloth.'), ('Use a cortina como esconderijo.', 'Use the curtain as cover.')),
+         alavancas=[{'em': [1, 2], 'porta': 'a'}], olhos=[[3, 4]])
+
+    fase(15, T('O andar de cima', 'The floor above'),
+         T('O que cai em cima aparece embaixo, onde faz falta.', 'What falls upstairs shows up below, where it is needed.'),
+         ['caixa'], ['#####', '#._.#', '#...#', '#...#', '#####', '##>##', '##_##', '#...#', '#...#', '#####'], [1, 3],
+         D(('Há uma escada em espiral ligando os dois andares.', 'A spiral stair joins the two floors.'), ('Para onde vai o que cai?', 'Where do falling things go?'), ('Empurre a caixa para o buraco de cima e desça atrás.', 'Push the box into the hole upstairs and follow it down.')),
+         andares=2, passagens=[[[3, 3], [1, 8]]], caixas=[[2, 2]])
+
+    fase(16, T('Sozinha', 'Alone'),
+         T('Sem a Vaga, resta empurrar a luz que houver.', 'Without Vaga, all that is left is pushing whatever light there is.'),
+         ['caixa'], ['##>##', '##_##', '#...#', '#._.#', '#...#', '##.##'], [2, 5],
+         D(('Ela não está aqui.', 'She is not here.'), ('A lamparina é a sua luz agora.', 'The lamp is your light now.'), ('Mude a lamparina de coluna.', 'Move the lamp to another column.')),
+         vaga='nenhuma', breu=['##>##', '##.##', '#._.#', '#...#', '#...#', '##.##'], lanternas=[[2, 4]], quietos=[[2, 3]])
+
+    fase(17, T('O sino', 'The bell'),
+         T('Quem investe não freia no vão; visto do lado certo, vira ponte.', 'What charges cannot brake at a gap; seen from the right side, it becomes a bridge.'),
+         ['boi'], ['##>##', '#._..', '#.#..', '#...#', '##.##'], [2, 4],
+         D(('Ele abaixa a cabeça antes de correr.', 'It lowers its head before running.'), ('Ele não para na beira do vão.', 'It does not stop at the edge.'), ('Apareça do outro lado do buraco e saia da frente.', 'Show yourself across the hole, then step aside.')),
+         vaga='nenhuma', bois=[[4, 1]], lampioes=[{'em': [1, 3], 'raio': 9}])
+
+    fase(18, T('Cantiga', 'Lullaby'),
+         T('Cantando, os vultos dão um passo para onde se pede, até para dentro do vão.', 'When you sing, the shapes step where asked, even into the gap.'),
+         ['poder'], ['##>##', '##_##', '#._.#', '#...#', '##.##'], [2, 4],
+         D(('O botão canta; deslize para escolher o lado.', 'The button sings; swipe to choose the side.'), ('Todos andam juntos, até os de pedra.', 'They all move together, even the stone ones.'), ('São dois buracos para dois vultos.', 'Two holes for two shapes.')),
+         vaga='nenhuma', quietos=[[1, 3], [3, 3]], lampioes=[{'em': [2, 3], 'raio': 6}], poder='cantiga')
+
+    fase(19, T('Onde ela ficou', 'Where she stayed'),
+         T('Voltar um andar: ela esperava lá em cima.', 'Go back up a floor: she was waiting there.'),
+         ['vaga'], ['#####', '#...#', '#._.#', '#...#', '#####', '##>##', '##_##', '#...#', '#...#', '#####'], [2, 8],
+         D(('Suba pela espiral.', 'Take the spiral up.'), ('Ela ainda obedece ao toque.', 'She still answers to your tap.'), ('Traga a Vaga e desça com ela: a escada só leva as duas.', 'Fetch Vaga and go down together: the stairs take only both.')),
+         vaga=[3, 1], breu=['#####', '#...#', '#...#', '#...#', '#####', '##>##', '##.##', '#...#', '#...#', '#####'],
+         andares=2, passagens=[[[3, 8], [3, 3]]], olhos=[[3, 2]], lanternas=[[2, 7]])
+
+    fase(20, T('O boi do farol', 'The lighthouse ox'),
+         T('O guardião derruba o que fecha o caminho e acaba sendo o peso da porta.', 'The keeper breaks what blocks the way and ends up being the weight on the door.'),
+         ['boi', 'placa'], ['##>##', '##A##', '#.p.#', '#...#', '#...#', '#a..#', '##.##'], [2, 6],
+         D(('Só a corrida dele quebra o pilar.', 'Only its charge breaks the pillar.'), ('A porta pede peso na placa, e ele pesa.', 'The door wants weight on the plate, and it is heavy.'), ('Espere ele ficar tonto e leve a briga para perto da placa.', 'Wait while it is dazed and lead it towards the plate.')),
+         bois=[[2, 2]])
+    print('salas 11 a 20 geradas')

@@ -1,0 +1,64 @@
+{
+ "id": 14,
+ "nome": {
+  "pt": "A alavanca",
+  "en": "The lever"
+ },
+ "ideia": {
+  "pt": "Há coisas que se usam esbarrando, e uma cortina que barra a luz sem barrar gente.",
+  "en": "Some things work by bumping them, and a curtain stops light but not people."
+ },
+ "principal": [
+  "alavanca"
+ ],
+ "luz": [
+  "##>##",
+  "##A##",
+  "#...#",
+  "#.c.#",
+  "#...#",
+  "##.##"
+ ],
+ "breu": [
+  "##>##",
+  "##A##",
+  "#...#",
+  "#.c.#",
+  "#...#",
+  "##.##"
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": "junto",
+ "alavancas": [
+  {
+   "em": [
+    1,
+    2
+   ],
+   "porta": "a"
+  }
+ ],
+ "olhos": [
+  [
+   3,
+   4
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "Ande contra a alavanca.",
+   "en": "Walk into the lever."
+  },
+  {
+   "pt": "O Olho vê longe, mas não através do pano.",
+   "en": "The Eye sees far, but not through cloth."
+  },
+  {
+   "pt": "Use a cortina como esconderijo.",
+   "en": "Use the curtain as cover."
+  }
+ ]
+}

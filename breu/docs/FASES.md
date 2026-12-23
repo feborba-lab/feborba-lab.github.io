@@ -12,22 +12,22 @@ As linhas 1 a 10 são as salas que existem hoje (`python3 scripts/tabela.py`). D
 | 2 | Olhos no corredor | O vulto que assusta no escuro vira pedra na luz; e a pedra tapa o buraco. | vaga | 1 |
 | 3 | O que o escuro guarda | Você vai achar que falta uma ponte; ela está lá, mas só quando Vaga não olha. | duplas | 1 |
 | 4 | Não olhe | O Olho só enxerga o que você ilumina: atravesse a linha dele no escuro. | duplas | 1 |
-| 5 | O número | Não há nada na sala para tapar o buraco, mas há um número solto no canto da tela. | duplas, vaga | 2 |
+| 5 | Teimosa | A caixa que não dá para empurrar cai sozinha quando você tira o chão de baixo dela. | duplas, vaga | 2 |
 | 6 | Asas | A mariposa barra a escada, mas vai para onde a luz for. | caixa | 1 |
 | 7 | Anteparo | A luz que você precisa acorda o Olho; só uma caixa no caminho dele deixa as duas coisas. | caixa, duplas | 2 |
 | 8 | Asa e olho | Sem caixa: a própria mariposa, atraída pela luz, pode cegar o Olho. | duplas | R |
 | 9 | O peso já estava lá | A sua própria luz mantém a porta fechada: atrás da parede já há um peso sobre a placa. | placa, caixa | 2 |
 | 10 | Sombra da caixa | A caixa não serve de ponte nem de peso: serve de sombra. | caixa, sombra | 3 |
-| 11 | Onze | O desenho do chão é o número do andar, e um dos dois riscos é ponte de breu. | duplas | 2 |
-| 12 | O retrato | Vaga para diante do quadro; o caminho passa por onde ela hesita. | vaga | 1 |
-| 13 | Guardado na parede | Fazer a parede surgir sobre a caixa, levá-la de dia e soltá-la depois. | caixa, duplas | 3 |
-| 14 | Linha reta | Vaga só voa em linha: é preciso criar uma escala no meio do caminho. | vaga | 2 |
-| 15 | A despensa | Três caixas, duas sobram: a que parece sobrar é a única que importa. | caixa | 3 |
-| 16 | Contraluz | Vaga do outro lado da parede ilumina exatamente o que o lado de cá não pode. | vaga, sombra | 3 |
-| 17 | Riscos na parede | Marcas de altura de criança guiam a ordem das três placas. | placa | 2 |
-| 18 | Sem voltar | A ponte se desfaz atrás de Nina; a volta precisa ser construída antes da ida. | duplas, caixa | 3 |
-| 19 | Porão fundo | Tudo do ato: caixa de sombra, parede-cofre e Vaga como isca de luz. | combinação | 4 |
-| 20 | O farol pisca | Por um turno a cada cinco a luz de cima atravessa o teto: contar o compasso. | luz fixa, turnos | 3 |
+| 11 | Lamparina | A luz que se empurra abre o chão debaixo do Olho. | duplas | 2 |
+| 12 | Pavio curto | Menos luz abre mais caminho. | vaga | 1 |
+| 13 | Trocar de lugar | A Vaga voa sobre o vão; trocar de lugar leva Nina junto. | caixa, duplas | 3 |
+| 14 | A alavanca | Há coisas que se usam esbarrando, e uma cortina que barra a luz sem barrar gente. | vaga | 2 |
+| 15 | O andar de cima | O que cai em cima aparece embaixo, onde faz falta. | caixa | 3 |
+| 16 | Sozinha | Sem a Vaga, resta empurrar a luz que houver. | vaga, sombra | 3 |
+| 17 | O sino | Quem investe não freia no vão; visto do lado certo, vira ponte. | placa | 2 |
+| 18 | Cantiga | Cantando, os vultos dão um passo para onde se pede, até para dentro do vão. | duplas, caixa | 3 |
+| 19 | Onde ela ficou | Voltar um andar: ela esperava lá em cima. | combinação | 4 |
+| 20 | O boi do farol | O guardião derruba o que fecha o caminho e acaba sendo o peso da porta. | luz fixa, turnos | 3 |
 
 ## Ato 2 — Raízes (21–40): floresta subterrânea
 

@@ -1,0 +1,61 @@
+{
+ "id": 16,
+ "nome": {
+  "pt": "Sozinha",
+  "en": "Alone"
+ },
+ "ideia": {
+  "pt": "Sem a Vaga, resta empurrar a luz que houver.",
+  "en": "Without Vaga, all that is left is pushing whatever light there is."
+ },
+ "principal": [
+  "caixa"
+ ],
+ "luz": [
+  "##>##",
+  "##_##",
+  "#...#",
+  "#._.#",
+  "#...#",
+  "##.##"
+ ],
+ "breu": [
+  "##>##",
+  "##.##",
+  "#._.#",
+  "#...#",
+  "#...#",
+  "##.##"
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": "nenhuma",
+ "lanternas": [
+  [
+   2,
+   4
+  ]
+ ],
+ "quietos": [
+  [
+   2,
+   3
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "Ela não está aqui.",
+   "en": "She is not here."
+  },
+  {
+   "pt": "A lamparina é a sua luz agora.",
+   "en": "The lamp is your light now."
+  },
+  {
+   "pt": "Mude a lamparina de coluna.",
+   "en": "Move the lamp to another column."
+  }
+ ]
+}

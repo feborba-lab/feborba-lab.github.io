@@ -1,0 +1,59 @@
+{
+ "id": 11,
+ "nome": {
+  "pt": "Lamparina",
+  "en": "Little lamp"
+ },
+ "ideia": {
+  "pt": "A luz que se empurra abre o chão debaixo do Olho.",
+  "en": "The light you push opens the floor under the Eye."
+ },
+ "principal": [
+  "caixa"
+ ],
+ "luz": [
+  "##>##",
+  "##_##",
+  "#...#",
+  "#...#",
+  "##.##"
+ ],
+ "breu": [
+  "##>##",
+  "##.##",
+  "#...#",
+  "#...#",
+  "##.##"
+ ],
+ "nina": [
+  2,
+  4
+ ],
+ "vaga": "junto",
+ "lanternas": [
+  [
+   2,
+   2
+  ]
+ ],
+ "olhos": [
+  [
+   2,
+   1
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "A lamparina anda se você empurrar.",
+   "en": "The lamp moves if you push it."
+  },
+  {
+   "pt": "Onde a luz chega, o chão do Olho não existe.",
+   "en": "Where light reaches, there is no floor under the Eye."
+  },
+  {
+   "pt": "Leve a luz até ele.",
+   "en": "Bring the light to it."
+  }
+ ]
+}
