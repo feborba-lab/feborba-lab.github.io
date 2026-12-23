@@ -1,12 +1,12 @@
 # Progresso
 
 ## Onde estamos
-**Fim da noite de 23/12/2026. Ler `BOM_DIA.md`.** Esperando o dono: visual (tinta refinada, bordado ou vitral) e opinião sobre as fases 1–10.
+**Noite longa de 23/12/2026: Ato 1 com 20 salas jogáveis. Ler `BOM_DIA.md`, depois `PLANO_NOITE.md` (fila).**
 
 - [x] 1. Planejamento
-- [x] 2. Núcleo, testes, solucionador, fases 1–10
-- [ ] 3. Amostra vertical — fases 1–10 aprovadas por solucionador e crítico; visual ainda provisório
-- [ ] 4. Produção (rascunhos lógicos: 11, 13, 14 em `rascunhos/`) · [ ] 5. História · [ ] 6. Polimento · [ ] 7. Entrega
+- [x] 2. Núcleo, testes, solucionador
+- [ ] 3. Amostra vertical — visual refinado em andamento, esperando o dono
+- [ ] 4. Produção — Ato 1 completo (20); Ato 2 só em rascunho · [ ] 5. História · [ ] 6. Polimento · [ ] 7. Entrega
 
 ## Modo de trabalho pedido pelo dono
 - Criação na conversa principal. Subagentes só para pesquisa e crítica.
@@ -16,8 +16,8 @@
 
 ## Ferramentas
 - `node scripts/testar.ts 3 r11` — solução, atalhos e sobras.
-- `python3 scripts/fases-ato1.py`, `scripts/rascunhos.py`, `scripts/tabela.py`.
-- `VITE_ATE=10 VITE_ESTILOS=tinta2,bordado,vitral node scripts/single-file.mjs && node scripts/conferir-pagina.mjs 10` — página de teste.
+- `python3 scripts/fases-ato1.py`, `scripts/fases-ato1b.py` (11–20), `node scripts/ajustar.ts scripts/projetos/pNN.ts` (testa posições), `scripts/rascunhos.py`, `scripts/tabela.py`.
+- `VITE_ATE=20 node scripts/single-file.mjs && node scripts/conferir-pagina.mjs 20` — página de teste.
 - Página privada: https://claude.ai/artifact/PXqx3JyKJLpVSAfehD4NJF
 
 ## Anotações de ambiente (versões vistas no npm em 23/12/2026)
