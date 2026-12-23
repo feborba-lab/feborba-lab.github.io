@@ -45,6 +45,10 @@ export class Jogo {
     $('reiniciar').addEventListener('click', () => this.reiniciar());
     $('dica').addEventListener('click', () => this.abrirDica());
     $('pausa').addEventListener('click', () => this.telaPausa());
+    $('esperar').addEventListener('click', () => {
+      this.som.acordar();
+      if (this.agir({ t: 'esperar' })) this.som.toque();
+    });
     $('quem-nina').addEventListener('click', () => this.escolher('nina'));
     $('quem-vaga').addEventListener('click', () => this.escolher('vaga'));
     $('poder').addEventListener('click', () => {
@@ -172,6 +176,10 @@ export class Jogo {
   private atualizarCabecalho(): void {
     this.atualizarPoder();
     this.atualizarQuem();
+    // Passar o turno só aparece onde o tempo faz diferença.
+    const espera = $('esperar');
+    espera.hidden = !acoes(this.fase, this.estado).some((a) => a.t === 'esperar');
+    espera.setAttribute('aria-label', t('esperar'));
     $('numero').textContent = String(this.fase.json.id);
     $('nome').textContent = tx(this.fase.json.nome);
     $<HTMLButtonElement>('desfazer').disabled = this.historico.length === 0;

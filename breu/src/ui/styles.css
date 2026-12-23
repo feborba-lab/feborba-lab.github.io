@@ -24,7 +24,7 @@ svg { display: block; }
 #barra button { pointer-events: auto; width: 56px; height: 56px; border-radius: 50% 46% 52% 48%; border: 1px solid rgba(242,192,120,.35); background: rgba(20,50,60,.45); }
 #barra button:active { background: rgba(242,192,120,.25); transform: scale(.95); }
 #barra button:disabled { opacity: .3; }
-#poder[hidden] { display: none; }
+#poder[hidden], #esperar[hidden] { display: none; }
 #quem { position: absolute; bottom: calc(env(safe-area-inset-bottom) + 82px); left: 0; right: 0; display: flex; justify-content: center; gap: 1.2rem; pointer-events: none; }
 #quem button { pointer-events: auto; width: 68px; height: 68px; border-radius: 50%; border: 2px solid rgba(243,227,200,.25); background: rgba(10,11,20,.75); opacity: .6; }
 #quem button svg { width: 42px; height: 42px; margin: auto; fill: currentColor; }
