@@ -22,7 +22,7 @@ const TEXTOS = {
   sim: { pt: 'ligado', en: 'on' },
   nao: { pt: 'desligado', en: 'off' },
   fimAmostra: { pt: 'A descida continua em breve.', en: 'The descent goes on soon.' },
-  fimAmostraSub: { pt: 'Você chegou ao fim da amostra: 10 de 100 andares.', en: 'You reached the end of the sample: 10 of 100 floors.' },
+  fimAmostraSub: { pt: 'Você chegou ao fim dos andares prontos, de um total de 100.', en: 'You reached the last finished floor, out of 100.' },
   fechado: { pt: 'ainda fechado', en: 'still closed' },
   sala: { pt: 'Sala. Deslize para andar, toque para mandar a Vaga, segure para esperar.', en: 'Room. Swipe to walk, tap to send Vaga, hold to wait.' },
 } satisfies Record<string, Texto>;

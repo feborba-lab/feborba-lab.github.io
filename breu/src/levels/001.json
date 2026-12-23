@@ -6,37 +6,33 @@
  },
  "ideia": {
   "pt": "A luz presa lá no fundo é o único chão do caminho: chame-a.",
-  "en": "The light held far away is the only floor there is: call it."
+  "en": "The light held far away is the only floor: call it."
  },
  "principal": [
   "vaga"
  ],
  "luz": [
-  "###>###",
-  "##...##",
-  "##...##",
-  "###.###",
-  "###.###",
-  "##...##",
-  "##...##",
-  "##...##"
+  "##>##",
+  "#...#",
+  "##.##",
+  "##.##",
+  "##.##",
+  "#...#"
  ],
  "breu": [
-  "###>###",
-  "##...##",
-  "##...##",
-  "###_###",
-  "###_###",
-  "##...##",
-  "##...##",
-  "##...##"
+  "##>##",
+  "#...#",
+  "##.##",
+  "##_##",
+  "##_##",
+  "#...#"
  ],
  "nina": [
-  3,
-  7
+  2,
+  5
  ],
  "vaga": [
-  3,
+  2,
   1
  ],
  "dicas": [
@@ -49,8 +45,8 @@
    "en": "Tap Vaga, or Nina, to call her."
   },
   {
-   "pt": "Chame Vaga e suba em linha reta até a escada.",
-   "en": "Call Vaga and walk straight up to the stairs."
+   "pt": "Chame Vaga e suba até a escada.",
+   "en": "Call Vaga and walk up to the stairs."
   }
  ]
 }

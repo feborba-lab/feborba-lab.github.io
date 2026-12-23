@@ -5,40 +5,42 @@
   "en": "Two halves"
  },
  "ideia": {
-  "pt": "A caixa só preenche a versão em que caiu: derrube-a no escuro.",
-  "en": "A box only fills the version it fell into: drop it in the dark."
+  "pt": "Leve a luz para chegar à caixa, mas mande-a de volta antes de empurrar: a caixa só enche o mundo em que cai.",
+  "en": "Bring the light to reach the box, but send it back before pushing: a box only fills the world it falls into."
  },
  "principal": [
   "caixa",
   "vaga"
  ],
  "luz": [
-  "###>###",
-  "##...##",
-  "###_###",
-  "###_###",
-  "###_###",
-  "#.....#",
-  "#.....#"
+  "##>##",
+  "##_##",
+  "##_##",
+  "##_##",
+  "##.##",
+  "#...#",
+  "##.##",
+  "##.##"
  ],
  "breu": [
-  "###>###",
-  "##...##",
-  "###.###",
-  "###_###",
-  "###.###",
-  "#.....#",
-  "#.....#"
+  "##>##",
+  "##.##",
+  "##_##",
+  "##.##",
+  "##.##",
+  "#...#",
+  "##_##",
+  "##.##"
  ],
  "nina": [
-  3,
-  6
+  2,
+  7
  ],
  "vaga": "junto",
  "caixas": [
   [
-   3,
-   5
+   2,
+   4
   ]
  ],
  "dicas": [
@@ -47,12 +49,12 @@
    "en": "The box only fills the world it fell into."
   },
   {
-   "pt": "Se o vão estiver aceso, você enche o mundo errado.",
-   "en": "If the gap is lit, you fill the wrong world."
+   "pt": "A luz leva você até a caixa; depois ela atrapalha.",
+   "en": "The light gets you to the box; then it is in the way."
   },
   {
-   "pt": "Mande Vaga para um canto antes de empurrar a caixa duas vezes para cima.",
-   "en": "Send Vaga to a corner before pushing the box up."
+   "pt": "Depois de atravessar a primeira ponte, mande Vaga de volta ao começo.",
+   "en": "After the first bridge, send Vaga back to the start."
   }
  ]
 }

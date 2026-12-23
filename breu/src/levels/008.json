@@ -12,28 +12,28 @@
   "vaga"
  ],
  "luz": [
-  "#######",
-  "#_____#",
-  "#_____#",
-  "#__>__#",
-  "#_____#",
-  "#_____#",
-  "#.____#",
-  "#..___#"
+  "#####",
+  "#___#",
+  "#___#",
+  "#_>_#",
+  "#.###",
+  "#.###",
+  "#.###",
+  "#.###"
  ],
  "breu": [
-  "#######",
-  "#.....#",
-  "#.___.#",
-  "#._>_.#",
-  "#._._.#",
-  "#._...#",
-  "#.____#",
-  "#..___#"
+  "#####",
+  "#...#",
+  "#._.#",
+  "#.>.#",
+  "#.###",
+  "#.###",
+  "#.###",
+  "#.###"
  ],
  "nina": [
   1,
-  7
+  4
  ],
  "vaga": "junto",
  "respiro": true,
@@ -47,8 +47,8 @@
    "en": "Vaga must stay away from the whole drawing."
   },
   {
-   "pt": "Mande Vaga para a direita na linha de baixo, uma casa antes da parede.",
-   "en": "Send Vaga right along the bottom row, one tile short of the wall."
+   "pt": "Mande Vaga para o fim do corredor de baixo.",
+   "en": "Send Vaga to the end of the lower corridor."
   }
  ]
 }

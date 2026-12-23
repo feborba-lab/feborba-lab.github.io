@@ -6,32 +6,30 @@
  },
  "ideia": {
   "pt": "Você vai achar que falta uma ponte; ela está lá, mas só quando Vaga não olha.",
-  "en": "You think a bridge is missing; it is there, only when Vaga is not looking."
+  "en": "A bridge seems missing; it is there, only when Vaga is not looking."
  },
  "principal": [
   "vaga"
  ],
  "luz": [
-  "###>###",
-  "##...##",
-  "###_###",
-  "###_###",
-  "#.....#",
-  "#.....#",
-  "#.....#"
+  "##>##",
+  "#...#",
+  "##_##",
+  "##_##",
+  "#...#",
+  "#...#"
  ],
  "breu": [
-  "###>###",
-  "##...##",
-  "###.###",
-  "###.###",
-  "#.....#",
-  "#.....#",
-  "#.....#"
+  "##>##",
+  "#...#",
+  "##.##",
+  "##.##",
+  "#...#",
+  "#...#"
  ],
  "nina": [
-  3,
-  6
+  2,
+  4
  ],
  "vaga": "junto",
  "dicas": [
@@ -44,8 +42,8 @@
    "en": "While Vaga is with you, the gap stays lit."
   },
   {
-   "pt": "Mande Vaga para um canto e atravesse sem ela.",
-   "en": "Send Vaga to a corner and cross without her."
+   "pt": "Mande Vaga para um canto de baixo e atravesse sem ela.",
+   "en": "Send Vaga to a lower corner and cross without her."
   }
  ]
 }

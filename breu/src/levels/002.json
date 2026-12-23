@@ -5,52 +5,48 @@
   "en": "Go ahead"
  },
  "ideia": {
-  "pt": "Vaga não vem até você: é você quem precisa mandá-la para onde quer chão.",
-  "en": "Vaga will not come to you: you send her where you want floor."
+  "pt": "Vaga passa por onde Nina não passa, e leva o chão consigo.",
+  "en": "Vaga goes where Nina cannot, and takes the floor with her."
  },
  "principal": [
   "vaga"
  ],
  "luz": [
-  "####>##",
-  "####..#",
-  "#.....#",
-  "#.#####",
-  "#.#####",
-  "#.#####",
-  "#...###",
-  "#...###"
+  "#>###",
+  "#._##",
+  "#._##",
+  "#._##",
+  "#._##",
+  "#.###"
  ],
  "breu": [
-  "####>##",
-  "####..#",
-  "#.....#",
-  "#_#####",
-  "#_#####",
-  "#_#####",
-  "#...###",
-  "#...###"
+  "#>###",
+  "#._##",
+  "#__##",
+  "#__##",
+  "#__##",
+  "#.###"
  ],
  "nina": [
-  3,
-  7
+  1,
+  5
  ],
  "vaga": [
-  5,
+  2,
   1
  ],
  "dicas": [
   {
-   "pt": "Toque numa casa na mesma linha ou coluna de Vaga.",
-   "en": "Tap a tile in line with Vaga."
+   "pt": "Toque numa casa na mesma linha ou coluna de Vaga. Ela voa sobre o vão.",
+   "en": "Tap a tile in line with Vaga. She flies over the gap."
   },
   {
-   "pt": "Traga Vaga para a coluna da ponte.",
-   "en": "Bring Vaga to the column of the bridge."
+   "pt": "Traga a luz para perto de Nina, pelo poço ao lado.",
+   "en": "Bring the light down the shaft, close to Nina."
   },
   {
-   "pt": "Desça Vaga uma casa, mande-a para a esquerda até a coluna da ponte e depois para baixo.",
-   "en": "Send Vaga one tile down, then left to the bridge column, then down."
+   "pt": "Mande Vaga descer, suba até ficar ao lado dela e chame.",
+   "en": "Send Vaga down, step up beside her and call."
   }
  ]
 }

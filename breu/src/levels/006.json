@@ -1,55 +1,49 @@
 {
  "id": 6,
  "nome": {
-  "pt": "A caixa",
-  "en": "The box"
+  "pt": "Teimosa",
+  "en": "Stubborn"
  },
  "ideia": {
-  "pt": "Onde nenhuma luz cria chão, uma caixa caída cria.",
-  "en": "Where no light makes floor, a fallen box does."
+  "pt": "A caixa que não dá para empurrar cai sozinha quando você tira o chão de baixo dela.",
+  "en": "The box you cannot push falls by itself once you take the floor from under it."
  },
  "principal": [
-  "caixa"
+  "vaga"
  ],
  "luz": [
-  "###>###",
-  "##...##",
-  "###_###",
-  "#.....#",
-  "#.....#",
-  "##...##"
+  "##>##",
+  "##.##",
+  "#..._"
  ],
  "breu": [
-  "###>###",
-  "##...##",
-  "###_###",
-  "#.....#",
-  "#.....#",
-  "##...##"
+  "##>##",
+  "##_##",
+  "#..._"
  ],
  "nina": [
-  3,
-  5
+  1,
+  2
  ],
  "vaga": "junto",
  "caixas": [
   [
    2,
-   4
+   1
   ]
  ],
  "dicas": [
   {
-   "pt": "Nada preenche esse vão, a não ser que algo caia nele.",
-   "en": "Nothing fills this gap unless something falls in."
+   "pt": "Empurrar não adianta. Olhe o contorno embaixo da caixa.",
+   "en": "Pushing will not work. Look at the outline under the box."
   },
   {
-   "pt": "Leve a caixa para a frente do vão.",
-   "en": "Bring the box in front of the gap."
+   "pt": "No escuro, ali não há chão.",
+   "en": "In the dark there is no floor there."
   },
   {
-   "pt": "Empurre a caixa para a direita e depois para cima até ela cair.",
-   "en": "Push the box right, then up until it falls."
+   "pt": "Mande Vaga para o vão da direita, longe da caixa.",
+   "en": "Send Vaga over the gap on the right, far from the box."
   }
  ]
 }

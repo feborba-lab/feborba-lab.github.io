@@ -1,56 +1,56 @@
 {
  "id": 9,
  "nome": {
-  "pt": "Peso",
-  "en": "Weight"
+  "pt": "O peso já estava lá",
+  "en": "The weight was already there"
  },
  "ideia": {
-  "pt": "A porta só fica aberta enquanto algo pesa; você precisa sair, a caixa não.",
-  "en": "The door stays open only under weight; you must leave, the box need not."
+  "pt": "A sua própria luz mantém a porta fechada: atrás da parede já há um peso sobre a placa.",
+  "en": "Your own light keeps the door shut: behind the wall a weight already sits on the plate."
  },
  "principal": [
   "placa",
-  "caixa"
+  "vaga"
  ],
  "luz": [
-  "###>###",
-  "###A###",
-  "##...##",
-  "##a..##",
-  "##...##",
-  "##...##"
+  "##>##",
+  "##A##",
+  "##.##",
+  "##.##",
+  "##.##",
+  "##.##"
  ],
  "breu": [
-  "###>###",
-  "###A###",
-  "##...##",
-  "##a..##",
-  "##...##",
-  "##...##"
+  "##>##",
+  "##A##",
+  "##.##",
+  "#a.##",
+  "##.##",
+  "##.##"
  ],
  "nina": [
-  3,
-  5
+  2,
+  4
  ],
  "vaga": "junto",
  "caixas": [
   [
-   3,
-   4
+   1,
+   3
   ]
  ],
  "dicas": [
   {
-   "pt": "Pise na placa e olhe a porta.",
-   "en": "Step on the plate and watch the door."
+   "pt": "Há uma caixa dentro daquela parede.",
+   "en": "There is a box inside that wall."
   },
   {
-   "pt": "Alguma coisa precisa ficar na placa no seu lugar.",
-   "en": "Something has to stay on the plate for you."
+   "pt": "A parede só existe iluminada. O que há embaixo dela no escuro?",
+   "en": "The wall only exists when lit. What lies under it in the dark?"
   },
   {
-   "pt": "Empurre a caixa para cima e depois, pelo lado direito, para a placa.",
-   "en": "Push the box up, then from its right side onto the plate."
+   "pt": "Mande Vaga para baixo, longe da parede, e passe pela porta.",
+   "en": "Send Vaga down, away from the wall, and go through the door."
   }
  ]
 }

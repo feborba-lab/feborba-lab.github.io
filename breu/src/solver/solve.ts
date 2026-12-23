@@ -113,3 +113,40 @@ export function escrever(fase: Fase, a: Acao): string {
   if (a.t === 'vaga') return `V(${a.p % fase.w},${Math.floor(a.p / fase.w)})`;
   return a.t === 'chamar' ? 'C' : '.';
 }
+
+/**
+ * O que não faz falta: peças e casas cuja remoção deixa a solução mais curta
+ * funcionando igual. Serve para enxugar salas; não reprova a fase.
+ */
+export function sobras(fase: Fase, solucao: Acao[]): { pecas: string[]; casas: string[] } {
+  const vence = (f: Fase): boolean => {
+    let e = estadoInicial(f);
+    for (const a of solucao) {
+      const r = passo(f, e, a);
+      if (r.estado === e) return false;
+      e = r.estado;
+    }
+    return e.status === 'venceu';
+  };
+  const pecas: string[] = [];
+  for (const tipo of ['caixas', 'lampioes', 'quietos'] as const) {
+    (fase.json[tipo] ?? []).forEach((_, i) => {
+      const json = { ...fase.json, [tipo]: fase.json[tipo]!.filter((__, j) => j !== i) };
+      const sem = { ...fase, json };
+      // Um obstáculo tem função se, sem ele, existe caminho mais curto.
+      if (vence(sem) && resolver(sem).solucao?.length === solucao.length) pecas.push(`${tipo}[${i}]`);
+    });
+  }
+  const casas: string[] = [];
+  const ocupadas = new Set(
+    [fase.json.nina, ...(fase.json.vaga === 'junto' ? [] : [fase.json.vaga]), ...(fase.json.caixas ?? [])].map(([x, y]) => y * fase.w + x),
+  );
+  for (let p = 0; p < fase.w * fase.h; p++) {
+    if (ocupadas.has(p) || (fase.luz[p] === '#' && fase.breu[p] === '#')) continue;
+    const luz = fase.luz.slice();
+    const breu = fase.breu.slice();
+    luz[p] = breu[p] = '#';
+    if (vence({ ...fase, luz, breu })) casas.push(`${p % fase.w},${Math.floor(p / fase.w)}`);
+  }
+  return { pecas, casas };
+}
