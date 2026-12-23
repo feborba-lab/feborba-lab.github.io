@@ -27,7 +27,7 @@ As linhas 1 a 10 são as salas que existem hoje (`python3 scripts/tabela.py`). D
 | 17 | O sino | Quem investe não freia no vão; visto do lado certo, vira ponte. | placa | 2 |
 | 18 | Cantiga | Cantando, os vultos dão um passo para onde se pede, até para dentro do vão. | duplas, caixa | 3 |
 | 19 | Onde ela ficou | Voltar um andar: ela esperava lá em cima. | combinação | 4 |
-| 20 | O boi do farol | O guardião derruba o que fecha o caminho e acaba sendo o peso da porta. | luz fixa, turnos | 3 |
+| 20 | O boi do farol | O guardião só investe no que vê aceso; quem manda na luz manda nele, até ele virar o peso da porta. | luz fixa, turnos | 3 |
 
 ## Ato 2 — Raízes (21–40): floresta subterrânea
 

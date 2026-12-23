@@ -148,6 +148,12 @@ export class Jogo {
     this.atualizarCabecalho();
     const superficie = this.superficie();
     if (estado.bois.some((b, i) => b.rumo >= 0 && antes.bois[i]!.rumo < 0)) this.som.sino();
+    // O reencontro do andar 19: a canção volta e a Vaga se acende.
+    if (this.fase.json.id === 19 && antes.vaga >= 0 && estado.vaga === -1) {
+      this.som.cancao(4, 0.1);
+      this.cena.emocionar();
+      this.cena.marcar(estado.nina, true);
+    }
     // Na escada sem a Vaga: ela brilha, pedindo para ser levada.
     if (estado.status === 'jogando' && estado.vaga >= 0 && mundo(this.fase, estado).terreno[estado.nina] === '>') this.cena.emocionar();
     for (const e of eventos) {
@@ -438,8 +444,8 @@ export class Jogo {
 }
 
 /** "BREU" em letras recortadas, com a luz mordendo metade. */
-const LOGO = `<svg viewBox="0 0 320 130" role="img" aria-label="BREU">
-<defs><clipPath id="corte"><path d="M0 0H320V58C270 76 240 46 190 66S100 92 60 70 10 80 0 72Z"/></clipPath>
+const LOGO = `<svg viewBox="0 0 338 130" role="img" aria-label="BREU">
+<defs><clipPath id="corte"><path d="M0 0H338V58C270 76 240 46 190 66S100 92 60 70 10 80 0 72Z"/></clipPath>
 <path id="letras" d="M14 20h36c20 0 30 9 30 23 0 9-4 15-11 18 10 3 16 11 16 22 0 17-13 27-34 27H14Zm22 18v17h11c7 0 11-3 11-9s-4-8-11-8Zm0 34v20h13c8 0 13-4 13-10s-5-10-13-10ZM94 20h36c23 0 36 11 36 30 0 12-6 21-16 26l19 34h-26l-14-29h-13v29H94Zm22 19v24h12c9 0 14-4 14-12s-5-12-14-12ZM180 20h62v19h-40v16h35v18h-35v18h41v19h-63ZM256 20h22v55c0 11 5 17 12 17s12-6 12-17V20h21v56c0 23-13 36-34 36s-33-13-33-36Z"/></defs>
 <use href="#letras" fill="#14323c" stroke="#5b9aa0" stroke-width="2"/>
 <g clip-path="url(#corte)"><use href="#letras" fill="#f2c078"/></g>

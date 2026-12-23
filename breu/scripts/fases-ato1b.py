@@ -61,8 +61,8 @@ if __name__ == '__main__':
 
     fase(20, T('O boi do farol', 'The lighthouse ox'),
          T('O guardião só investe no que vê aceso; quem manda na luz manda nele, até ele virar o peso da porta.', 'The keeper only charges what it sees lit; whoever rules the light rules it, until it becomes the weight on the door.'),
-         ['boi', 'placa', 'vaga'], ['##>##', '##A##', '#.p.#', '#...#', '#...#', '#..a#', '##.##'], [2, 6],
+         ['boi', 'placa', 'vaga'], ['##>##', '##A##', '#.p.#', '#...#', '#a..#', '#...#', '##.##'], [2, 6],
          D(('Só a corrida dele quebra o pilar, e a porta pede peso na placa.', 'Only its charge breaks the pillar, and the door wants weight on the plate.'), ('No escuro ele não vê Nina. Mande a Vaga embora para pensar.', 'In the dark it cannot see Nina. Send Vaga away to think.'), ('Escolha de onde ele vai ver Nina: é para lá que ele corre.', 'Choose where it will see her from: that is where it runs.')),
-         breu=['##>##', '##A##', '#.p.#', '#._.#', '#...#', '#..a#', '##.##'], bois=[[3, 3]])
+         breu=['##>##', '##A##', '#.p.#', '#...#', '#a_.#', '#...#', '##.##'], bois=[[2, 3]])
 
     print('salas 11 a 20 geradas')

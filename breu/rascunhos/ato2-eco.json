@@ -1,0 +1,51 @@
+{
+  "id": 24,
+  "nome": {
+    "pt": "Eco",
+    "en": "Echo"
+  },
+  "ideia": {
+    "pt": "A sombra que repete os passos segura a placa enquanto Nina sai.",
+    "en": "The shadow that repeats her steps holds the plate while Nina leaves."
+  },
+  "principal": [
+    "poder",
+    "placa"
+  ],
+  "luz": [
+    "##>##",
+    "##A##",
+    "#...#",
+    "#.#.#",
+    "#...#",
+    "#.a.#"
+  ],
+  "breu": [
+    "##>##",
+    "##A##",
+    "#...#",
+    "#_#.#",
+    "#...#",
+    "#.a.#"
+  ],
+  "nina": [
+    2,
+    5
+  ],
+  "vaga": "junto",
+  "dicas": [
+    {
+      "pt": "-",
+      "en": "-"
+    },
+    {
+      "pt": "-",
+      "en": "-"
+    },
+    {
+      "pt": "-",
+      "en": "-"
+    }
+  ],
+  "poder": "eco"
+}

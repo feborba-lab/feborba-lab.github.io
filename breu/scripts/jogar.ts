@@ -52,6 +52,7 @@ function desenhar(f: Fase, e: Estado): string {
     if ((f.json.passagens ?? []).flat().some((x) => x[1] * f.w + x[0] === p)) return 'H';
     if (e.caixas.includes(p)) return terreno[p] === '#' ? 'x' : 'B';
     if (lampioes.includes(p)) return 'L';
+    if ((terreno[p] === 'A' && e.portas.a) || (terreno[p] === 'B' && e.portas.b)) return '=';
     return terreno[p]!;
   };
   const outra = (p: number): string => {
@@ -78,7 +79,7 @@ jogadas.forEach((j, i) => {
     if (['caiu', 'morreu', 'porta', 'venceu', 'quebrou', 'alavanca'].includes(ev.t)) notas.push(`jogada ${i + 1} (${j}): ${JSON.stringify(ev)}`);
   e = r.estado;
 });
-console.log('Legenda: # parede, . chão, _ vazio, > escada, a placa, A porta, N Nina, V Vaga, B caixa, x caixa guardada, L lampião, r chão rachado, Q/E/O/M criaturas e figuras (descubra o que fazem). I, / \\, i/j, ^ } v { são objetos (descubra o que fazem). K, X, n criaturas (descubra). c cortina, s/z furos no chão, p pilar. H escada entre andares (pisar leva à outra ponta). A escada > só vale com a Vaga junto. P, P U/R/D/L ou P2,3 = usar o poder da sala, se houver. W = esperar; andar contra um objeto é uma forma de usá-lo.');
+console.log('Legenda: # parede, . chão, _ vazio, > escada, a placa, A porta (= aberta), N Nina, V Vaga, B caixa, x caixa guardada, L lampião, r chão rachado, Q/E/O/M criaturas e figuras (descubra o que fazem). I, / \\, i/j, ^ } v { são objetos (descubra o que fazem). K, X, n criaturas (descubra). c cortina, s/z furos no chão, p pilar. H escada entre andares (pisar leva à outra ponta). A escada > só vale com a Vaga junto. P, P U/R/D/L ou P2,3 = usar o poder da sala, se houver. W = esperar; andar contra um objeto é uma forma de usá-lo.');
 console.log(desenhar(fase, e));
 if (fase.json.poder)
   console.log(`Há um botão de poder nesta sala: ${['fio', 'cantiga', 'eco'].includes(fase.json.poder) ? 'PU, PR, PD ou PL (precisa de direção)' : fase.json.poder === 'giz' ? 'Px,y (precisa de casa)' : 'P'}. Ele só funciona quando há o que fazer.`);

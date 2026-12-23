@@ -85,18 +85,33 @@ function rachaduras(c: Ctx, x: number, y: number, s: number, luz: boolean): void
   }
 }
 
-/** Pilar rachado: um toco redondo com uma fenda, distinto da parede lisa. */
+/** Pilar rachado: coluna com capitel e base, aberta por uma rachadura em galho. */
 function pilar(c: Ctx, x: number, y: number, s: number, luz: boolean): void {
-  c.fillStyle = luz ? '#6d4a33' : '#2d4a52';
+  const claro = luz ? '#b98a5e' : '#5c8790';
+  const corpo = luz ? '#7d573a' : '#33545d';
+  const sombra = luz ? '#4a3020' : '#1c3138';
+  c.fillStyle = 'rgba(0,0,0,.45)';
   c.beginPath();
-  c.ellipse(x + s / 2, y + s * 0.52, s * 0.3, s * 0.38, 0, 0, TAU);
+  c.ellipse(x + s / 2, y + s * 0.9, s * 0.38, s * 0.08, 0, 0, TAU);
   c.fill();
-  c.strokeStyle = luz ? '#f3d9a8' : '#bfeee6';
-  c.lineWidth = Math.max(2, s * 0.045);
-  c.stroke();
+  c.fillStyle = corpo;
+  c.fillRect(x + s * 0.27, y + s * 0.18, s * 0.46, s * 0.68);
+  c.fillStyle = sombra;
+  c.fillRect(x + s * 0.58, y + s * 0.18, s * 0.15, s * 0.68);
+  c.fillStyle = claro;
+  c.fillRect(x + s * 0.17, y + s * 0.07, s * 0.66, s * 0.13);
+  c.fillRect(x + s * 0.17, y + s * 0.8, s * 0.66, s * 0.11);
+  c.strokeStyle = '#0a0608';
+  c.lineWidth = Math.max(2, s * 0.04);
   c.beginPath();
-  for (const [px, py] of [[0.52, 0.16], [0.42, 0.4], [0.6, 0.55], [0.46, 0.72], [0.52, 0.88]] as const) c.lineTo(x + px * s, y + py * s);
+  c.moveTo(x + s * 0.55, y + s * 0.2);
+  for (const [px, py] of [[0.43, 0.36], [0.55, 0.47], [0.39, 0.64], [0.47, 0.8]] as const) c.lineTo(x + px * s, y + py * s);
+  c.moveTo(x + s * 0.55, y + s * 0.47);
+  c.lineTo(x + s * 0.68, y + s * 0.55);
   c.stroke();
+  // Lascas caídas ao pé.
+  c.fillStyle = claro;
+  for (const [px, py, r] of [[0.14, 0.88, 0.05], [0.86, 0.9, 0.04], [0.22, 0.95, 0.03]] as const) c.fillRect(x + px * s, y + py * s, r * s, r * s);
 }
 
 /** Cortina: tiras de pano penduradas; gente passa, luz não. */

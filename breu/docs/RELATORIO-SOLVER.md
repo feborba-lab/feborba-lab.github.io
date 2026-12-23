@@ -15,12 +15,12 @@ Gerado por `npm run solve`. "Becos": posições vivas de onde não dá mais para
 | 9 | O peso já estava lá | 6 | 36 | 0 | 0 | placa, vaga | ok |
 | 10 | Sombra da caixa | 8 | 338 | 0 | 17 | sombra, vaga | ok |
 | 11 | Lamparina | 12 | 273 | 59 | 285 | caixa | ok |
-| 12 | Pavio curto | 6 | 16 | 2 | 6 | poder | ok |
-| 13 | Trocar de lugar | 7 | 194 | 0 | 60 | poder | ok |
+| 12 | Pavio curto | 8 | 78 | 10 | 96 | poder | ok |
+| 13 | Trocar de lugar | 7 | 278 | 0 | 331 | poder | ok |
 | 14 | A alavanca | 10 | 142 | 0 | 98 | alavanca | ok |
 | 15 | O andar de cima | 11 | 1526 | 800 | 8 | caixa | ok |
 | 16 | Sozinha | 12 | 112 | 34 | 0 | caixa | ok |
-| 17 | O sino | 7 | 123 | 10 | 28 | boi | ok |
+| 17 | O sino | 7 | 111 | 10 | 25 | boi | ok |
 | 18 | Cantiga | 7 | 107 | 0 | 0 | poder | ok |
 | 19 | Onde ela ficou | 10 | 761 | 0 | 230 | vaga | ok |
-| 20 | O boi do farol | 18 | 4334 | 34 | 5049 | boi, placa | ok |
+| 20 | O boi do farol | 18 | 5691 | 4745 | 3739 | boi, placa, vaga | ok |
