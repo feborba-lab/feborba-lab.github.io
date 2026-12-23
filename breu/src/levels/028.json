@@ -1,0 +1,69 @@
+{
+ "id": 28,
+ "nome": {
+  "pt": "Peso emprestado",
+  "en": "Borrowed weight"
+ },
+ "ideia": {
+  "pt": "A caixa e o gato podem ser anteparo ou peso; a questão é quem fica com cada serviço.",
+  "en": "Box and cat can each be screen or weight; the question is who gets which job."
+ },
+ "principal": [
+  "caixa",
+  "placa",
+  "vaga"
+ ],
+ "luz": [
+  "##>##",
+  "##A##",
+  "#....",
+  ".....",
+  "a....",
+  "....."
+ ],
+ "breu": [
+  "##>##",
+  "##A##",
+  "#....",
+  ".....",
+  "a....",
+  "....."
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": "junto",
+ "mariposas": [
+  [
+   0,
+   5
+  ]
+ ],
+ "olhos": [
+  [
+   4,
+   4
+  ]
+ ],
+ "caixas": [
+  [
+   2,
+   2
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "O gato vai aonde a Vaga for.",
+   "en": "The cat goes wherever Vaga goes."
+  },
+  {
+   "pt": "Ele também pesa.",
+   "en": "It weighs something too."
+  },
+  {
+   "pt": "Ponha um deles na laje e o outro entre você e o Olho.",
+   "en": "Put one on the slab and the other between you and the Eye."
+  }
+ ]
+}

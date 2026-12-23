@@ -1,0 +1,63 @@
+{
+ "id": 26,
+ "nome": {
+  "pt": "Duas vezes o mesmo caminho",
+  "en": "The same path twice"
+ },
+ "ideia": {
+  "pt": "Uma investida só não basta: a primeira serve para preparar a segunda.",
+  "en": "One charge is not enough: the first only sets up the second."
+ },
+ "principal": [
+  "boi",
+  "placa",
+  "vaga"
+ ],
+ "luz": [
+  "##>##",
+  "##A##",
+  "#....",
+  ".....",
+  ".a#..",
+  "....."
+ ],
+ "breu": [
+  "##>##",
+  "##A##",
+  "#....",
+  ".....",
+  ".a#..",
+  "....."
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": "junto",
+ "bois": [
+  [
+   4,
+   3
+  ]
+ ],
+ "olhos": [
+  [
+   0,
+   3
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "Não tente levar o touro direto.",
+   "en": "Do not try to take the bull straight there."
+  },
+  {
+   "pt": "Primeiro ponha-o numa fileira melhor.",
+   "en": "First put it in a better row."
+  },
+  {
+   "pt": "Às vezes vale esperar um turno, ou mandar a Vaga para longe.",
+   "en": "Sometimes it pays to wait, or to send Vaga away."
+  }
+ ]
+}

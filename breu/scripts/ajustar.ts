@@ -24,6 +24,9 @@ interface Projeto {
 const p = (await import(pathToFileURL(process.argv[2]!).href)) as Projeto;
 const achados: { nota: number; texto: string; f: FaseJSON }[] = [];
 let testadas = 0;
+// SALTO=n testa uma em cada n combinações; TEMPO=s para e mostra o que achou.
+const salto = Number(process.env.SALTO ?? 1);
+const fim = Date.now() + Number(process.env.TEMPO ?? 1e9) * 1000;
 
 function ocupadas(f: FaseJSON): Ponto[] {
   return [
@@ -42,16 +45,7 @@ function ocupadas(f: FaseJSON): Ponto[] {
   ];
 }
 
-function tentar(i: number, f: FaseJSON, escolhas: string[]): void {
-  const vaga = p.vagas[i];
-  if (vaga) {
-    for (const o of vaga.opcoes) {
-      const c = JSON.parse(JSON.stringify(f)) as FaseJSON; // sem referências partilhadas entre as camadas
-      vaga.aplicar(c, o as never);
-      tentar(i + 1, c, [...escolhas, `${vaga.nome}=${JSON.stringify(o)}`]);
-    }
-    return;
-  }
+function avaliar(f: FaseJSON, escolhas: string[]): void {
   const pos = ocupadas(f);
   // Duas peças na mesma casa, ou peça em casa que não é chão em nenhuma versão.
   if (new Set(pos.map(String)).size !== pos.length) return;
@@ -74,7 +68,22 @@ function tentar(i: number, f: FaseJSON, escolhas: string[]): void {
   achados.push({ nota, f, texto: `${n} passos, ${v.principal.explorados} estados, ${v.principal.becos} becos, sem função ${sobra.casas.length} | ${escolhas.join(' ')}\n    ${s.map((a) => escrever(fase, a)).join(' ')}` });
 }
 
-tentar(0, p.base, []);
+/** Monta a combinação de número `n` direto, sem percorrer as anteriores. */
+function combinar(n: number): void {
+  const f = JSON.parse(JSON.stringify(p.base)) as FaseJSON; // sem referências partilhadas entre as camadas
+  const escolhas: string[] = [];
+  for (const vaga of p.vagas) {
+    const o = vaga.opcoes[n % vaga.opcoes.length];
+    n = Math.floor(n / vaga.opcoes.length);
+    vaga.aplicar(f, o as never);
+    escolhas.push(`${vaga.nome}=${JSON.stringify(o)}`);
+  }
+  avaliar(f, escolhas);
+}
+
+const total = p.vagas.reduce((t, v) => t * v.opcoes.length, 1);
+// Passo primo: com SALTO=1 percorre tudo em ordem; maior, espalha as amostras pelo espaço.
+for (let k = 0; k * salto < total && Date.now() < fim; k++) combinar(k * salto);
 achados.sort((a, b) => b.nota - a.nota);
 console.log(`${testadas} variações, ${achados.length} válidas`);
 for (const a of achados.slice(0, 6)) console.log(a.texto);

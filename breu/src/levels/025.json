@@ -1,0 +1,63 @@
+{
+ "id": 25,
+ "nome": {
+  "pt": "Curral",
+  "en": "Corral"
+ },
+ "ideia": {
+  "pt": "O touro só para onde há parede: é preciso escolher de onde ele vai ver Nina, sem que o Olho veja junto.",
+  "en": "The bull only stops at walls: choose where it sees Nina from, without the Eye seeing too."
+ },
+ "principal": [
+  "boi",
+  "placa",
+  "vaga"
+ ],
+ "luz": [
+  "##>##",
+  "##A##",
+  "#....",
+  ".....",
+  "..#..",
+  "a...."
+ ],
+ "breu": [
+  "##>##",
+  "##A##",
+  "#....",
+  ".....",
+  "..#..",
+  "a...."
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": "junto",
+ "bois": [
+  [
+   2,
+   2
+  ]
+ ],
+ "olhos": [
+  [
+   4,
+   2
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "A laje fica num canto. O que leva o touro até lá?",
+   "en": "The slab is in a corner. What takes the bull there?"
+  },
+  {
+   "pt": "Ele só enxerga você iluminada, em linha reta.",
+   "en": "It only sees you lit, in a straight line."
+  },
+  {
+   "pt": "Use a parede do meio para mudar de lado sem ser vista.",
+   "en": "Use the middle wall to switch sides unseen."
+  }
+ ]
+}

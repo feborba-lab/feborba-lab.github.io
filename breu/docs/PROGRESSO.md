@@ -32,3 +32,6 @@
 ## 23/12 — salas 1 a 10 refeitas na ordem de ensino
 1 chamar · 2 mandar · 3 empurrar/Quieto · 4 caixa que cai · 5 laje (nova) · 6 laje cobrada · 7 Olho · 8 Olho e caixa · 9 mariposa · 10 mariposa e Olho.
 "Sombra da caixa" (antiga 10) saiu do jogo e está em `rascunhos/`. Na tela: risco no chão da laje à porta, setinha com o próximo passo das criaturas, linha fraca da visão do Olho, mãos da Nina no que dá para empurrar, "não" da Vaga.
+
+## 23/12 — desafios (andares 25 a 28)
+Salas com três elementos, geradas por `scripts/fases-desafios.py`. Crítico: 25 boa (resolvida); 26 a 28 não resolvidas por ele em poucas tentativas. Esperando a opinião do dono antes de levar esse nível para a sequência principal.
