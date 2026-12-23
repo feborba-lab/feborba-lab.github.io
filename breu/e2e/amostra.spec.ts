@@ -38,7 +38,7 @@ async function entendi(page: Page): Promise<void> {
 const VISTAS = { cenas: ['abertura', 'voz', 'cacador', 'reencontro', 'sino', 'estrela', 'raizes', 'mar', 'volta', 'final'] };
 test.beforeEach(async ({ page }, info) => {
   if (info.title.startsWith('cena')) return;
-  await page.addInitScript((v) => localStorage.getItem('breu') ?? localStorage.setItem('breu', v), JSON.stringify(VISTAS));
+  await page.addInitScript((v) => localStorage.getItem('breu-2') ?? localStorage.setItem('breu-2', v), JSON.stringify(VISTAS));
 });
 
 test('cena de abertura: tocar adianta, pular sai, e não repete', async ({ page }) => {
@@ -122,6 +122,19 @@ test('desfazer, reiniciar, dica, pausa e andares funcionam', async ({ page }) =>
   await expect(page.getByRole('heading', { name: 'Options' })).toBeVisible();
   await page.reload();
   await expect(page.getByRole('button', { name: 'Floors' })).toBeVisible();
+});
+
+test('começar do zero apaga o progresso e volta à história', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Andares' }).tap();
+  await page.getByRole('button', { name: 'Andar 7', exact: true }).tap();
+  await entendi(page);
+  await page.getByRole('button', { name: 'Pausa' }).tap();
+  await page.getByRole('button', { name: 'Opções' }).tap();
+  await page.getByRole('button', { name: 'Começar do zero' }).tap();
+  await page.getByRole('button', { name: 'Apagar e recomeçar' }).tap();
+  await page.getByRole('button', { name: 'Descer' }).tap();
+  await expect(page.locator('#cena')).toHaveAttribute('data-plano', '1');
 });
 
 test('morrer recomeça a sala', async ({ page }) => {

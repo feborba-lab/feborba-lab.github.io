@@ -567,6 +567,7 @@ export class Jogo {
       `<h2>${t('opcoes')}</h2><nav>
        ${linha('som', this.salvo.som)}${linha('vibracao', this.salvo.vibracao)}${linha('movimento', this.salvo.menosMovimento)}
        <button data-a="idioma">${t('idioma')}</button>
+       <button data-a="zerar">${t('zerar')}</button>
        <button class="principal" data-a="voltar">${t('voltar')}</button></nav>`,
     );
     const mudar = (f: () => void) => () => {
@@ -580,7 +581,23 @@ export class Jogo {
     this.botao(el, '[data-a=vibracao]', mudar(() => (this.salvo.vibracao = !this.salvo.vibracao)));
     this.botao(el, '[data-a=movimento]', mudar(() => (this.salvo.menosMovimento = !this.salvo.menosMovimento)));
     this.botao(el, '[data-a=idioma]', mudar(() => (this.salvo.idioma = this.salvo.idioma === 'pt' ? 'en' : 'pt')));
+    this.botao(el, '[data-a=zerar]', () => this.telaZerar(volta));
     this.botao(el, '[data-a=voltar]', volta);
+  }
+
+  private telaZerar(volta: () => void): void {
+    const el = this.tela(
+      'folha',
+      `<h2>${t('zerar')}</h2><p>${t('zerarAviso')}</p><nav>
+       <button data-a="sim">${t('zerarSim')}</button>
+       <button class="principal" data-a="voltar">${t('voltar')}</button></nav>`,
+    );
+    this.botao(el, '[data-a=voltar]', () => this.telaOpcoes(volta));
+    this.botao(el, '[data-a=sim]', () => {
+      Object.assign(this.salvo, { atual: 1, vencidas: [], avisos: [], cenas: [] });
+      this.abrir(1, false);
+      this.telaTitulo();
+    });
   }
 
   private abrirDica(): void {

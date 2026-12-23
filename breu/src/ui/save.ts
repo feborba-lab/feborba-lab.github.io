@@ -14,7 +14,8 @@ export interface Salvo {
   idioma: Idioma;
 }
 
-const CHAVE = 'breu';
+// Mudou quando as 100 salas chegaram: quem tinha jogado as versões de teste começa do zero.
+const CHAVE = 'breu-2';
 
 export function carregar(): Salvo {
   const padrao: Salvo = {

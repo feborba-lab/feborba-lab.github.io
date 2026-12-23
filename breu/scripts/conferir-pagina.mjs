@@ -11,7 +11,7 @@ const page = await browser.newPage({ viewport: { width: 390, height: 720 }, devi
 const erros = [];
 page.on('pageerror', (e) => erros.push(String(e)));
 page.on('console', (m) => m.type() === 'error' && erros.push(m.text()));
-await page.addInitScript(() => localStorage.setItem('breu', JSON.stringify({ cenas: ['abertura', 'voz', 'cacador', 'reencontro', 'sino', 'estrela', 'raizes', 'mar', 'volta', 'final'], avisos: Array.from({ length: 101 }, (_, i) => i) })));
+await page.addInitScript(() => localStorage.setItem('breu-2', JSON.stringify({ cenas: ['abertura', 'voz', 'cacador', 'reencontro', 'sino', 'estrela', 'raizes', 'mar', 'volta', 'final'], avisos: Array.from({ length: 101 }, (_, i) => i) })));
 await page.goto('file://' + resolve('dist-single/breu.html'));
 await page.waitForSelector('body.pronto');
 await page.screenshot({ path: '/tmp/claude-0/s/121861168938/scratchpad/pagina-titulo.png' });
