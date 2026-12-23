@@ -2,9 +2,11 @@
 import { Application, Container, type Filter, Graphics, Sprite, Texture, TilingSprite } from 'pixi.js';
 import type { Estado, Evento, Fase, Terreno } from '../core/types.ts';
 import { mundo, posVaga, versao } from '../core/world.ts';
-import { brilho, desenharCaixa, desenharGuardada, desenharLampiao, Nina, Vaga } from './actors.ts';
+import { brilho, desenharGuardada, desenharLampiao, Nina, Vaga } from './actors.ts';
 import { contornoOutra, pintarCamada } from './paint.ts';
 import { amortecer, canvas, sorteio } from './util.ts';
+import type { Estilo } from './estilos/base.ts';
+import { tinta } from './estilos/tinta.ts';
 import { Veu } from './veil.ts';
 
 const RES_MASCARA = 24;
@@ -22,6 +24,7 @@ interface Particula {
 export class Cena {
   readonly app = new Application();
   movimento = true;
+  estilo: Estilo = tinta;
   private raiz = new Container();
   private fundo = new Container();
   private sala = new Container();
@@ -131,7 +134,8 @@ export class Cena {
     const H = this.app.screen.height;
     const rnd = sorteio(this.fase.json.id * 31);
     // Três planos de papel recortado: o poço do farol em volta da sala.
-    const cores = ['#141428', '#10101f', '#0b0b16'];
+    const cores = this.estilo.planos;
+    this.app.renderer.background.color = this.estilo.fundo;
     cores.forEach((cor, k) => {
       const [c, x] = canvas(W + 40, H + 40);
       x.fillStyle = cor;
@@ -200,7 +204,7 @@ export class Cena {
     this.texBreu = Texture.from(this.camadaBreu[0]);
     this.texMascara = Texture.from(this.mascara[0]);
     this.texContornos = Texture.from(this.contornos[0]);
-    this.veu = new Veu(this.texLuz, this.texBreu, this.texMascara, fase.w, fase.h);
+    this.veu = new Veu(this.texLuz, this.texBreu, this.texMascara, fase.w, fase.h, this.estilo.veu);
     this.veu.width = W;
     this.veu.height = H;
     const contorno = new Sprite(this.texContornos);
@@ -226,6 +230,7 @@ export class Cena {
       this.sala.addChild(g);
       return { g, luz: true, queda: 0 };
     });
+    this.nina.cores = this.estilo.nina;
     this.sala.addChild(this.nina, this.vaga);
     this.nina.assentar();
     this.vaga.assentar();
@@ -264,8 +269,8 @@ export class Cena {
     const s = this.s;
     const apertadas = this.terreno.map((_, p) => p === this.estado.nina || this.estado.caixas.includes(p));
     if (repintar) {
-      pintarCamada(this.camadaLuz[1], this.fase, this.estado, s, true, apertadas);
-      pintarCamada(this.camadaBreu[1], this.fase, this.estado, s, false, apertadas);
+      pintarCamada(this.estilo, this.camadaLuz[1], this.fase, this.estado, s, true, apertadas);
+      pintarCamada(this.estilo, this.camadaBreu[1], this.fase, this.estado, s, false, apertadas);
       this.texLuz.source.update();
       this.texBreu.source.update();
     }
@@ -275,7 +280,7 @@ export class Cena {
       const lit = this.lit[p]!;
       const atual = this.terreno[p]!;
       const outro = versao(this.fase, this.estado, p, !lit);
-      if (outro !== atual) contornoOutra(c, outro, (p % this.fase.w) * s, Math.floor(p / this.fase.w) * s, s, lit ? 'rgba(14,62,86,.8)' : 'rgba(255,205,130,.55)');
+      if (outro !== atual) contornoOutra(c, outro, (p % this.fase.w) * s, Math.floor(p / this.fase.w) * s, s, lit ? this.estilo.contorno.naLuz : this.estilo.contorno.noBreu);
     }
     this.texContornos.source.update();
   }
@@ -450,7 +455,7 @@ export class Cena {
       cx.g.x = amortecer(cx.g.x, c.x, 24, dt);
       cx.g.y = amortecer(cx.g.y, c.y, 24, dt);
       if (this.terreno[p] === '#') desenharGuardada(cx.g, s);
-      else desenharCaixa(cx.g, s, this.valor[p]! > 0.5);
+      else this.estilo.caixa(cx.g, s, this.valor[p]! > 0.5);
     });
 
     this.lampioes.forEach((l) => desenharLampiao(l.g, s, this.movimento ? this.tempo : 0));

@@ -1,22 +1,24 @@
 # Progresso
 
 ## Onde estamos
-**Etapa 1 (planejamento) concluída.** Aguardando o dono ver o resumo antes da etapa 2.
+**Parado esperando o dono escolher o estilo visual:** A (tinta), B (teatro de papel) ou C (nanquim). Ver no jogo com `?estilo=papel` ou `?estilo=nanquim`; imagens com `node scripts/estilos.mjs`.
 
-- [x] 1. Planejamento: `CLAUDE.md`, `DESIGN.md`, `FASES.md`, este arquivo
-- [ ] 2. Núcleo, testes, solucionador, visual provisório
-- [ ] 3. Amostra vertical (fases 1–10) — parada para aprovação
-- [ ] 4. Produção: Ato 1 · 2 · 3 · 4 · 5
-- [ ] 5. História, final, créditos
-- [ ] 6. Polimento
-- [ ] 7. Entrega
+- [x] 1. Planejamento
+- [x] 2. Núcleo, testes, solucionador, fases 1–10
+- [ ] 3. Amostra vertical — arte, som, gestos e telas prontos em versão A; falta escolher o estilo, aplicar os consertos, refazer fases e a aprovação
+- [ ] 4. Produção · [ ] 5. História · [ ] 6. Polimento · [ ] 7. Entrega
 
-## Próximo passo (etapa 2)
-1. `breu/package.json` (Vite `base: '/breu/'`, porta 5175).
-2. `src/core`: tipos, luz, ordem do turno, com testes por regra de `DESIGN.md` §3–6.
-3. `src/solver` com o teste de atalho.
-4. Fases 1–10 em JSON, aprovadas pelo solucionador.
-5. Visual provisório jogável.
+## Modo de trabalho pedido pelo dono
+- Criação fica na conversa principal. Subagentes só para pesquisa e crítica.
+- Críticos em `.claude/agents/` (carregam em sessão nova): `critico-de-arte` e `critico-de-puzzle` (joga com `scripts/jogar.ts`).
+- **Toda fase passa pelo solucionador e pelo critico-de-puzzle.** Sem descoberta clara, refazer.
+- Difícil = poucas peças, solução curta e surpreendente. Nunca sala grande com muitos passos.
+- Não instalar nada sem mostrar antes.
+
+## Depois da escolha
+1. Consertos do crítico de arte no estilo escolhido. Em B: caixa fora do laranja da parede; paredes contínuas sem chanfro; Vaga 1,5x com contorno; borda com franjas de tinta escura; tabuleiro ~15% maior; círculo tracejado mais claro. Valem para qualquer estilo: Vaga pequena, tabuleiro pequeno, marca tracejada ambígua.
+2. Refazer fases. Crítico (23/12/2026): sem descoberta 9, 8, 6, 2 e 1 (a 1 pode ficar como tutorial); 7 fraca; boas 4, 3, 5, 10.
+3. Aplicar `PESQUISA.md`: testar remover cada peça (automatizar no solucionador).
 
 ## Anotações de ambiente (versões vistas no npm em 23/12/2026)
 - pixi.js 8.24.0, Vite 8.4.5, Vitest 5.1.2, @playwright/test 1.66.1, Capacitor 9.2.1.

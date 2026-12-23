@@ -1,5 +1,7 @@
 /** Personagens e objetos, desenhados em vetor. Coordenadas em frações da célula (`s`). */
 import { Container, Graphics, Sprite, Texture } from 'pixi.js';
+import type { Estilo } from './estilos/base.ts';
+import { tinta } from './estilos/tinta.ts';
 import { amortecer, canvas } from './util.ts';
 
 export function brilho(cor: string): Texture {
@@ -18,9 +20,9 @@ interface Ponto {
   y: number;
 }
 
-const TINTA = 0x160f1c;
 
 export class Nina extends Container {
+  cores: Estilo['nina'] = tinta.nina;
   private sombra = new Graphics();
   private corpo = new Graphics();
   private capa: Ponto[] = [];
@@ -72,7 +74,8 @@ export class Nina extends Container {
 
     const g = this.corpo.clear();
     const rel = (p: Ponto) => ({ x: p.x - this.x, y: p.y - this.y });
-    const contorno = this.luz > 0.5 ? 0xffe2ae : 0xaef2e6;
+    const { corpo: TINTA, capa, bordaLuz, bordaBreu, olhos } = this.cores;
+    const contorno = this.luz > 0.5 ? bordaLuz : bordaBreu;
     const [, c1, c2, c3] = this.capa.map(rel) as [Ponto, Ponto, Ponto, Ponto];
     // Capa.
     g.moveTo(-s * 0.13, y - s * 0.1)
@@ -80,7 +83,7 @@ export class Nina extends Container {
       .quadraticCurveTo(c3.x, c3.y + s * 0.05, c3.x + s * 0.19, c3.y - s * 0.01)
       .quadraticCurveTo(c2.x + s * 0.23, c2.y - s * 0.03, s * 0.13, y - s * 0.1)
       .closePath()
-      .fill(0x2a1d36)
+      .fill(capa)
       .stroke({ width: s * 0.028, color: contorno, alpha: 0.9 });
     // Pernas e vestido.
     g.roundRect(-s * 0.09, y + s * 0.2, s * 0.065, s * 0.13, s * 0.03).fill(TINTA);
@@ -95,7 +98,7 @@ export class Nina extends Container {
     // Olhos: dois pontos claros, voltados para onde ela anda.
     const ox = this.rumo * s * 0.045;
     const pisca = movimento && tempo % 4.3 < 0.12 ? 0.2 : 1;
-    g.ellipse(ox - s * 0.05, y - s * 0.19, s * 0.017, s * 0.022 * pisca).ellipse(ox + s * 0.05, y - s * 0.19, s * 0.017, s * 0.022 * pisca).fill(0xfff3dc);
+    g.ellipse(ox - s * 0.05, y - s * 0.19, s * 0.017, s * 0.022 * pisca).ellipse(ox + s * 0.05, y - s * 0.19, s * 0.017, s * 0.022 * pisca).fill(olhos);
   }
 }
 
@@ -143,27 +146,6 @@ export class Vaga extends Container {
         .stroke({ width: s * 0.018, color: 0xfff1c4, cap: 'round' });
     g.circle(-s * 0.04, flutua, s * 0.018).circle(s * 0.04, flutua, s * 0.018).fill(0x5a2c12);
   }
-}
-
-export function desenharCaixa(g: Graphics, s: number, luz: boolean): void {
-  const madeira = luz ? 0x8a4f26 : 0x23505a;
-  const clara = luz ? 0xc4833f : 0x3f7f86;
-  const escura = luz ? 0x3d2010 : 0x08191f;
-  g.clear()
-    .ellipse(0, s * 0.34, s * 0.4, s * 0.1)
-    .fill({ color: 0x000000, alpha: 0.4 })
-    .roundRect(-s * 0.36, -s * 0.38, s * 0.72, s * 0.74, s * 0.05)
-    .fill(madeira)
-    .stroke({ width: s * 0.045, color: escura })
-    .rect(-s * 0.36, s * 0.14, s * 0.72, s * 0.22)
-    .fill({ color: escura, alpha: 0.45 })
-    .rect(-s * 0.28, -s * 0.31, s * 0.56, s * 0.39)
-    .stroke({ width: s * 0.05, color: clara })
-    .moveTo(-s * 0.28, -s * 0.31)
-    .lineTo(s * 0.28, s * 0.08)
-    .moveTo(s * 0.28, -s * 0.31)
-    .lineTo(-s * 0.28, s * 0.08)
-    .stroke({ width: s * 0.05, color: clara });
 }
 
 /** Caixa guardada dentro de uma parede: só o contorno, para o jogador lembrar. */
