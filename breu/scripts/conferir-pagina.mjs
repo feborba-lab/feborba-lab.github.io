@@ -22,6 +22,7 @@ for (let n = 1; n <= ate; n++) {
     window.breu.jogo.abrir(n, false);
   }, n);
   await page.waitForTimeout(900);
+  await page.waitForFunction(() => !window.breu.cena.raptando); // a cena do andar 16 segura a entrada
   await page.screenshot({ path: `/tmp/claude-0/s/121861168938/scratchpad/pagina-${n}.png` });
   for (const a of acoes) {
     await page.evaluate((a) => window.breu.jogo.agir(a), a);
