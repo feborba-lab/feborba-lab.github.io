@@ -34,9 +34,9 @@ As linhas 1 a 10 são as salas que existem hoje (`python3 scripts/tabela.py`). D
 | Fase | Nome | Ideia | Mecânica | Dif. |
 |---:|---|---|---|:--:|
 | 21 | Cera | A boneca segue a Vaga enquanto está acesa, e onde derrete por último vira chão. | quieto | R |
-| 22 | Eco | A sombra que repete os passos segura a placa enquanto Nina sai. | quieto | 2 |
+| 22 | Chão que cede | Cada tábua rachada aguenta uma passada: o caminho é também o que se gasta. | quieto | 2 |
 | 23 | Fio de luz | O fio puxa de longe: a caixa pode vir até onde os braços não alcançam. | quieto, placa | 2 |
-| 24 | Chão que cede | Cada tábua rachada aguenta uma passada: o caminho é também o que se gasta. | estatua | 2 |
+| 24 | Eco | A sombra que repete os passos segura a placa enquanto Nina sai. | estatua | 2 |
 | 25 | Brotos | A planta cresce no escuro e fecha o caminho: atravesse antes ou seque. | planta | 1 |
 | 26 | Cipó | A planta que cresce sobre o abismo é a ponte; basta ter paciência no escuro. | planta | 2 |
 | 27 | Muro vivo | Deixar a moita crescer entre você e o Quieto. | planta, quieto | 3 |

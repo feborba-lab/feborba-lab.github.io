@@ -1,55 +1,51 @@
 {
  "id": 24,
  "nome": {
-  "pt": "Chão que cede",
-  "en": "Failing floor"
+  "pt": "Eco",
+  "en": "Echo"
  },
  "ideia": {
-  "pt": "Cada tábua rachada aguenta uma passada: o caminho é também o que se gasta.",
-  "en": "Each cracked board bears one step: the path is also what you use up."
+  "pt": "A sombra que repete os passos segura a placa enquanto Nina sai.",
+  "en": "The shadow that repeats her steps holds the plate while Nina leaves."
  },
  "principal": [
+  "poder",
   "placa"
  ],
  "luz": [
   "##>##",
-  "#.A.#",
-  "#rrr#",
-  "#r.r#",
-  "#r.r#",
-  "#a..#"
+  "##A##",
+  "#...#",
+  "#.#.#",
+  "#...#",
+  "#.a.#"
  ],
  "breu": [
   "##>##",
-  "#.A.#",
-  "#rrr#",
-  "#r.r#",
-  "#r.r#",
-  "#a..#"
+  "##A##",
+  "#...#",
+  "#_#.#",
+  "#...#",
+  "#.a.#"
  ],
  "nina": [
   2,
   5
  ],
  "vaga": "junto",
- "caixas": [
-  [
-   2,
-   3
-  ]
- ],
+ "poder": "eco",
  "dicas": [
   {
-   "pt": "O chão rachado some depois que você sai dele.",
-   "en": "Cracked floor is gone once you step off."
+   "pt": "O botão solta um eco; deslize para escolher o lado.",
+   "en": "The button lets out an echo; swipe to pick a side."
   },
   {
-   "pt": "A caixa precisa chegar à placa.",
-   "en": "The box must reach the plate."
+   "pt": "O eco anda como você anda, quando consegue.",
+   "en": "The echo walks as you walk, when it can."
   },
   {
-   "pt": "Planeje a volta antes de ir.",
-   "en": "Plan the way back before you go."
+   "pt": "Uma parede para o eco sem parar Nina.",
+   "en": "A wall can stop the echo without stopping Nina."
   }
  ]
 }

@@ -25,6 +25,6 @@ Gerado por `npm run solve`. "Becos": posições vivas de onde não dá mais para
 | 19 | Onde ela ficou | 10 | 761 | 0 | 230 | vaga | ok |
 | 20 | O boi do farol | 18 | 5691 | 4745 | 3739 | boi, placa, vaga | ok |
 | 21 | Cera | 8 | 364 | 158 | 101 | cera | ok |
-| 22 | Eco | 13 | 1589 | 160 | 68 | poder, placa | ok |
+| 22 | Chão que cede | 17 | 10509 | 10164 | 367 | placa | ok |
 | 23 | Fio de luz | 16 | 1892 | 492 | 330 | poder | ok |
-| 24 | Chão que cede | 17 | 10509 | 10164 | 367 | placa | ok |
+| 24 | Eco | 13 | 1589 | 160 | 68 | poder, placa | ok |
