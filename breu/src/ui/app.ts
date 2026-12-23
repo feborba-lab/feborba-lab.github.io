@@ -1,5 +1,5 @@
 /** Liga o núcleo à cena, ao som, aos gestos e às telas. */
-import { estadoInicial, passo } from '../core/step.ts';
+import { acoes, estadoInicial, passo } from '../core/step.ts';
 import type { Acao, Direcao, Estado, Fase } from '../core/types.ts';
 import { mundo, posVaga } from '../core/world.ts';
 import { FASES } from '../levels/index.ts';
@@ -107,6 +107,8 @@ export class Jogo {
     botao.setAttribute('aria-label', t('poder'));
     botao.setAttribute('aria-pressed', String(this.armado));
     botao.classList.toggle('armado', this.armado);
+    // Apagado quando não há o que o poder faça agora.
+    botao.disabled = !acoes(this.fase, this.estado).some((a) => a.t === 'poder' && passo(this.fase, this.estado, a).estado !== this.estado);
   }
 
   /** Poder sem alvo age na hora; os outros esperam o próximo deslizar ou toque. */

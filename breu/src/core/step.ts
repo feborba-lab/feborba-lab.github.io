@@ -396,7 +396,8 @@ function andarBois(fase: Fase, e: Estado, r: Regras, ev: Evento[]): boolean {
       continue;
     }
     if (b.rumo < 0) {
-      b.rumo = mira(fase, e, terreno, b.pos);
+      // Só enxerga o que está aceso: apagar-se é a defesa.
+      if (mundo(fase, e, r).lit[e.nina]) b.rumo = mira(fase, e, terreno, b.pos);
       continue;
     }
     const de = b.pos;

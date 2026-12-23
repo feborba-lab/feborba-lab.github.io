@@ -380,6 +380,19 @@ export class Cena {
     this.nina.medo = this.emPerigo();
     this.olhar.clear();
     const passo = [-this.fase.w, 1, this.fase.w, -1];
+    // O boi preparado mostra por onde vai passar.
+    for (const [i, b] of e.bois.entries()) {
+      if (b.pos < 0 || b.rumo < 0) continue;
+      let p = b.pos;
+      for (;;) {
+        const q = vizinho(this.fase, p, b.rumo);
+        if (q < 0 || this.terreno[q] === '#') break;
+        p = q;
+        if (this.terreno[q] === '_') break;
+      }
+      const g = this.bois[i]!;
+      if (p !== b.pos) desenharOlhar(this.olhar, s, g.x, g.y, this.centro(p).x, this.centro(p).y);
+    }
     e.olhos.forEach((o, i) => {
       const g = this.olhos[i]!;
       if (!mover(g, o)) return;

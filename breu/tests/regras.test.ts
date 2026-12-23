@@ -56,7 +56,7 @@ describe('peças novas', () => {
   });
 
   it('o boi prepara um turno e só então investe', () => {
-    const f = sala(['....', '....'], { bois: [[3, 0]], vaga: 'nenhuma' });
+    const f = sala(['....', '....'], { bois: [[3, 0]], vaga: 'nenhuma', lampioes: [{ em: [1, 1], raio: 9 }] });
     const um = jogar(f, { t: 'esperar' });
     expect(um.bois[0]!.rumo).toBe(3);
     expect(um.status).toBe('jogando');

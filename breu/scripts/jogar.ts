@@ -41,7 +41,7 @@ function desenhar(f: Fase, e: Estado): string {
     if (e.mariposas.includes(p)) return 'M';
     if (e.lanternas.includes(p)) return 'I';
     if (e.eco === p) return 'n';
-    if (e.bois.some((b) => b.pos === p)) return 'B';
+    if (e.bois.some((b) => b.pos === p)) return 'K';
     if (e.ceras.some((c) => c.pos === p)) return 'X';
     const m = e.espelhos.indexOf(p);
     if (m >= 0) return f.json.espelhos![m]!.tipo;
@@ -78,7 +78,10 @@ jogadas.forEach((j, i) => {
     if (['caiu', 'morreu', 'porta', 'venceu', 'quebrou', 'alavanca'].includes(ev.t)) notas.push(`jogada ${i + 1} (${j}): ${JSON.stringify(ev)}`);
   e = r.estado;
 });
-console.log('Legenda: # parede, . chão, _ vazio, > escada, a placa, A porta, N Nina, V Vaga, B caixa, x caixa guardada, L lampião, r chão rachado, Q/E/O/M criaturas e figuras (descubra o que fazem). I, / \\, i/j, ^ } v { são objetos (descubra o que fazem). H escada entre andares (pisar leva à outra ponta). A escada > só vale com a Vaga junto. P, P U/R/D/L ou P2,3 = usar o poder da sala, se houver. W = esperar; andar contra um objeto é uma forma de usá-lo.');
+console.log('Legenda: # parede, . chão, _ vazio, > escada, a placa, A porta, N Nina, V Vaga, B caixa, x caixa guardada, L lampião, r chão rachado, Q/E/O/M criaturas e figuras (descubra o que fazem). I, / \\, i/j, ^ } v { são objetos (descubra o que fazem). K, X, n criaturas (descubra). c cortina, s/z furos no chão, p pilar. H escada entre andares (pisar leva à outra ponta). A escada > só vale com a Vaga junto. P, P U/R/D/L ou P2,3 = usar o poder da sala, se houver. W = esperar; andar contra um objeto é uma forma de usá-lo.');
 console.log(desenhar(fase, e));
+if (fase.json.poder)
+  console.log(`Há um botão de poder nesta sala: ${['fio', 'cantiga', 'eco'].includes(fase.json.poder) ? 'PU, PR, PD ou PL (precisa de direção)' : fase.json.poder === 'giz' ? 'Px,y (precisa de casa)' : 'P'}. Ele só funciona quando há o que fazer.`);
+if (e.bois.some((b) => b.rumo >= 0)) console.log(`O K abaixou a cabeça, virado para ${['cima', 'a direita', 'baixo', 'a esquerda'][e.bois.find((b) => b.rumo >= 0)!.rumo]}.`);
 console.log(notas.join('\n') || 'sem acontecimentos');
 console.log(`estado: ${e.status}`);

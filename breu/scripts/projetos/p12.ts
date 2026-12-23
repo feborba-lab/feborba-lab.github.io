@@ -1,8 +1,9 @@
-import { sala } from './comum.ts';
-const luz = ['##>##', '##.##', '##.##', '##.##', '##.##'];
-export const base = sala(luz, { principal: ['poder'], poder: 'pavio', nina: [2, 3] });
+import { livres, sala } from './comum.ts';
+// Pavio curto com largura e um Olho: menos luz abre caminho e também o adormece.
+export const base = sala(['##>##', '#####', '#...#', '#...#', '#...#'], { principal: ['poder'], poder: 'pavio', nina: [2, 4] }, ['##>##', '##.##', '#._.#', '#...#', '#...#']);
 export const vagas = [
-  { nome: 'y', opcoes: ['##.##', '##..#', '#..##'], aplicar: (f: any, v: any) => { f.luz[1] = v.slice(0, 2) + '#' + v.slice(3); f.breu[1] = v; } },
-  { nome: 'x', opcoes: ['##.##', '##..#', '#..##'], aplicar: (f: any, v: any) => { f.breu[2] = v.slice(0, 2) + '_' + v.slice(3); f.luz[2] = v; } },
-  { nome: 'base', opcoes: [['##.##', '#####'], ['##..#', '#####'], ['##...', '#####']], aplicar: (f: any, v: any) => { f.luz[3] = f.breu[3] = v[0]; f.luz[4] = f.breu[4] = v[1]; } },
+  { nome: 'olho', opcoes: livres(base), aplicar: (f: any, v: any) => (f.olhos = [v]) },
+  { nome: 'cx', opcoes: [undefined, ...livres(base)], aplicar: (f: any, v: any) => v && (f.caixas = [v]) },
+  { nome: 'vao', opcoes: [undefined, [1, 2], [3, 3], [1, 3]], aplicar: (f: any, v: any) => { if (v) { const [x, y] = v; f.luz[y] = f.luz[y].slice(0, x) + '_' + f.luz[y].slice(x + 1); } } },
 ];
+export const min = 8;
