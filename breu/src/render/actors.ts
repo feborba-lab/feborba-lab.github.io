@@ -1,0 +1,188 @@
+/** Personagens e objetos, desenhados em vetor. Coordenadas em frações da célula (`s`). */
+import { Container, Graphics, Sprite, Texture } from 'pixi.js';
+import { amortecer, canvas } from './util.ts';
+
+export function brilho(cor: string): Texture {
+  const [c, x] = canvas(128, 128);
+  const g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  g.addColorStop(0, `rgba(${cor},1)`);
+  g.addColorStop(0.35, `rgba(${cor},.35)`);
+  g.addColorStop(1, `rgba(${cor},0)`);
+  x.fillStyle = g;
+  x.fillRect(0, 0, 128, 128);
+  return Texture.from(c);
+}
+
+interface Ponto {
+  x: number;
+  y: number;
+}
+
+const TINTA = 0x160f1c;
+
+export class Nina extends Container {
+  private sombra = new Graphics();
+  private corpo = new Graphics();
+  private capa: Ponto[] = [];
+  private fita: Ponto[] = [];
+  private rumo = 0;
+  luz = 1;
+
+  constructor() {
+    super();
+    this.addChild(this.sombra, this.corpo);
+  }
+
+  assentar(): void {
+    this.capa = [];
+    this.fita = [];
+  }
+
+  virar(dx: number): void {
+    if (dx) this.rumo = Math.sign(dx);
+  }
+
+  desenhar(s: number, tempo: number, dt: number, pulo: number, movimento: boolean): void {
+    const y = -pulo * s * 0.16;
+    const vento = movimento ? Math.sin(tempo * 1.7) * s * 0.012 : 0;
+    const corrente = (lista: Ponto[], ox: number, oy: number, n: number, passo: number): void => {
+      // Cadeia que segue o ombro com atraso: capa e cabelo reagem ao movimento.
+      const ax = this.x + ox;
+      const ay = this.y + oy;
+      if (lista.length !== n) lista.splice(0, lista.length, ...Array.from({ length: n }, (_, i) => ({ x: ax, y: ay + i * passo })));
+      lista[0]!.x = ax;
+      lista[0]!.y = ay;
+      for (let i = 1; i < n; i++) {
+        const p = lista[i]!;
+        const q = lista[i - 1]!;
+        p.x = amortecer(p.x, q.x - this.rumo * passo * 0.25 + vento * i, movimento ? 14 : 60, dt);
+        p.y = amortecer(p.y, q.y + passo, movimento ? 14 : 60, dt);
+        const d = Math.hypot(p.x - q.x, p.y - q.y);
+        const max = passo * 1.7;
+        if (d > max) {
+          p.x = q.x + ((p.x - q.x) / d) * max;
+          p.y = q.y + ((p.y - q.y) / d) * max;
+        }
+      }
+    };
+    corrente(this.capa, 0, y - s * 0.08, 4, s * 0.11);
+    corrente(this.fita, -this.rumo * s * 0.1, y - s * 0.32, 4, s * 0.065);
+
+    this.sombra.clear().ellipse(0, s * 0.33, s * 0.24 * (1 - pulo * 0.25), s * 0.085).fill({ color: 0x000000, alpha: 0.42 });
+
+    const g = this.corpo.clear();
+    const rel = (p: Ponto) => ({ x: p.x - this.x, y: p.y - this.y });
+    const contorno = this.luz > 0.5 ? 0xffe2ae : 0xaef2e6;
+    const [, c1, c2, c3] = this.capa.map(rel) as [Ponto, Ponto, Ponto, Ponto];
+    // Capa.
+    g.moveTo(-s * 0.13, y - s * 0.1)
+      .quadraticCurveTo(c1.x - s * 0.25, c1.y, c3.x - s * 0.19, c3.y)
+      .quadraticCurveTo(c3.x, c3.y + s * 0.05, c3.x + s * 0.19, c3.y - s * 0.01)
+      .quadraticCurveTo(c2.x + s * 0.23, c2.y - s * 0.03, s * 0.13, y - s * 0.1)
+      .closePath()
+      .fill(0x2a1d36)
+      .stroke({ width: s * 0.028, color: contorno, alpha: 0.9 });
+    // Pernas e vestido.
+    g.roundRect(-s * 0.09, y + s * 0.2, s * 0.065, s * 0.13, s * 0.03).fill(TINTA);
+    g.roundRect(s * 0.025, y + s * 0.2, s * 0.065, s * 0.13, s * 0.03).fill(TINTA);
+    g.moveTo(-s * 0.08, y - s * 0.09).lineTo(s * 0.08, y - s * 0.09).lineTo(s * 0.15, y + s * 0.22).lineTo(-s * 0.15, y + s * 0.22).closePath().fill(TINTA);
+    // Cabelo em fita.
+    const [f0, f1, f2, f3] = this.fita.map(rel) as [Ponto, Ponto, Ponto, Ponto];
+    g.moveTo(f0.x, f0.y).bezierCurveTo(f1.x, f1.y, f2.x, f2.y, f3.x, f3.y).stroke({ width: s * 0.085, color: TINTA, cap: 'round' });
+    // Cabeça.
+    g.circle(0, y - s * 0.22, s * 0.165).fill(TINTA).stroke({ width: s * 0.028, color: contorno, alpha: 0.95 });
+    g.moveTo(-s * 0.16, y - s * 0.23).quadraticCurveTo(0, y - s * 0.46, s * 0.17, y - s * 0.22).quadraticCurveTo(s * 0.02, y - s * 0.3, -s * 0.16, y - s * 0.23).fill(TINTA);
+    // Olhos: dois pontos claros, voltados para onde ela anda.
+    const ox = this.rumo * s * 0.045;
+    const pisca = movimento && tempo % 4.3 < 0.12 ? 0.2 : 1;
+    g.ellipse(ox - s * 0.05, y - s * 0.19, s * 0.017, s * 0.022 * pisca).ellipse(ox + s * 0.05, y - s * 0.19, s * 0.017, s * 0.022 * pisca).fill(0xfff3dc);
+  }
+}
+
+export class Vaga extends Container {
+  private halo: Sprite;
+  private corpo = new Graphics();
+  private cauda: Ponto[] = [];
+  /** Sobe quando ela se emociona (canção, fim de fase) e decai sozinho. */
+  emocao = 0;
+
+  constructor(textura: Texture) {
+    super();
+    this.halo = new Sprite(textura);
+    this.halo.anchor.set(0.5);
+    this.halo.blendMode = 'add';
+    this.addChild(this.halo, this.corpo);
+  }
+
+  assentar(): void {
+    this.cauda = [];
+  }
+
+  desenhar(s: number, tempo: number, dt: number, movimento: boolean): void {
+    this.emocao = Math.max(0, this.emocao - dt * 0.6);
+    const flutua = movimento ? Math.sin(tempo * 2.4) * s * 0.035 : 0;
+    const pulsa = 1 + (movimento ? Math.sin(tempo * 3.1) * 0.05 : 0) + this.emocao * 0.3 * (0.6 + 0.4 * Math.sin(tempo * 14));
+    this.halo.width = this.halo.height = s * 2.1 * pulsa;
+    this.halo.alpha = 0.42 + this.emocao * 0.25;
+    this.halo.y = flutua;
+
+    if (this.cauda.length !== 5) this.cauda = Array.from({ length: 5 }, () => ({ x: this.x, y: this.y }));
+    let ant: Ponto = { x: this.x, y: this.y + flutua };
+    const g = this.corpo.clear();
+    this.cauda.forEach((p, i) => {
+      p.x = amortecer(p.x, ant.x, 20 - i * 2, dt);
+      p.y = amortecer(p.y, ant.y + s * 0.035, 20 - i * 2, dt);
+      ant = p;
+      g.circle(p.x - this.x, p.y - this.y, s * (0.075 - i * 0.012) * pulsa).fill({ color: 0xffdf9a, alpha: 0.6 - i * 0.1 });
+    });
+    g.circle(0, flutua, s * 0.135 * pulsa).fill(0xfff1c4).stroke({ width: s * 0.022, color: 0xb5651d, alpha: 0.9 });
+    // Duas antenas e olhos miúdos.
+    for (const lado of [-1, 1])
+      g.moveTo(lado * s * 0.05, flutua - s * 0.11)
+        .quadraticCurveTo(lado * s * 0.11, flutua - s * 0.24, lado * s * (0.15 + this.emocao * 0.05), flutua - s * 0.2)
+        .stroke({ width: s * 0.018, color: 0xfff1c4, cap: 'round' });
+    g.circle(-s * 0.04, flutua, s * 0.018).circle(s * 0.04, flutua, s * 0.018).fill(0x5a2c12);
+  }
+}
+
+export function desenharCaixa(g: Graphics, s: number, luz: boolean): void {
+  const madeira = luz ? 0x8a4f26 : 0x23505a;
+  const clara = luz ? 0xc4833f : 0x3f7f86;
+  const escura = luz ? 0x3d2010 : 0x08191f;
+  g.clear()
+    .ellipse(0, s * 0.34, s * 0.4, s * 0.1)
+    .fill({ color: 0x000000, alpha: 0.4 })
+    .roundRect(-s * 0.36, -s * 0.38, s * 0.72, s * 0.74, s * 0.05)
+    .fill(madeira)
+    .stroke({ width: s * 0.045, color: escura })
+    .rect(-s * 0.36, s * 0.14, s * 0.72, s * 0.22)
+    .fill({ color: escura, alpha: 0.45 })
+    .rect(-s * 0.28, -s * 0.31, s * 0.56, s * 0.39)
+    .stroke({ width: s * 0.05, color: clara })
+    .moveTo(-s * 0.28, -s * 0.31)
+    .lineTo(s * 0.28, s * 0.08)
+    .moveTo(s * 0.28, -s * 0.31)
+    .lineTo(-s * 0.28, s * 0.08)
+    .stroke({ width: s * 0.05, color: clara });
+}
+
+/** Caixa guardada dentro de uma parede: só o contorno, para o jogador lembrar. */
+export function desenharGuardada(g: Graphics, s: number): void {
+  g.clear().roundRect(-s * 0.26, -s * 0.26, s * 0.52, s * 0.52, s * 0.05).stroke({ width: s * 0.025, color: 0xffd9a0, alpha: 0.45 });
+  g.moveTo(-s * 0.26, -s * 0.26).lineTo(s * 0.26, s * 0.26).stroke({ width: s * 0.02, color: 0xffd9a0, alpha: 0.3 });
+}
+
+export function desenharLampiao(g: Graphics, s: number, tempo: number): void {
+  const chama = 1 + Math.sin(tempo * 9) * 0.06 + Math.sin(tempo * 23) * 0.04;
+  g.clear()
+    .roundRect(-s * 0.2, -s * 0.24, s * 0.4, s * 0.48, s * 0.08)
+    .fill(0x1b100a)
+    .stroke({ width: s * 0.035, color: 0xe0a457 })
+    .ellipse(0, s * 0.02, s * 0.08 * chama, s * 0.13 * chama)
+    .fill(0xffe7a8)
+    .rect(-s * 0.25, -s * 0.3, s * 0.5, s * 0.07)
+    .fill(0xe0a457)
+    .moveTo(0, -s * 0.3)
+    .lineTo(0, -s * 0.42)
+    .stroke({ width: s * 0.03, color: 0xe0a457 });
+}

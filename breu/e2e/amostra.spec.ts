@@ -1,0 +1,103 @@
+/** Joga a amostra inteira com gestos de verdade: deslizar para andar, tocar para mandar a Vaga. */
+import { expect, test, type Page } from '@playwright/test';
+import { readFileSync, readdirSync } from 'node:fs';
+import { lerFase } from '../src/core/level.ts';
+import { resolver } from '../src/solver/solve.ts';
+
+const FASES = readdirSync('src/levels')
+  .filter((f) => f.endsWith('.json'))
+  .sort()
+  .map((f) => lerFase(JSON.parse(readFileSync(`src/levels/${f}`, 'utf8'))));
+
+interface Breu {
+  jogo: { fase: { json: { id: number } }; estado: { turno: number; status: string; nina: number; vaga: number; caixas: number[] } };
+  cena: { pontoNaTela(p: number): { x: number; y: number } };
+}
+declare global {
+  interface Window {
+    breu: Breu;
+  }
+}
+
+const turno = (page: Page) => page.evaluate(() => window.breu.jogo.estado.turno);
+
+async function arrastar(page: Page, d: number): Promise<void> {
+  const [dx, dy] = [[0, -1], [1, 0], [0, 1], [-1, 0]][d]!;
+  await page.mouse.move(195, 420);
+  await page.mouse.down();
+  await page.mouse.move(195 + dx! * 60, 420 + dy! * 60, { steps: 3 });
+  await page.mouse.up();
+}
+
+async function tocar(page: Page, p: number): Promise<void> {
+  const c = await page.evaluate((p) => window.breu.cena.pontoNaTela(p), p);
+  await page.touchscreen.tap(c.x, c.y);
+}
+
+test('joga as fases em sequência, do título ao fim da amostra', async ({ page }) => {
+  const erros: string[] = [];
+  page.on('pageerror', (e) => erros.push(String(e)));
+  page.on('console', (m) => {
+    if ((m.type() === 'error' || m.type() === 'warning') && !m.text().includes('GPU stall')) erros.push(m.text());
+  });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Descer' }).tap();
+  for (const fase of FASES) {
+    await page.waitForFunction((id) => window.breu.jogo.fase.json.id === id && window.breu.jogo.estado.turno === 0, fase.json.id);
+    for (const [i, a] of resolver(fase).solucao!.entries()) {
+      if (a.t === 'andar') await arrastar(page, a.d);
+      else if (a.t === 'vaga') await tocar(page, a.p);
+      else if (a.t === 'chamar') await tocar(page, await page.evaluate(() => window.breu.jogo.estado.nina));
+      else {
+        await page.mouse.down();
+        await page.waitForTimeout(500);
+        await page.mouse.up();
+      }
+      await expect.poll(() => turno(page), { message: `fase ${fase.json.id}, ação ${i + 1}` }).toBe(i + 1);
+      await page.waitForTimeout(40);
+    }
+  }
+  await expect(page.getByText('A descida continua em breve.')).toBeVisible();
+  expect(erros).toEqual([]);
+});
+
+test('morrer volta um turno; desfazer, reiniciar, dica, pausa e andares funcionam', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Andares' }).tap();
+  await page.getByRole('button', { name: 'Andar 5', exact: true }).tap();
+  await arrastar(page, 0);
+  await expect.poll(() => turno(page)).toBe(1);
+  await page.getByRole('button', { name: 'Desfazer' }).tap();
+  await expect.poll(() => turno(page)).toBe(0);
+  await arrastar(page, 0);
+  await arrastar(page, 0);
+  await page.getByRole('button', { name: 'Reiniciar' }).tap();
+  await expect.poll(() => turno(page)).toBe(0);
+
+  await page.getByRole('button', { name: 'Dica' }).tap();
+  await expect(page.locator('.dicas li')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Mais uma dica' }).tap();
+  await page.getByRole('button', { name: 'Mais uma dica' }).tap();
+  await expect(page.locator('.dicas li')).toHaveCount(3);
+  await page.getByRole('button', { name: 'Fechar' }).tap();
+
+  await page.getByRole('button', { name: 'Pausa' }).tap();
+  await page.getByRole('button', { name: 'Opções' }).tap();
+  await page.getByRole('button', { name: /Idioma/ }).tap();
+  await expect(page.getByRole('heading', { name: 'Options' })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Floors' })).toBeVisible();
+});
+
+test('os alvos de toque têm pelo menos 44 px', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto('/');
+  await page.waitForSelector('body.pronto');
+  for (const b of await page.locator('button:visible').all()) {
+    const r = (await b.boundingBox())!;
+    expect(Math.min(r.width, r.height)).toBeGreaterThanOrEqual(44);
+  }
+  await page.getByRole('button', { name: 'Descer' }).tap();
+  const [a, b] = await page.evaluate(() => [window.breu.cena.pontoNaTela(0), window.breu.cena.pontoNaTela(1)]);
+  expect(b!.x - a!.x).toBeGreaterThanOrEqual(44);
+});

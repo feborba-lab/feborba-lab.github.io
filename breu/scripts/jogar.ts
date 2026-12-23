@@ -1,0 +1,61 @@
+/** Jogo em texto para o crítico de puzzle: mostra a sala sem nome, ideia, dicas ou solução. */
+import { readFileSync } from 'node:fs';
+import { lerFase } from '../src/core/level.ts';
+import { estadoInicial, passo } from '../src/core/step.ts';
+import type { Acao, Estado, Fase } from '../src/core/types.ts';
+import { mundo, posVaga, versao } from '../src/core/world.ts';
+
+const [num, ...jogadas] = process.argv.slice(2);
+const arquivo = new URL(`../src/levels/${String(Number(num)).padStart(3, '0')}.json`, import.meta.url);
+const fase = lerFase(JSON.parse(readFileSync(arquivo, 'utf8')));
+
+function lerJogada(j: string): Acao {
+  const d = 'URDL'.indexOf(j.toUpperCase());
+  if (d >= 0) return { t: 'andar', d: d as 0 | 1 | 2 | 3 };
+  if (j.toUpperCase() === 'C') return { t: 'chamar' };
+  if (j.toUpperCase() === 'W') return { t: 'esperar' };
+  const m = /^V(\d+),(\d+)$/i.exec(j);
+  if (!m) throw new Error(`jogada desconhecida: ${j}`);
+  return { t: 'vaga', p: Number(m[2]) * fase.w + Number(m[1]) };
+}
+
+function desenhar(f: Fase, e: Estado): string {
+  const { lit, terreno } = mundo(f, e);
+  const lampioes = (f.json.lampioes ?? []).map((l) => l.em[1] * f.w + l.em[0]);
+  const linha = (y: number, celula: (p: number) => string): string =>
+    Array.from({ length: f.w }, (_, x) => celula(y * f.w + x)).join(' ');
+  const agora = (p: number): string => {
+    if (p === e.nina) return 'N';
+    if (e.vaga >= 0 && p === posVaga(e)) return 'V';
+    if (e.caixas.includes(p)) return terreno[p] === '#' ? 'x' : 'B';
+    if (lampioes.includes(p)) return 'L';
+    return terreno[p]!;
+  };
+  const outra = (p: number): string => {
+    const o = versao(f, e, p, !lit[p]);
+    return o === terreno[p] ? ' ' : o;
+  };
+  const cab = Array.from({ length: f.w }, (_, x) => x).join(' ');
+  const larg = Math.max(cab.length, 9) + 3;
+  return [
+    `     ${'AGORA'.padEnd(larg)}${'ACESO(*)'.padEnd(larg)}OUTRA VERSÃO (só onde difere)`,
+    `     ${cab.padEnd(larg)}${cab.padEnd(larg)}${cab}`,
+    ...Array.from({ length: f.h }, (_, y) =>
+      `y=${y}  ${linha(y, agora).padEnd(larg)}${linha(y, (p) => (lit[p] ? '*' : '-')).padEnd(larg)}${linha(y, outra)}`),
+    e.vaga < 0 ? 'Vaga está junto de Nina.' : 'Vaga está separada (V).',
+  ].join('\n');
+}
+
+let e = estadoInicial(fase);
+const notas: string[] = [];
+jogadas.forEach((j, i) => {
+  const r = passo(fase, e, lerJogada(j));
+  if (r.estado === e) notas.push(`jogada ${i + 1} (${j}): não é possível`);
+  for (const ev of r.eventos)
+    if (['caiu', 'morreu', 'porta', 'venceu'].includes(ev.t)) notas.push(`jogada ${i + 1} (${j}): ${JSON.stringify(ev)}`);
+  e = r.estado;
+});
+console.log('Legenda: # parede, . chão, _ vazio, > escada, a placa, A porta, N Nina, V Vaga, B caixa, x caixa guardada, L lampião');
+console.log(desenhar(fase, e));
+console.log(notas.join('\n') || 'sem acontecimentos');
+console.log(`estado: ${e.status}`);

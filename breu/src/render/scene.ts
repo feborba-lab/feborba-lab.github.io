@@ -1,0 +1,502 @@
+/** A sala na tela: camadas, véu, personagens, partículas e animações. */
+import { Application, Container, type Filter, Graphics, Sprite, Texture, TilingSprite } from 'pixi.js';
+import type { Estado, Evento, Fase, Terreno } from '../core/types.ts';
+import { mundo, posVaga, versao } from '../core/world.ts';
+import { brilho, desenharCaixa, desenharGuardada, desenharLampiao, Nina, Vaga } from './actors.ts';
+import { contornoOutra, pintarCamada } from './paint.ts';
+import { amortecer, canvas, sorteio } from './util.ts';
+import { Veu } from './veil.ts';
+
+const RES_MASCARA = 24;
+
+interface Particula {
+  g: Graphics;
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  vida: number;
+  dura: number;
+}
+
+export class Cena {
+  readonly app = new Application();
+  movimento = true;
+  private raiz = new Container();
+  private fundo = new Container();
+  private sala = new Container();
+  private grao!: TilingSprite;
+  private texBrilho!: Texture;
+
+  private fase!: Fase;
+  private estado!: Estado;
+  private lit: boolean[] = [];
+  private terreno: Terreno[] = [];
+  private s = 48;
+  private origem = { x: 0, y: 0 };
+
+  private camadaLuz!: [HTMLCanvasElement, CanvasRenderingContext2D];
+  private camadaBreu!: [HTMLCanvasElement, CanvasRenderingContext2D];
+  private mascara!: [HTMLCanvasElement, CanvasRenderingContext2D];
+  private contornos!: [HTMLCanvasElement, CanvasRenderingContext2D];
+  private texLuz!: Texture;
+  private texBreu!: Texture;
+  private texMascara!: Texture;
+  private texContornos!: Texture;
+  private veu: Veu | null = null;
+
+  private nina = new Nina();
+  private vaga!: Vaga;
+  private caixas: { g: Graphics; luz: boolean; queda: number }[] = [];
+  private lampioes: { g: Graphics; halo: Sprite }[] = [];
+  private particulas: Particula[] = [];
+
+  private valor: number[] = [];
+  private atraso: number[] = [];
+  private mascaraSuja = true;
+  private tempo = 0;
+  private pulo = 0;
+  private voo: { de: { x: number; y: number }; k: number; dur: number } | null = null;
+  private tremor = 0;
+  private morte = 0;
+  private vitoria = 0;
+  private empurrao = { x: 0, y: 0 };
+
+  async iniciar(alvo: HTMLElement): Promise<void> {
+    await this.app.init({
+      resizeTo: alvo,
+      antialias: true,
+      autoDensity: true,
+      resolution: Math.min(window.devicePixelRatio || 1, 2),
+      background: 0x0a0b14,
+      preference: 'webgl',
+    });
+    alvo.appendChild(this.app.canvas);
+    this.texBrilho = brilho('255,205,130');
+    this.vaga = new Vaga(this.texBrilho);
+
+    const [c, x] = canvas(128, 128);
+    const rnd = sorteio(7);
+    for (let i = 0; i < 2600; i++) {
+      x.fillStyle = rnd() < 0.5 ? `rgba(255,240,220,${rnd() * 0.5})` : `rgba(0,0,0,${rnd() * 0.7})`;
+      x.fillRect(rnd() * 128, rnd() * 128, 1, 1);
+    }
+    this.grao = new TilingSprite({ texture: Texture.from(c), width: 10, height: 10 });
+    this.grao.alpha = 0.16;
+
+    this.raiz.addChild(this.fundo, this.sala);
+    this.app.stage.addChild(this.raiz, this.grao);
+    this.app.ticker.add((t) => this.quadro(Math.min(t.deltaMS / 1000, 0.05)));
+    this.app.renderer.on('resize', () => {
+      if (this.fase) this.montar(this.fase, this.estado);
+    });
+  }
+
+  /** Área livre para a sala, descontando o cabeçalho e os botões. */
+  private medir(): void {
+    const W = this.app.screen.width;
+    const H = this.app.screen.height;
+    const topo = 92;
+    const base = 92;
+    this.s = Math.floor(Math.min((W - 8) / this.fase.w, (H - topo - base) / this.fase.h, 88));
+    this.origem = { x: Math.round((W - this.s * this.fase.w) / 2), y: Math.round(topo + (H - topo - base - this.s * this.fase.h) / 2) };
+    this.grao.width = W;
+    this.grao.height = H;
+  }
+
+  private centro(p: number): { x: number; y: number } {
+    return { x: ((p % this.fase.w) + 0.5) * this.s, y: (Math.floor(p / this.fase.w) + 0.5) * this.s };
+  }
+
+  /** Célula sob um ponto da tela, ou -1. */
+  celulaEm(x: number, y: number): number {
+    const cx = Math.floor((x - this.origem.x) / this.s);
+    const cy = Math.floor((y - this.origem.y) / this.s);
+    return cx < 0 || cy < 0 || cx >= this.fase.w || cy >= this.fase.h ? -1 : cy * this.fase.w + cx;
+  }
+
+  /** Centro de uma célula em coordenadas da tela (usado pelos testes no navegador). */
+  pontoNaTela(p: number): { x: number; y: number } {
+    const c = this.centro(p);
+    return { x: this.origem.x + c.x, y: this.origem.y + c.y };
+  }
+
+  private pintarFundo(): void {
+    for (const f of this.fundo.removeChildren()) {
+      // O brilho é compartilhado; só as texturas pintadas para este fundo são descartadas.
+      const descartar = (f as Sprite).texture !== this.texBrilho;
+      f.destroy({ texture: descartar, textureSource: descartar });
+    }
+    const W = this.app.screen.width;
+    const H = this.app.screen.height;
+    const rnd = sorteio(this.fase.json.id * 31);
+    // Três planos de papel recortado: o poço do farol em volta da sala.
+    const cores = ['#141428', '#10101f', '#0b0b16'];
+    cores.forEach((cor, k) => {
+      const [c, x] = canvas(W + 40, H + 40);
+      x.fillStyle = cor;
+      const larg = 70 - k * 18;
+      for (const lado of [0, 1]) {
+        x.beginPath();
+        const borda = lado ? W + 40 : 0;
+        const d = lado ? -1 : 1;
+        x.moveTo(borda, 0);
+        for (let y = 0; y <= H + 40; y += 46) x.lineTo(borda + d * larg * (0.3 + rnd() * 0.7), y);
+        x.lineTo(borda, H + 40);
+        x.fill();
+      }
+      // Vigas e degraus da escada em caracol.
+      for (let i = 0; i < 4; i++) {
+        const y = rnd() * H;
+        x.save();
+        x.translate(rnd() < 0.5 ? 0 : W + 40, y);
+        x.rotate((rnd() - 0.5) * 0.5);
+        x.fillRect(-90 + k * 20, 0, 180 - k * 40, 9 - k * 2);
+        x.restore();
+      }
+      const s = new Sprite(Texture.from(c));
+      s.position.set(-20, -20);
+      this.fundo.addChild(s);
+    });
+    const poco = new Sprite(this.texBrilho);
+    poco.anchor.set(0.5);
+    poco.position.set(W / 2, H * 0.42);
+    poco.width = W * 2;
+    poco.height = H * 1.2;
+    poco.alpha = 0.1;
+    this.fundo.addChildAt(poco, 0);
+  }
+
+  montar(fase: Fase, estado: Estado): void {
+    const mesma = this.fase === fase;
+    this.fase = fase;
+    this.estado = estado;
+    this.medir();
+    const s = this.s;
+    const res = Math.min(window.devicePixelRatio || 1, 2);
+    const W = fase.w * s;
+    const H = fase.h * s;
+
+    this.sala.removeChildren();
+    if (this.veu) {
+      for (const f of this.veu.filters as Filter[]) f.destroy();
+      this.veu.destroy();
+      for (const t of [this.texLuz, this.texBreu, this.texMascara, this.texContornos]) t.destroy(true);
+    }
+    for (const c of this.caixas) c.g.destroy();
+    for (const l of this.lampioes) {
+      l.g.destroy();
+      l.halo.destroy();
+    }
+    this.particulas.forEach((p) => p.g.destroy());
+    this.particulas = [];
+
+    this.camadaLuz = canvas(W * res, H * res);
+    this.camadaBreu = canvas(W * res, H * res);
+    this.contornos = canvas(W * res, H * res);
+    for (const [, x] of [this.camadaLuz, this.camadaBreu, this.contornos]) x.scale(res, res);
+    this.mascara = canvas(fase.w * RES_MASCARA, fase.h * RES_MASCARA);
+    this.texLuz = Texture.from(this.camadaLuz[0]);
+    this.texBreu = Texture.from(this.camadaBreu[0]);
+    this.texMascara = Texture.from(this.mascara[0]);
+    this.texContornos = Texture.from(this.contornos[0]);
+    this.veu = new Veu(this.texLuz, this.texBreu, this.texMascara, fase.w, fase.h);
+    this.veu.width = W;
+    this.veu.height = H;
+    const contorno = new Sprite(this.texContornos);
+    contorno.width = W;
+    contorno.height = H;
+    this.sala.addChild(this.veu, contorno);
+
+    this.lampioes = (fase.json.lampioes ?? []).map((l) => {
+      const halo = new Sprite(this.texBrilho);
+      halo.anchor.set(0.5);
+      halo.blendMode = 'add';
+      halo.width = halo.height = s * 2.6;
+      halo.alpha = 0.35;
+      const g = new Graphics();
+      const c = this.centro(l.em[1] * fase.w + l.em[0]);
+      halo.position.set(c.x, c.y);
+      g.position.set(c.x, c.y);
+      this.sala.addChild(halo, g);
+      return { g, halo };
+    });
+    this.caixas = estado.caixas.map(() => {
+      const g = new Graphics();
+      this.sala.addChild(g);
+      return { g, luz: true, queda: 0 };
+    });
+    this.sala.addChild(this.nina, this.vaga);
+    this.nina.assentar();
+    this.vaga.assentar();
+    this.morte = this.vitoria = this.pulo = this.tremor = 0;
+    this.voo = null;
+    this.nina.alpha = 1;
+    this.nina.scale.set(1);
+    if (!mesma) this.pintarFundo();
+
+    this.recalcular(true);
+    const n = this.centro(estado.nina);
+    this.nina.position.set(n.x, n.y);
+    const v = this.alvoVaga();
+    this.vaga.position.set(v.x, v.y);
+    this.valor = this.lit.map(Number);
+    this.atraso = this.lit.map(() => 0);
+    this.mascaraSuja = true;
+    estado.caixas.forEach((p, i) => {
+      if (p >= 0) this.caixas[i]!.g.position.set(this.centro(p).x, this.centro(p).y);
+    });
+    this.sala.position.set(this.origem.x, this.origem.y);
+    // Se o tamanho da tela mudar, o fundo acompanha.
+    if (mesma) this.pintarFundo();
+  }
+
+  private alvoVaga(): { x: number; y: number } {
+    const c = this.centro(posVaga(this.estado));
+    return this.estado.vaga < 0 ? { x: c.x + this.s * 0.3, y: c.y - this.s * 0.36 } : c;
+  }
+
+  /** Recalcula o que é real e repinta as camadas e contornos. */
+  private recalcular(repintar: boolean): void {
+    const m = mundo(this.fase, this.estado);
+    this.lit = m.lit;
+    this.terreno = m.terreno;
+    const s = this.s;
+    const apertadas = this.terreno.map((_, p) => p === this.estado.nina || this.estado.caixas.includes(p));
+    if (repintar) {
+      pintarCamada(this.camadaLuz[1], this.fase, this.estado, s, true, apertadas);
+      pintarCamada(this.camadaBreu[1], this.fase, this.estado, s, false, apertadas);
+      this.texLuz.source.update();
+      this.texBreu.source.update();
+    }
+    const c = this.contornos[1];
+    c.clearRect(0, 0, this.fase.w * s, this.fase.h * s);
+    for (let p = 0; p < this.fase.w * this.fase.h; p++) {
+      const lit = this.lit[p]!;
+      const atual = this.terreno[p]!;
+      const outro = versao(this.fase, this.estado, p, !lit);
+      if (outro !== atual) contornoOutra(c, outro, (p % this.fase.w) * s, Math.floor(p / this.fase.w) * s, s, lit ? 'rgba(14,62,86,.8)' : 'rgba(255,205,130,.55)');
+    }
+    this.texContornos.source.update();
+  }
+
+  /** Aplica um turno já calculado pelo núcleo. */
+  animar(estado: Estado, eventos: Evento[]): void {
+    const antes = this.estado;
+    const litAntes = this.lit;
+    this.estado = estado;
+    this.recalcular(true);
+    const origemLuz = posVaga(estado);
+    this.lit.forEach((l, p) => {
+      if (l !== litAntes[p]) {
+        const dist = Math.abs((p % this.fase.w) - (origemLuz % this.fase.w)) + Math.abs(Math.floor(p / this.fase.w) - Math.floor(origemLuz / this.fase.w));
+        this.atraso[p] = this.movimento ? 0.035 * dist : 0;
+      }
+    });
+    if (estado.nina !== antes.nina) {
+      this.nina.virar((estado.nina % this.fase.w) - (antes.nina % this.fase.w));
+      this.pulo = 1;
+    }
+    for (const e of eventos) {
+      if (e.t === 'voou') {
+        const dist = Math.hypot(this.centro(e.para).x - this.vaga.x, this.centro(e.para).y - this.vaga.y) / this.s;
+        this.voo = { de: { x: this.vaga.x, y: this.vaga.y }, k: 0, dur: 0.16 + dist * 0.04 };
+      } else if (e.t === 'caiu') {
+        const c = this.centro(e.em);
+        this.soltar(c.x, c.y, 16, 0xd8a46a, 1.6);
+        this.tremor = 0.25;
+      } else if (e.t === 'empurrou') {
+        this.soltar(this.nina.x, this.nina.y + this.s * 0.3, 7, 0xb98a5e, 0.8);
+      } else if (e.t === 'porta') {
+        this.tremor = 0.14;
+      } else if (e.t === 'morreu') {
+        this.morte = 0.001;
+      } else if (e.t === 'venceu') {
+        this.vitoria = 0.001;
+        this.vaga.emocao = 1;
+      }
+    }
+  }
+
+  emocionar(): void {
+    this.vaga.emocao = 1;
+  }
+
+  /** Toque sem efeito: a sala treme de leve na direção pedida. */
+  recusar(dx: number, dy: number): void {
+    this.empurrao = { x: dx * 5, y: dy * 5 };
+  }
+
+  marcar(p: number, ok: boolean): void {
+    const c = this.centro(p);
+    const g = new Graphics().circle(0, 0, this.s * 0.32).stroke({ width: 2, color: ok ? 0xffe2ae : 0x8a93a8 });
+    this.sala.addChild(g);
+    this.particulas.push({ g, x: c.x, y: c.y, vx: 0, vy: 0, vida: 0.35, dura: 0.35 });
+  }
+
+  private soltar(x: number, y: number, n: number, cor: number, forca: number): void {
+    if (!this.movimento) return;
+    for (let i = 0; i < n; i++) {
+      const g = new Graphics().circle(0, 0, 1 + Math.random() * this.s * 0.035).fill(cor);
+      this.sala.addChild(g);
+      const a = Math.random() * Math.PI * 2;
+      const v = Math.random() * this.s * forca;
+      this.particulas.push({ g, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * 0.6, vida: 0.5, dura: 0.5 });
+    }
+  }
+
+  private poeira(): void {
+    if (!this.movimento || this.particulas.length > 46 || Math.random() > 0.3) return;
+    const p = Math.floor(Math.random() * this.lit.length);
+    const t = this.terreno[p];
+    if (t === '#' && this.fase.luz[p] === '#' && this.fase.breu[p] === '#') return;
+    const luz = this.lit[p]!;
+    const c = this.centro(p);
+    const g = new Graphics().circle(0, 0, 0.7 + Math.random() * 1.4).fill(luz ? 0xffe3b0 : 0x7fe6cf);
+    this.sala.addChild(g);
+    const dura = 2.5 + Math.random() * 3;
+    this.particulas.push({
+      g,
+      x: c.x + (Math.random() - 0.5) * this.s,
+      y: c.y + (Math.random() - 0.5) * this.s,
+      vx: (Math.random() - 0.5) * 5,
+      vy: luz ? -2 - Math.random() * 5 : 2 - Math.random() * 6,
+      vida: dura,
+      dura,
+    });
+  }
+
+  private pintarMascara(): void {
+    const [cv, c] = this.mascara;
+    c.fillStyle = '#000';
+    c.fillRect(0, 0, cv.width, cv.height);
+    c.fillStyle = '#fff';
+    const origem = posVaga(this.estado);
+    const ox = origem % this.fase.w;
+    const oy = Math.floor(origem / this.fase.w);
+    this.valor.forEach((v, p) => {
+      if (v <= 0.01) return;
+      const x = p % this.fase.w;
+      const y = Math.floor(p / this.fase.w);
+      const k = v * v * (3 - 2 * v);
+      const lado = RES_MASCARA * k;
+      // A tinta entra pelo lado de onde vem a luz.
+      const cx = (x + 0.5 + Math.sign(ox - x) * 0.5 * (1 - k)) * RES_MASCARA;
+      const cy = (y + 0.5 + Math.sign(oy - y) * 0.5 * (1 - k)) * RES_MASCARA;
+      c.beginPath();
+      c.roundRect(cx - lado / 2 - 0.5, cy - lado / 2 - 0.5, lado + 1, lado + 1, (1 - k) * lado * 0.5);
+      c.fill();
+    });
+    this.texMascara.source.update();
+  }
+
+  private quadro(dt: number): void {
+    if (!this.fase || !this.veu) return;
+    this.tempo += dt;
+    const s = this.s;
+
+    // Luz se espalhando célula a célula.
+    this.lit.forEach((l, p) => {
+      const alvo = Number(l);
+      if (this.valor[p] === alvo) return;
+      if (this.atraso[p]! > 0) {
+        this.atraso[p]! -= dt;
+        return;
+      }
+      const passo = this.movimento ? dt / 0.2 : 1;
+      this.valor[p] = alvo ? Math.min(1, this.valor[p]! + passo) : Math.max(0, this.valor[p]! - passo);
+      this.mascaraSuja = true;
+    });
+    if (this.mascaraSuja) {
+      this.pintarMascara();
+      this.mascaraSuja = false;
+    }
+
+    // Nina.
+    const n = this.centro(this.estado.nina);
+    this.nina.x = amortecer(this.nina.x, n.x, 26, dt);
+    this.nina.y = amortecer(this.nina.y, n.y, 26, dt);
+    this.pulo = Math.max(0, this.pulo - dt * 7);
+    this.nina.luz = this.valor[this.estado.nina]!;
+    this.nina.desenhar(s, this.tempo, dt, Math.sin(this.pulo * Math.PI), this.movimento);
+
+    // Vaga: voa em arco.
+    const v = this.alvoVaga();
+    if (this.voo) {
+      this.voo.k = Math.min(1, this.voo.k + dt / this.voo.dur);
+      const k = 1 - (1 - this.voo.k) ** 3;
+      const arco = this.movimento ? Math.sin(k * Math.PI) * s * 0.55 : 0;
+      this.vaga.position.set(this.voo.de.x + (v.x - this.voo.de.x) * k, this.voo.de.y + (v.y - this.voo.de.y) * k - arco);
+      if (this.voo.k >= 1) this.voo = null;
+    } else {
+      this.vaga.x = amortecer(this.vaga.x, v.x, 16, dt);
+      this.vaga.y = amortecer(this.vaga.y, v.y, 16, dt);
+    }
+    this.vaga.desenhar(s, this.tempo, dt, this.movimento);
+
+    // Caixas.
+    this.estado.caixas.forEach((p, i) => {
+      const cx = this.caixas[i]!;
+      if (p < 0) {
+        cx.queda = Math.min(1, cx.queda + dt * 4);
+        cx.g.scale.set(1 - cx.queda * 0.75);
+        cx.g.alpha = 1 - cx.queda;
+        return;
+      }
+      cx.queda = 0;
+      cx.g.scale.set(1);
+      cx.g.alpha = 1;
+      const c = this.centro(p);
+      cx.g.x = amortecer(cx.g.x, c.x, 24, dt);
+      cx.g.y = amortecer(cx.g.y, c.y, 24, dt);
+      if (this.terreno[p] === '#') desenharGuardada(cx.g, s);
+      else desenharCaixa(cx.g, s, this.valor[p]! > 0.5);
+    });
+
+    this.lampioes.forEach((l) => desenharLampiao(l.g, s, this.movimento ? this.tempo : 0));
+
+    // Morte: a tinta engole Nina. Vitória: ela desce pela escada.
+    if (this.morte) {
+      this.morte = Math.min(1, this.morte + dt * 2.2);
+      this.nina.alpha = 1 - this.morte;
+      this.nina.scale.set(1 - this.morte * 0.5);
+      if (this.morte < 0.2) this.soltar(this.nina.x, this.nina.y, 6, 0x0b0710, 2.4);
+    }
+    if (this.vitoria) {
+      this.vitoria = Math.min(1, this.vitoria + dt * 1.8);
+      this.nina.scale.set(1 - this.vitoria * 0.55);
+      this.nina.alpha = 1 - Math.max(0, this.vitoria - 0.45) / 0.55;
+    }
+
+    this.poeira();
+    for (let i = this.particulas.length - 1; i >= 0; i--) {
+      const p = this.particulas[i]!;
+      p.vida -= dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.g.position.set(p.x, p.y);
+      p.g.alpha = Math.min(1, (p.vida / p.dura) * 2, (p.dura - p.vida) * 4 + 0.3) * 0.8;
+      if (p.vida <= 0) {
+        p.g.destroy();
+        this.particulas.splice(i, 1);
+      }
+    }
+
+    // Câmera: leve paralaxe e tremor.
+    this.tremor = Math.max(0, this.tremor - dt);
+    const trem = this.movimento && this.tremor > 0 ? Math.sin(this.tempo * 70) * this.tremor * 14 : 0;
+    this.empurrao.x = amortecer(this.empurrao.x, 0, 16, dt);
+    this.empurrao.y = amortecer(this.empurrao.y, 0, 16, dt);
+    this.sala.position.set(this.origem.x + trem + this.empurrao.x, this.origem.y + this.empurrao.y);
+    if (this.movimento) {
+      const px = (this.nina.x / (this.fase.w * s) - 0.5) * -1;
+      const py = (this.nina.y / (this.fase.h * s) - 0.5) * -1;
+      this.fundo.children.forEach((f, i) => {
+        if (i > 0) f.position.set(-20 + px * i * 6, -20 + py * i * 6);
+      });
+    }
+
+    const fonte = this.vaga.position;
+    this.veu.atualizar(this.tempo, this.movimento, fonte.x / (this.fase.w * s), fonte.y / (this.fase.h * s));
+  }
+}

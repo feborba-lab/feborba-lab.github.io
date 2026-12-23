@@ -1,0 +1,43 @@
+import type { Texto } from '../core/types.ts';
+
+export type Idioma = 'pt' | 'en';
+
+const TEXTOS = {
+  jogar: { pt: 'Descer', en: 'Descend' },
+  continuar: { pt: 'Continuar', en: 'Continue' },
+  andares: { pt: 'Andares', en: 'Floors' },
+  andar: { pt: 'Andar', en: 'Floor' },
+  opcoes: { pt: 'Opções', en: 'Options' },
+  voltar: { pt: 'Voltar', en: 'Back' },
+  pausa: { pt: 'Pausa', en: 'Pause' },
+  desfazer: { pt: 'Desfazer', en: 'Undo' },
+  reiniciar: { pt: 'Reiniciar', en: 'Restart' },
+  dica: { pt: 'Dica', en: 'Hint' },
+  outraDica: { pt: 'Mais uma dica', en: 'Another hint' },
+  fechar: { pt: 'Fechar', en: 'Close' },
+  som: { pt: 'Som', en: 'Sound' },
+  vibracao: { pt: 'Vibração', en: 'Vibration' },
+  movimento: { pt: 'Reduzir movimento', en: 'Reduce motion' },
+  idioma: { pt: 'Idioma: português', en: 'Language: English' },
+  sim: { pt: 'ligado', en: 'on' },
+  nao: { pt: 'desligado', en: 'off' },
+  fimAmostra: { pt: 'A descida continua em breve.', en: 'The descent goes on soon.' },
+  fimAmostraSub: { pt: 'Você chegou ao fim da amostra: 10 de 100 andares.', en: 'You reached the end of the sample: 10 of 100 floors.' },
+  fechado: { pt: 'ainda fechado', en: 'still closed' },
+  sala: { pt: 'Sala. Deslize para andar, toque para mandar a Vaga, segure para esperar.', en: 'Room. Swipe to walk, tap to send Vaga, hold to wait.' },
+} satisfies Record<string, Texto>;
+
+export type Chave = keyof typeof TEXTOS;
+
+let idioma: Idioma = 'pt';
+export function definirIdioma(i: Idioma): void {
+  idioma = i;
+  document.documentElement.lang = i === 'pt' ? 'pt-BR' : 'en';
+}
+export const t = (k: Chave): string => TEXTOS[k][idioma];
+export const tx = (x: Texto): string => x[idioma];
+
+/** Uma frase por ato, no primeiro andar dele. */
+export const HISTORIA: Record<number, Texto> = {
+  1: { pt: 'Na vila de Nina, faz anos que ninguém vê a noite.', en: "In Nina's village, no one has seen night in years." },
+};
