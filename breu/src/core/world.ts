@@ -9,6 +9,7 @@ export const DIRS: readonly (readonly [number, number])[] = [
 ];
 
 export const RAIO_VAGA = 2;
+export const RAIO_LANTERNA = 1;
 
 export function vizinho(fase: Fase, p: number, d: number): number {
   const [dx, dy] = DIRS[d]!;
@@ -41,9 +42,11 @@ export function quietoEm(e: Estado, p: number): number {
   return e.quietos.findIndex((q) => q.pos === p);
 }
 
-/** Caixa, Quieto, Olho ou mariposa na célula. */
+/** Qualquer coisa que ocupa a célula. */
 export function objetoEm(e: Estado, p: number): boolean {
-  return caixaEm(e, p) >= 0 || quietoEm(e, p) >= 0 || e.olhos.includes(p) || e.mariposas.includes(p);
+  return (
+    caixaEm(e, p) >= 0 || quietoEm(e, p) >= 0 || e.olhos.includes(p) || e.mariposas.includes(p) || e.lanternas.includes(p) || e.espelhos.includes(p)
+  );
 }
 
 /** Algo que a luz e o voo de Vaga não atravessam, dada a versão `t` da célula. */
@@ -88,7 +91,30 @@ export function calcularLuz(fase: Fase, e: Estado, r: Regras = {}): boolean[] {
   // Mariposa pousada na Vaga abafa a luz.
   if (e.vaga < 0 || !e.mariposas.includes(e.vaga)) acender(posVaga(e), RAIO_VAGA);
   for (const l of fase.json.lampioes ?? []) acender(l.em[1] * fase.w + l.em[0], l.raio);
+  for (const p of e.lanternas) if (p >= 0) acender(p, RAIO_LANTERNA);
+  if (!r.semFacho) for (const f of fase.json.fachos ?? []) for (const p of facho(fase, e, f.em[1] * fase.w + f.em[0], f.d, r)) lit[p] = true;
   return lit;
+}
+
+/** Células que o facho percorre; a última é o que o barrou (ele também fica aceso). */
+export function facho(fase: Fase, e: Estado, origem: number, direcao: number, r: Regras = {}): number[] {
+  const caminho = [origem];
+  let p = origem;
+  let d = direcao;
+  for (let i = 0; i < 40; i++) {
+    p = vizinho(fase, p, d);
+    if (p < 0) break;
+    caminho.push(p);
+    const m = e.espelhos.indexOf(p);
+    if (m >= 0) {
+      // "/" troca cima↔direita e baixo↔esquerda; "\" troca cima↔esquerda e baixo↔direita.
+      d = (fase.json.espelhos![m]!.tipo === '/' ? [1, 0, 3, 2] : [3, 2, 1, 0])[d]!;
+      continue;
+    }
+    const t = versao(fase, e, p, true, r);
+    if (t === '#' || portaFechada(e, t) || objetoEm(e, p)) break;
+  }
+  return caminho;
 }
 
 /** Terreno real de todas as células, com a luz atual. */

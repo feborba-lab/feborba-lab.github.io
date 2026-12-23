@@ -1,49 +1,49 @@
 {
  "id": 5,
  "nome": {
-  "pt": "O número",
-  "en": "The number"
+  "pt": "Teimosa",
+  "en": "Stubborn"
  },
  "ideia": {
-  "pt": "Não há nada na sala para tapar o buraco, mas há um número solto no canto da tela.",
-  "en": "Nothing in the room fills the hole, but a number hangs loose on screen."
+  "pt": "A caixa que não dá para empurrar cai sozinha quando você tira o chão de baixo dela.",
+  "en": "The box you cannot push falls once you take the floor from under it."
  },
  "principal": [
-  "numero"
+  "vaga"
  ],
  "luz": [
-  "#>#",
-  "#_#",
-  "#.#",
-  "#.#"
+  "##>##",
+  "##.##",
+  "#..._"
  ],
  "breu": [
-  "#>#",
-  "#_#",
-  "#.#",
-  "#.#"
+  "##>##",
+  "##_##",
+  "#..._"
  ],
  "nina": [
   1,
-  3
+  2
  ],
  "vaga": "junto",
- "numero": [
-  1,
-  2
+ "caixas": [
+  [
+   2,
+   1
+  ]
  ],
  "dicas": [
   {
-   "pt": "Nem tudo que ajuda está dentro da sala.",
-   "en": "Not all help is inside the room."
+   "pt": "Empurrar não adianta. Olhe o contorno embaixo da caixa.",
+   "en": "Pushing will not work. Look under the box."
   },
   {
-   "pt": "Olhe o canto da tela.",
-   "en": "Look at the corner of the screen."
+   "pt": "No escuro, ali não há chão.",
+   "en": "In the dark there is no floor there."
   },
   {
-   "pt": "Toque no número do andar.",
-   "en": "Tap the floor number."
+   "pt": "Mande Vaga para o vão da direita.",
+   "en": "Send Vaga over the gap on the right."
   }
  ]
 }

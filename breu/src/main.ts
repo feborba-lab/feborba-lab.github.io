@@ -7,7 +7,7 @@ import { Jogo } from './ui/app.ts';
 
 const cena = new Cena();
 // Estilo pedido por `?estilo=bordado` ou `#bordado`.
-const pedido = (new URLSearchParams(location.search).get('estilo') ?? location.hash.slice(1)) as keyof typeof ESTILOS;
+const pedido = (new URLSearchParams(location.search).get('estilo') ?? (location.hash.slice(1) || 'tinta2')) as keyof typeof ESTILOS;
 if (pedido in ESTILOS) cena.estilo = ESTILOS[pedido];
 await cena.iniciar(document.getElementById('palco')!);
 const som = new Som();

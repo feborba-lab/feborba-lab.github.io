@@ -48,7 +48,6 @@ test('joga as fases em sequência, do título ao fim da amostra', async ({ page 
       if (a.t === 'andar') await arrastar(page, a.d);
       else if (a.t === 'vaga') await tocar(page, a.p);
       else if (a.t === 'chamar') await tocar(page, await page.evaluate(() => window.breu.jogo.estado.nina));
-      else if (a.t === 'numero') await page.locator('#numero').tap({ force: true });
       else {
         await page.mouse.down();
         await page.waitForTimeout(500);
@@ -62,16 +61,16 @@ test('joga as fases em sequência, do título ao fim da amostra', async ({ page 
   expect(erros).toEqual([]);
 });
 
-test('morrer volta um turno; desfazer, reiniciar, dica, pausa e andares funcionam', async ({ page }) => {
+test('desfazer, reiniciar, dica, pausa e andares funcionam', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Andares' }).tap();
-  await page.getByRole('button', { name: 'Andar 5', exact: true }).tap();
+  await page.getByRole('button', { name: 'Andar 4', exact: true }).tap();
   await arrastar(page, 0);
   await expect.poll(() => turno(page)).toBe(1);
   await page.getByRole('button', { name: 'Desfazer' }).tap();
   await expect.poll(() => turno(page)).toBe(0);
   await arrastar(page, 0);
-  await arrastar(page, 0);
+  await expect.poll(() => turno(page)).toBe(1);
   await page.getByRole('button', { name: 'Reiniciar' }).tap();
   await expect.poll(() => turno(page)).toBe(0);
 
@@ -88,6 +87,17 @@ test('morrer volta um turno; desfazer, reiniciar, dica, pausa e andares funciona
   await expect(page.getByRole('heading', { name: 'Options' })).toBeVisible();
   await page.reload();
   await expect(page.getByRole('button', { name: 'Floors' })).toBeVisible();
+});
+
+test('morrer recomeça a sala', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Andares' }).tap();
+  await page.getByRole('button', { name: 'Andar 4', exact: true }).tap();
+  await arrastar(page, 0);
+  await expect.poll(() => turno(page)).toBe(1);
+  await arrastar(page, 0);
+  await expect.poll(() => page.evaluate(() => window.breu.jogo.estado.status)).toBe('morreu');
+  await expect.poll(() => page.evaluate(() => `${window.breu.jogo.estado.status}:${window.breu.jogo.estado.turno}`)).toBe('jogando:0');
 });
 
 test('os alvos de toque têm pelo menos 44 px', async ({ page }) => {

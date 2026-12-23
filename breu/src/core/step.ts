@@ -27,7 +27,9 @@ function clonar(e: Estado): Estado {
     olhos: e.olhos.slice(),
     mariposas: e.mariposas.slice(),
     quebrado: e.quebrado.slice(),
-    numeroUsado: e.numeroUsado,
+    lanternas: e.lanternas.slice(),
+    espelhos: e.espelhos.slice(),
+    alavancas: e.alavancas.slice(),
     cheioLuz: e.cheioLuz.slice(),
     cheioBreu: e.cheioBreu.slice(),
     portas: { ...e.portas },
@@ -71,20 +73,13 @@ function quebrar(e: Estado, p: number, ev: Evento[]): void {
   ev.push({ t: 'quebrou', em: p });
 }
 
+function ocupado(fase: Fase, e: Estado, p: number): boolean {
+  return objetoEm(e, p) || (fase.json.alavancas ?? []).some((l) => l.em[1] * fase.w + l.em[0] === p);
+}
+
 /** Ação do jogador. Devolve false se for inválida (não gasta turno). */
 function agir(fase: Fase, e: Estado, a: Acao, r: Regras, ev: Evento[]): boolean {
   if (a.t === 'esperar') return true;
-  if (a.t === 'numero') {
-    const n = fase.json.numero;
-    if (!n || e.numeroUsado || r.semNumero) return false;
-    const p = n[1] * fase.w + n[0];
-    const t = mundo(fase, e, r).terreno[p]!;
-    if (t === '#' || p === e.nina || objetoEm(e, p) || (e.vaga >= 0 && e.vaga === p)) return false;
-    e.numeroUsado = true;
-    e.caixas.push(p);
-    ev.push({ t: 'numero', em: p });
-    return true;
-  }
   if (a.t === 'chamar' || a.t === 'vaga') {
     const destino = a.t === 'chamar' ? e.nina : a.p;
     if (a.t === 'chamar' && e.vaga < 0) return false;
@@ -98,17 +93,28 @@ function agir(fase: Fase, e: Estado, a: Acao, r: Regras, ev: Evento[]): boolean 
   const { terreno } = mundo(fase, e, r);
   const t = terreno[alvo]!;
   if (t === '#' || t === '_' || portaFechada(e, t)) return false;
+  const alavanca = (fase.json.alavancas ?? []).findIndex((l) => l.em[1] * fase.w + l.em[0] === alvo);
+  if (alavanca >= 0) {
+    if (r.semAlavanca) return false;
+    e.alavancas[alavanca] = !e.alavancas[alavanca];
+    ev.push({ t: 'alavanca', em: alvo });
+    return true;
+  }
   const c = caixaEm(e, alvo);
   const q = quietoEm(e, alvo);
-  if (c >= 0 || q >= 0) {
+  const lanterna = e.lanternas.indexOf(alvo);
+  const espelho = e.espelhos.indexOf(alvo);
+  if (c >= 0 || q >= 0 || lanterna >= 0 || espelho >= 0) {
     if (r.semEmpurrar || (q >= 0 && !e.quietos[q]!.estatua)) return false;
     const dest = vizinho(fase, alvo, a.d);
     if (dest < 0) return false;
     const td = terreno[dest]!;
     if (td === '#' || td === '>' || portaFechada(e, td)) return false;
-    if (objetoEm(e, dest) || (e.vaga >= 0 && e.vaga === dest)) return false;
+    if (ocupado(fase, e, dest) || (e.vaga >= 0 && e.vaga === dest)) return false;
     if (c >= 0) e.caixas[c] = dest;
-    else e.quietos[q]!.pos = dest;
+    else if (q >= 0) e.quietos[q]!.pos = dest;
+    else if (lanterna >= 0) e.lanternas[lanterna] = dest;
+    else e.espelhos[espelho] = dest;
     ev.push({ t: 'empurrou' });
   } else if (objetoEm(e, alvo)) return false;
   if (terreno[e.nina] === 'r') quebrar(e, e.nina, ev);
@@ -151,6 +157,14 @@ function assentar(fase: Fase, e: Estado, r: Regras, ev: Evento[]): { lit: boolea
         caiu = true;
       }
     }
+    for (const lista of [e.lanternas, e.espelhos]) {
+      for (let i = 0; i < lista.length && !caiu; i++) {
+        if (derrubar(lista[i]!)) {
+          lista[i] = -1;
+          caiu = true;
+        }
+      }
+    }
     if (!caiu) return m;
   }
 }
@@ -188,7 +202,7 @@ function andarQuietos(fase: Fase, e: Estado, r: Regras, m: { lit: boolean[]; ter
     for (const d of dirs) {
       if (d < 0) continue;
       const p = vizinho(fase, q.pos, d);
-      if (p < 0 || m.lit[p] || objetoEm(e, p)) continue;
+      if (p < 0 || m.lit[p] || ocupado(fase, e, p)) continue;
       const t = m.terreno[p]!;
       if (t === '#' || t === '_' || t === '>' || portaFechada(e, t)) continue;
       q.pos = p;
@@ -212,7 +226,7 @@ function voarMariposas(fase: Fase, e: Estado, terreno: Terreno[]): void {
     if (de === alvo) return;
     for (const d of rumo(fase, de, alvo)) {
       const p = vizinho(fase, de, d);
-      if (p < 0 || p === e.nina || objetoEm(e, p)) continue;
+      if (p < 0 || p === e.nina || ocupado(fase, e, p)) continue;
       const t = terreno[p]!;
       if (t === '#' || portaFechada(e, t)) continue;
       e.mariposas[i] = p;
@@ -230,13 +244,14 @@ export function olhar(fase: Fase, e: Estado, m: { lit: boolean[]; terreno: Terre
   });
 }
 
-function atualizarPlacas(e: Estado, terreno: Terreno[], r: Regras, ev: Evento[]): boolean {
+function atualizarPlacas(fase: Fase, e: Estado, terreno: Terreno[], r: Regras, ev: Evento[]): boolean {
   let mudou = false;
   for (const letra of ['a', 'b'] as const) {
     const porta = letra.toUpperCase() as Terreno;
-    const pesa = (p: number): boolean => p === e.nina || caixaEm(e, p) >= 0 || quietoEm(e, p) >= 0;
+    const pesa = (p: number): boolean => p === e.nina || objetoEm(e, p);
+    const ligada = (fase.json.alavancas ?? []).some((l, i) => l.porta === letra && e.alavancas[i]);
     const placas = terreno.flatMap((t, p) => (t === letra ? [p] : []));
-    let aberta = !r.semPlaca && placas.length > 0 && placas.every(pesa);
+    let aberta = ligada || (!r.semPlaca && placas.length > 0 && placas.every(pesa));
     // A porta não fecha em cima de quem está no vão.
     if (!aberta && e.portas[letra] && terreno.some((t, p) => t === porta && pesa(p))) aberta = true;
     if (aberta !== e.portas[letra]) {
@@ -282,7 +297,7 @@ export function passo(fase: Fase, anterior: Estado, acao: Acao, r: Regras = {}):
     m = assentar(fase, e, r, ev); // quietos que andaram mudam as sombras
     petrificar(e, m, ev);
   }
-  if (atualizarPlacas(e, m.terreno, r, ev)) {
+  if (atualizarPlacas(fase, e, m.terreno, r, ev)) {
     m = assentar(fase, e, r, ev);
     petrificar(e, m, ev);
   }
@@ -295,7 +310,7 @@ export function estadoInicial(fase: Fase, r: Regras = {}): Estado {
   const ev: Evento[] = [];
   let m = assentar(fase, e, r, ev);
   for (const q of e.quietos) q.estatua = q.pos >= 0 && m.lit[q.pos]!;
-  if (atualizarPlacas(e, m.terreno, r, ev)) m = assentar(fase, e, r, ev);
+  if (atualizarPlacas(fase, e, m.terreno, r, ev)) m = assentar(fase, e, r, ev);
   julgar(fase, e, m, ev);
   return e;
 }
@@ -309,7 +324,6 @@ export function acoes(fase: Fase, e: Estado, r: Regras = {}): Acao[] {
     { t: 'andar', d: 3 },
   ];
   if (e.quietos.length || e.mariposas.length) l.push({ t: 'esperar' });
-  if (fase.json.numero && !e.numeroUsado && !r.semNumero) l.push({ t: 'numero' });
   if (!r.semVaga) {
     if (e.vaga >= 0) l.push({ t: 'chamar' });
     const de = posVaga(e);

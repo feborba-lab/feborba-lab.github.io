@@ -34,9 +34,6 @@ export class Jogo {
     $('reiniciar').addEventListener('click', () => this.reiniciar());
     $('dica').addEventListener('click', () => this.abrirDica());
     $('pausa').addEventListener('click', () => this.telaPausa());
-    $('numero').addEventListener('click', () => {
-      if (this.fase.json.numero) this.agir({ t: 'numero' });
-    });
     this.abrir(this.salvo.atual, false);
     this.telaTitulo();
   }
@@ -80,10 +77,6 @@ export class Jogo {
 
   private atualizarCabecalho(): void {
     $('numero').textContent = String(this.fase.json.id);
-    // Onde o número é uma peça da sala, ele balança de leve; depois de cair, some do canto.
-    const usado = this.estado.numeroUsado;
-    $('numero').classList.toggle('solto', !!this.fase.json.numero && !usado);
-    $('numero').classList.toggle('caido', usado);
     $('nome').textContent = tx(this.fase.json.nome);
     $<HTMLButtonElement>('desfazer').disabled = this.historico.length === 0;
     $<HTMLButtonElement>('reiniciar').disabled = this.historico.length === 0;
@@ -108,7 +101,8 @@ export class Jogo {
       if (e.t === 'andou') this.som.passo(superficie);
       else if (e.t === 'empurrou') this.som.empurrar();
       else if (e.t === 'voou') this.som.voar(Math.abs((e.para % this.fase.w) - (e.de % this.fase.w)) + Math.abs(Math.floor(e.para / this.fase.w) - Math.floor(e.de / this.fase.w)));
-      else if (e.t === 'caiu' || e.t === 'quebrou' || e.t === 'numero') this.som.cair();
+      else if (e.t === 'caiu' || e.t === 'quebrou') this.som.cair();
+      else if (e.t === 'alavanca') this.som.porta(true);
       else if (e.t === 'porta') this.som.porta(e.aberta);
       else if (e.t === 'morreu') this.morrer();
       else if (e.t === 'venceu') this.vencer();
@@ -123,14 +117,16 @@ export class Jogo {
     return lit[this.estado.nina] ? 'madeira' : 'pedra';
   }
 
-  /** Morte curta: a tinta engole, e o turno volta sozinho. */
+  /** A sala mostra quem matou e recomeça. O desfazer ainda devolve o turno anterior. */
   private morrer(): void {
     this.travado = true;
     this.som.morrer();
     this.espera = window.setTimeout(() => {
       this.travado = false;
-      this.desfazer();
-    }, 750);
+      this.estado = estadoInicial(this.fase);
+      this.cena.montar(this.fase, this.estado);
+      this.atualizarCabecalho();
+    }, this.salvo.menosMovimento ? 900 : 1500);
   }
 
   private vencer(): void {

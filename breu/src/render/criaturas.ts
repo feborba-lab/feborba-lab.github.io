@@ -85,3 +85,75 @@ export function desenharOlhar(g: Graphics, s: number, x0: number, y0: number, x1
   }
   g.stroke({ width: s * 0.05, color: 0xff5a5f, alpha: 0.75 });
 }
+
+/** Lampião solto: caixote baixo com a chama em cima, para não confundir com o da parede. */
+export function desenharLanterna(g: Graphics, s: number, tempo: number): void {
+  const c = 1 + Math.sin(tempo * 7) * 0.08;
+  g.clear()
+    .ellipse(0, s * 0.36, s * 0.3, s * 0.08)
+    .fill({ color: 0x000000, alpha: 0.4 })
+    .roundRect(-s * 0.26, s * 0.16, s * 0.52, s * 0.18, s * 0.05)
+    .fill(0x3a2416)
+    .roundRect(-s * 0.2, -s * 0.24, s * 0.4, s * 0.4, s * 0.1)
+    .fill({ color: 0xffd98a, alpha: 0.95 })
+    .stroke({ width: s * 0.05, color: 0x3a2416 })
+    .ellipse(0, -s * 0.02, s * 0.07 * c, s * 0.12 * c)
+    .fill(0xff8a2a)
+    .moveTo(-s * 0.14, -s * 0.24)
+    .quadraticCurveTo(0, -s * 0.46, s * 0.14, -s * 0.24)
+    .stroke({ width: s * 0.045, color: 0x3a2416 });
+}
+
+/** Espelho em pé, na diagonal. */
+export function desenharEspelho(g: Graphics, s: number, tipo: '/' | '\\'): void {
+  const k = tipo === '/' ? 1 : -1;
+  g.clear()
+    .ellipse(0, s * 0.36, s * 0.32, s * 0.08)
+    .fill({ color: 0x000000, alpha: 0.4 })
+    .moveTo(-s * 0.32, s * 0.32 * k)
+    .lineTo(s * 0.32, -s * 0.32 * k)
+    .stroke({ width: s * 0.2, color: 0x6b4a22, cap: 'round' })
+    .moveTo(-s * 0.3, s * 0.3 * k)
+    .lineTo(s * 0.3, -s * 0.3 * k)
+    .stroke({ width: s * 0.1, color: 0xdcefff, cap: 'round' })
+    .moveTo(-s * 0.12, s * 0.06 * k)
+    .lineTo(s * 0.04, -s * 0.1 * k)
+    .stroke({ width: s * 0.035, color: 0xffffff, cap: 'round' });
+}
+
+/** Alavanca: a haste tomba para o outro lado quando ligada. */
+export function desenharAlavanca(g: Graphics, s: number, ligada: boolean): void {
+  const x = ligada ? s * 0.24 : -s * 0.24;
+  g.clear()
+    .ellipse(0, s * 0.36, s * 0.32, s * 0.08)
+    .fill({ color: 0x000000, alpha: 0.4 })
+    .roundRect(-s * 0.3, s * 0.12, s * 0.6, s * 0.22, s * 0.08)
+    .fill(0x554a5c)
+    .stroke({ width: s * 0.04, color: 0x17121c })
+    .moveTo(0, s * 0.2)
+    .lineTo(x, -s * 0.24)
+    .stroke({ width: s * 0.09, color: 0xc7a15a, cap: 'round' })
+    .circle(x, -s * 0.26, s * 0.11)
+    .fill(ligada ? 0x7fe6a0 : 0xe0685a)
+    .stroke({ width: s * 0.035, color: 0x17121c });
+}
+
+/** Farol preso na rocha, com a boca virada para onde o facho sai. */
+export function desenharFarol(g: Graphics, s: number, d: number): void {
+  const [dx, dy] = [[0, -1], [1, 0], [0, 1], [-1, 0]][d]!;
+  g.clear()
+    .circle(0, 0, s * 0.3)
+    .fill(0x2b1c12)
+    .stroke({ width: s * 0.05, color: 0xc7a15a })
+    .circle(dx! * s * 0.14, dy! * s * 0.14, s * 0.14)
+    .fill(0xfff1c4);
+}
+
+/** Aviso de morte: anéis pulsando sobre o culpado. */
+export function desenharCulpado(g: Graphics, s: number, t: number): void {
+  for (let i = 0; i < 2; i++) {
+    const k = (t * 1.6 + i * 0.5) % 1;
+    g.circle(0, 0, s * (0.35 + k * 0.5)).stroke({ width: s * 0.07 * (1 - k), color: 0xff5a5f, alpha: 1 - k });
+  }
+  g.circle(0, 0, s * 0.46).stroke({ width: s * 0.04, color: 0xfff1e0, alpha: 0.9 });
+}

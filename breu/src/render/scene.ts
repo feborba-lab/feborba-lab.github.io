@@ -1,11 +1,12 @@
 /** A sala na tela: camadas, véu, personagens, partículas e animações. */
-import { Application, Container, type Filter, Graphics, Sprite, Texture, TilingSprite, Text } from 'pixi.js';
+import { Application, Container, type Filter, Graphics, Sprite, Texture, TilingSprite } from 'pixi.js';
 import type { Estado, Evento, Fase, Terreno } from '../core/types.ts';
-import { mundo, posVaga, versao, opaco, vizinho } from '../core/world.ts';
+import { mundo, posVaga, versao, opaco, vizinho, facho, objetoEm } from '../core/world.ts';
+import { olhar } from '../core/step.ts';
 import { brilho, desenharGuardada, desenharLampiao, Nina, Vaga } from './actors.ts';
 import { contornoOutra, pintarCamada } from './paint.ts';
 import { amortecer, canvas, sorteio } from './util.ts';
-import { desenharMariposa, desenharOlhar, desenharOlho, desenharQuieto } from './criaturas.ts';
+import { desenharAlavanca, desenharCulpado, desenharEspelho, desenharFarol, desenharLanterna, desenharMariposa, desenharOlhar, desenharOlho, desenharQuieto } from './criaturas.ts';
 import type { Estilo } from './estilos/base.ts';
 import { tinta } from './estilos/tinta.ts';
 import { Veu } from './veil.ts';
@@ -56,7 +57,11 @@ export class Cena {
   private olhos: Graphics[] = [];
   private mariposas: Graphics[] = [];
   private olhar!: Graphics;
-  private rotulo: Text | null = null;
+  private lanternas: Graphics[] = [];
+  private espelhos: Graphics[] = [];
+  private alavancas: Graphics[] = [];
+  private feixes!: Graphics;
+  private culpado: { g: Graphics; t: number } | null = null;
   private lampioes: { g: Graphics; halo: Sprite }[] = [];
   private particulas: Particula[] = [];
 
@@ -238,8 +243,6 @@ export class Cena {
       this.sala.addChild(halo, g);
       return { g, halo };
     });
-    this.rotulo?.destroy();
-    this.rotulo = null;
     this.caixas = estado.caixas.map(() => this.novaCaixa());
     this.olhar = new Graphics();
     this.sala.addChild(this.olhar);
@@ -253,6 +256,14 @@ export class Cena {
     this.quietos = estado.quietos.map((q) => criar(q.pos));
     this.olhos = estado.olhos.map(criar);
     this.mariposas = estado.mariposas.map(criar);
+    this.lanternas = estado.lanternas.map(criar);
+    this.espelhos = estado.espelhos.map(criar);
+    const em = (p: [number, number]): number => p[1] * fase.w + p[0];
+    this.alavancas = (fase.json.alavancas ?? []).map((l) => criar(em(l.em)));
+    this.feixes = new Graphics();
+    this.sala.addChild(this.feixes);
+    for (const f of fase.json.fachos ?? []) desenharFarol(criar(em(f.em)), this.s, f.d);
+    this.culpado = null;
     this.nina.cores = this.estilo.nina;
     this.sala.addChild(this.nina, this.vaga);
     // Mariposa pousa por cima da Vaga: dá para ver quem abafou a luz.
@@ -287,18 +298,6 @@ export class Cena {
     return { g, luz: true, queda: 0 };
   }
 
-  /** O número do andar, agora bloco dentro da sala. */
-  private rotular(caixa: Graphics, s: number): void {
-    if (!this.rotulo) {
-      this.rotulo = new Text({ text: String(this.fase.json.id), style: { fontFamily: 'Georgia, serif', fontSize: s * 0.52, fill: 0xffe2ae, stroke: { color: 0x14080c, width: s * 0.09 } } });
-      this.rotulo.anchor.set(0.5);
-      this.sala.addChild(this.rotulo);
-    }
-    this.rotulo.position.copyFrom(caixa.position);
-    this.rotulo.scale.copyFrom(caixa.scale);
-    this.rotulo.alpha = caixa.alpha;
-  }
-
   private criaturas(dt: number): void {
     const s = this.s;
     const e = this.estado;
@@ -319,6 +318,30 @@ export class Cena {
       const g = this.mariposas[i]!;
       if (mover(g, p)) desenharMariposa(g, s, tempo);
     });
+    e.lanternas.forEach((p, i) => {
+      const g = this.lanternas[i]!;
+      if (mover(g, p)) desenharLanterna(g, s, tempo);
+    });
+    e.espelhos.forEach((p, i) => {
+      const g = this.espelhos[i]!;
+      if (mover(g, p)) desenharEspelho(g, s, this.fase.json.espelhos![i]!.tipo);
+    });
+    this.alavancas.forEach((g, i) => desenharAlavanca(g, s, e.alavancas[i]!));
+    this.feixes.clear();
+    for (const f of this.fase.json.fachos ?? []) {
+      const caminho = facho(this.fase, e, f.em[1] * this.fase.w + f.em[0], f.d);
+      caminho.forEach((p, k) => {
+        const c = this.centro(p);
+        if (k) this.feixes.lineTo(c.x, c.y);
+        else this.feixes.moveTo(c.x, c.y);
+      });
+      this.feixes.stroke({ width: s * 0.2, color: 0xffe9b0, alpha: 0.28, cap: 'round' });
+    }
+    if (this.culpado) {
+      this.culpado.t += dt;
+      this.culpado.g.clear();
+      desenharCulpado(this.culpado.g, s, this.culpado.t);
+    }
     this.olhar.clear();
     const passo = [-this.fase.w, 1, this.fase.w, -1];
     e.olhos.forEach((o, i) => {
@@ -351,7 +374,7 @@ export class Cena {
     this.lit = m.lit;
     this.terreno = m.terreno;
     const s = this.s;
-    const apertadas = this.terreno.map((_, p) => p === this.estado.nina || this.estado.caixas.includes(p));
+    const apertadas = this.terreno.map((_, p) => p === this.estado.nina || objetoEm(this.estado, p));
     if (repintar) {
       pintarCamada(this.estilo, this.camadaLuz[1], this.fase, this.estado, s, true, apertadas);
       pintarCamada(this.estilo, this.camadaBreu[1], this.fase, this.estado, s, false, apertadas);
@@ -400,11 +423,23 @@ export class Cena {
         this.tremor = 0.14;
       } else if (e.t === 'morreu') {
         this.morte = 0.001;
+        this.apontar(e.causa);
       } else if (e.t === 'venceu') {
         this.vitoria = 0.001;
         this.vaga.emocao = 1;
       }
     }
+  }
+
+  /** Mostra quem matou: o Olho que viu, o Quieto, ou o chão que sumiu. */
+  private apontar(causa: string): void {
+    const i = causa === 'olho' ? olhar(this.fase, this.estado, { lit: this.lit, terreno: this.terreno }) : -1;
+    const p = i >= 0 ? this.estado.olhos[i]! : this.estado.nina;
+    const g = new Graphics();
+    const c = this.centro(p);
+    g.position.set(c.x, c.y);
+    this.sala.addChild(g);
+    this.culpado = { g, t: 0 };
   }
 
   emocionar(): void {
@@ -526,21 +561,13 @@ export class Cena {
     this.criaturas(dt);
 
     // Caixas.
-    while (this.caixas.length < this.estado.caixas.length) {
-      const nova = this.novaCaixa();
-      const c = this.centro(this.estado.caixas[this.caixas.length]!);
-      // O número cai do alto da tela.
-      nova.g.position.set(c.x, -this.origem.y);
-      this.caixas.push(nova);
-    }
     this.estado.caixas.forEach((p, i) => {
       const cx = this.caixas[i]!;
       if (p < 0) {
         cx.queda = Math.min(1, cx.queda + dt * 4);
         cx.g.scale.set(1 - cx.queda * 0.75);
         cx.g.alpha = 1 - cx.queda;
-        if (this.fase.json.numero && i === (this.fase.json.caixas?.length ?? 0)) this.rotular(cx.g, s);
-        return;
+          return;
       }
       cx.queda = 0;
       cx.g.scale.set(1);
@@ -550,7 +577,6 @@ export class Cena {
       cx.g.y = amortecer(cx.g.y, c.y, 24, dt);
       if (this.terreno[p] === '#') desenharGuardada(cx.g, s);
       else this.estilo.caixa(cx.g, s, this.valor[p]! > 0.5);
-      if (this.fase.json.numero && i === (this.fase.json.caixas?.length ?? 0)) this.rotular(cx.g, s);
     });
 
     this.lampioes.forEach((l) => desenharLampiao(l.g, s, this.movimento ? this.tempo : 0));

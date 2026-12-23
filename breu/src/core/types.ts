@@ -8,7 +8,7 @@ export interface Texto {
   en: string;
 }
 
-export type Mecanica = 'vaga' | 'duplas' | 'caixa' | 'placa' | 'sombra' | 'quieto' | 'numero';
+export type Mecanica = 'vaga' | 'duplas' | 'caixa' | 'placa' | 'sombra' | 'quieto' | 'alavanca' | 'facho';
 
 export interface FaseJSON {
   id: number;
@@ -27,8 +27,14 @@ export interface FaseJSON {
   olhos?: Ponto[];
   /** Voa um passo por turno atrás da Vaga; é opaca e, pousada nela, apaga a luz. */
   mariposas?: Ponto[];
-  /** Célula onde o número do andar, tocado, cai e vira bloco. */
-  numero?: Ponto;
+  /** Lampiões soltos: empurráveis, iluminam um passo ao redor. */
+  lanternas?: Ponto[];
+  /** Espelhos empurráveis que dobram o facho em 90°. */
+  espelhos?: { em: Ponto; tipo: '/' | '\\' }[];
+  /** Faróis presos na rocha que lançam um facho reto numa direção. */
+  fachos?: { em: Ponto; d: Direcao }[];
+  /** Esbarrar liga ou desliga; ligada, abre a porta da letra. */
+  alavancas?: { em: Ponto; porta: 'a' | 'b' }[];
   lampioes?: { em: Ponto; raio: number }[];
   dicas: [Texto, Texto, Texto];
 }
@@ -60,7 +66,9 @@ export interface Estado {
   mariposas: number[];
   /** Chão rachado que já desabou. */
   quebrado: number[];
-  numeroUsado: boolean;
+  lanternas: number[]; // -1 = caiu no vazio
+  espelhos: number[];
+  alavancas: boolean[];
   /** Vazios preenchidos, um bit por célula, separado por versão. */
   cheioLuz: number[];
   cheioBreu: number[];
@@ -75,8 +83,7 @@ export type Acao =
   | { t: 'andar'; d: Direcao }
   | { t: 'vaga'; p: number }
   | { t: 'chamar' }
-  | { t: 'esperar' }
-  | { t: 'numero' };
+  | { t: 'esperar' };
 
 /** Regras desligadas pelo solucionador para detectar atalhos. */
 export interface Regras {
@@ -86,7 +93,8 @@ export interface Regras {
   semPlaca?: boolean;
   semSombra?: boolean;
   semQuieto?: boolean;
-  semNumero?: boolean;
+  semAlavanca?: boolean;
+  semFacho?: boolean;
 }
 
 export type Evento =
@@ -97,6 +105,6 @@ export type Evento =
   | { t: 'porta'; aberta: boolean }
   | { t: 'acordou'; em: number }
   | { t: 'morreu'; causa: 'parede' | 'vazio' | 'quieto' | 'olho' }
-  | { t: 'numero'; em: number }
+  | { t: 'alavanca'; em: number }
   | { t: 'quebrou'; em: number }
   | { t: 'venceu' };

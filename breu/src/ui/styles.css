@@ -50,8 +50,3 @@ svg { display: block; }
 .parado #frase.viva { animation-duration: 8s; }
 .parado #cortina { transition: none; }
 #visual { position: absolute; z-index: 5; left: 50%; transform: translateX(-50%); top: calc(env(safe-area-inset-top) + 56px); min-height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid #f2c07888; background: #14131fdd; color: #f6e6c8; font: inherit; white-space: nowrap; }
-#numero { display: inline-block; min-width: 44px; }
-#numero.solto { pointer-events: auto; animation: solto 3.2s ease-in-out infinite; transform-origin: 30% 100%; }
-#numero.caido { opacity: 0.1; }
-@keyframes solto { 0%, 82%, 100% { transform: rotate(0); } 86% { transform: rotate(-9deg); } 90% { transform: rotate(7deg); } 94% { transform: rotate(-4deg); } }
-body.parado #numero.solto { animation: none; }

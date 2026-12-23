@@ -56,12 +56,12 @@ if __name__ == '__main__':
            ('No escuro ele dorme.', 'It sleeps in the dark.'),
            ('Mande Vaga para o alto, longe do Olho, e suba.', 'Send Vaga up, away from the Eye, and walk.')), olhos=[[0, 2]])
 
-    fase(5, T('O número', 'The number'),
-         T('Não há nada na sala para tapar o buraco, mas há um número solto no canto da tela.', 'Nothing in the room fills the hole, but a number hangs loose on screen.'),
-         ['numero'], ['#>#', '#_#', '#.#', '#.#'], [1, 3],
-         D(('Nem tudo que ajuda está dentro da sala.', 'Not all help is inside the room.'),
-           ('Olhe o canto da tela.', 'Look at the corner of the screen.'),
-           ('Toque no número do andar.', 'Tap the floor number.')), numero=[1, 2])
+    fase(5, T('Teimosa', 'Stubborn'),
+         T('A caixa que não dá para empurrar cai sozinha quando você tira o chão de baixo dela.', 'The box you cannot push falls once you take the floor from under it.'),
+         ['vaga'], ['##>##', '##L##', '#..._'], [1, 2],
+         D(('Empurrar não adianta. Olhe o contorno embaixo da caixa.', 'Pushing will not work. Look under the box.'),
+           ('No escuro, ali não há chão.', 'In the dark there is no floor there.'),
+           ('Mande Vaga para o vão da direita.', 'Send Vaga over the gap on the right.')), caixas=[[2, 1]])
 
     fase(6, T('Asas', 'Wings'),
          T('A mariposa barra a escada, mas vai para onde a luz for.', 'The moth bars the stairs, but goes where the light goes.'),
