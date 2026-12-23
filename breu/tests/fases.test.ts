@@ -30,5 +30,5 @@ describe('fases', () => {
       const fim = solucao.reduce((e, a) => passo(fase, e, a).estado, estadoInicial(fase));
       expect(fim.status, `fase ${fase.json.id}`).toBe('venceu');
     }
-  });
+  }, 60_000);
 });

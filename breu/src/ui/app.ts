@@ -106,7 +106,10 @@ export class Jogo {
     botao.querySelector('path')!.setAttribute('d', ICONES[poder]);
     botao.setAttribute('aria-label', t('poder'));
     botao.setAttribute('aria-pressed', String(this.armado));
-    botao.classList.toggle('armado', this.armado);
+    // Pavio e sombra são liga-desliga: o botão fica aceso enquanto valem.
+    const ligado = (poder === 'pavio' && this.estado.pavio) || (poder === 'sombra' && this.estado.sombra);
+    botao.classList.toggle('armado', this.armado || ligado);
+    botao.setAttribute('aria-pressed', String(this.armado || ligado));
     // Apagado quando não há o que o poder faça agora.
     botao.disabled = !acoes(this.fase, this.estado).some((a) => a.t === 'poder' && passo(this.fase, this.estado, a).estado !== this.estado);
   }

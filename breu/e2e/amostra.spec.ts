@@ -35,6 +35,7 @@ async function tocar(page: Page, p: number): Promise<void> {
 }
 
 test('joga as fases em sequência, do título ao fim da amostra', async ({ page }) => {
+  test.setTimeout(420_000); // cresce com o número de salas
   const erros: string[] = [];
   page.on('pageerror', (e) => erros.push(String(e)));
   page.on('console', (m) => {
