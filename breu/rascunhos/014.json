@@ -1,0 +1,48 @@
+{
+ "id": 14,
+ "nome": {
+  "pt": "Linha reta",
+  "en": "Straight line"
+ },
+ "ideia": {
+  "pt": "Vaga só voa em linha: é preciso uma escala.",
+  "en": "She only flies straight: make a stop."
+ },
+ "principal": [
+  "vaga"
+ ],
+ "luz": [
+  "#>###",
+  "#._.#",
+  "#.#_#",
+  "#.#.#"
+ ],
+ "breu": [
+  "#>###",
+  "#__.#",
+  "#_#_#",
+  "#.#.#"
+ ],
+ "nina": [
+  1,
+  3
+ ],
+ "vaga": [
+  3,
+  3
+ ],
+ "dicas": [
+  {
+   "pt": "rascunho",
+   "en": "rascunho"
+  },
+  {
+   "pt": "rascunho",
+   "en": "rascunho"
+  },
+  {
+   "pt": "rascunho",
+   "en": "rascunho"
+  }
+ ]
+}

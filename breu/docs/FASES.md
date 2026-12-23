@@ -1,23 +1,23 @@
 # BREU — As 100 fases
 
 Gerado na etapa 1. Dificuldade de 1 a 5 é previsão; o relatório do solucionador manda. **R** = respiro (isenta do teste de atalho).
-Nomes e ideias podem mudar se o solucionador mostrar que a sala não funciona; toda mudança é registrada aqui.
+As linhas 1 a 10 são as salas que existem hoje (`python3 scripts/tabela.py`). Da 11 em diante são planos: podem mudar quando a sala for construída.
 
 
 ## Ato 1 — A Descida (1–20): casa do faroleiro e porões
 
 | Fase | Nome | Ideia | Mecânica | Dif. |
 |---:|---|---|---|:--:|
-| 1 | Soleira | Chamar a luz presa no lampião e descer a escada juntas. | andar, chamar | 1 |
-| 2 | Vá na frente | A ponte que falta só existe onde Vaga está. | vaga | 1 |
-| 3 | O que o escuro guarda | Para atravessar, mande Vaga embora: a ponte é do breu. | duplas | 1 |
-| 4 | Parede de dia | Uma parede que só existe iluminada some quando Vaga se afasta. | duplas | 1 |
-| 5 | Meio a meio | A travessia alterna: um trecho pede luz, o seguinte pede escuro. | duplas, vaga | 2 |
-| 6 | A caixa | Empurrar a caixa no vão cria o chão que nenhuma luz cria. | caixa | 1 |
-| 7 | Duas metades | A caixa preenche só a versão em que caiu; é preciso escolher qual. | caixa, duplas | 2 |
-| 8 | Claraboia | Sala bonita em que o caminho desenhado só aparece quando Vaga sai de perto. | duplas | R |
-| 9 | Peso | A placa abre a porta enquanto algo pesa: Nina sai, a caixa fica. | placa, caixa | 2 |
-| 10 | Sombra da caixa | A caixa não serve de peso, mas de anteparo: sua sombra mantém a ponte. | caixa, sombra | 3 |
+| 1 | Soleira | A luz presa lá no fundo é o único chão do caminho: chame-a. | andar, chamar | 1 |
+| 2 | Vá na frente | Vaga passa por onde Nina não passa, e leva o chão consigo. | vaga | 1 |
+| 3 | O que o escuro guarda | Você vai achar que falta uma ponte; ela está lá, mas só quando Vaga não olha. | duplas | 1 |
+| 4 | Parede de dia | A parede só existe enquanto é vista: recue a luz e ela nunca esteve ali. | duplas | 1 |
+| 5 | Meio a meio | Uma ponte pede luz, a outra pede escuro, e Vaga precisa ir e voltar. | duplas, vaga | 2 |
+| 6 | Teimosa | A caixa que não dá para empurrar cai sozinha quando você tira o chão de baixo dela. | caixa | 1 |
+| 7 | Duas metades | Leve a luz para chegar à caixa, mas mande-a de volta antes de empurrar: a caixa só enche o mundo em que cai. | caixa, duplas | 2 |
+| 8 | Claraboia | Quando a luz vai embora, o caminho inteiro se desenha. | duplas | R |
+| 9 | O peso já estava lá | A sua própria luz mantém a porta fechada: atrás da parede já há um peso sobre a placa. | placa, caixa | 2 |
+| 10 | Sombra da caixa | A caixa não serve de ponte nem de peso: serve de sombra. | caixa, sombra | 3 |
 | 11 | Onze | O desenho do chão é o número do andar, e um dos dois riscos é ponte de breu. | duplas | 2 |
 | 12 | O retrato | Vaga para diante do quadro; o caminho passa por onde ela hesita. | vaga | 1 |
 | 13 | Guardado na parede | Fazer a parede surgir sobre a caixa, levá-la de dia e soltá-la depois. | caixa, duplas | 3 |

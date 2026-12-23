@@ -1,0 +1,50 @@
+{
+ "id": 13,
+ "nome": {
+  "pt": "Guardado na parede",
+  "en": "Kept in the wall"
+ },
+ "ideia": {
+  "pt": "A caixa presa na parede só se move quando ninguém a vê.",
+  "en": "The walled box moves only unseen."
+ },
+ "principal": [
+  "vaga",
+  "caixa"
+ ],
+ "luz": [
+  "#######",
+  "#..#_>#",
+  "#._####"
+ ],
+ "breu": [
+  "#######",
+  "#..._>#",
+  "#._####"
+ ],
+ "nina": [
+  1,
+  1
+ ],
+ "vaga": "junto",
+ "caixas": [
+  [
+   3,
+   1
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "rascunho",
+   "en": "rascunho"
+  },
+  {
+   "pt": "rascunho",
+   "en": "rascunho"
+  },
+  {
+   "pt": "rascunho",
+   "en": "rascunho"
+  }
+ ]
+}

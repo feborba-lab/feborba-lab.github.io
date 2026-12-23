@@ -1,0 +1,48 @@
+{
+ "id": 11,
+ "nome": {
+  "pt": "Onze",
+  "en": "Eleven"
+ },
+ "ideia": {
+  "pt": "Dois riscos no chão: o inteiro está quebrado, o que some é o que serve.",
+  "en": "Two strokes: the whole one is broken."
+ },
+ "principal": [
+  "vaga",
+  "duplas"
+ ],
+ "luz": [
+  "##>##",
+  "#...#",
+  "#_#.#",
+  "#_#_#",
+  "#...#"
+ ],
+ "breu": [
+  "##>##",
+  "#._.#",
+  "#.#.#",
+  "#.#_#",
+  "#...#"
+ ],
+ "nina": [
+  2,
+  4
+ ],
+ "vaga": "junto",
+ "dicas": [
+  {
+   "pt": "rascunho",
+   "en": "rascunho"
+  },
+  {
+   "pt": "rascunho",
+   "en": "rascunho"
+  },
+  {
+   "pt": "rascunho",
+   "en": "rascunho"
+  }
+ ]
+}

@@ -4,7 +4,7 @@ import { lerFase } from '../src/core/level.ts';
 import { escrever, sobras, verificar } from '../src/solver/solve.ts';
 
 for (const n of process.argv.slice(2)) {
-  const fase = lerFase(JSON.parse(readFileSync(new URL(`../src/levels/${n.padStart(3, '0')}.json`, import.meta.url), 'utf8')));
+  const fase = lerFase(JSON.parse(readFileSync(new URL(n.startsWith('r') ? `../rascunhos/${n.slice(1).padStart(3, '0')}.json` : `../src/levels/${n.padStart(3, '0')}.json`, import.meta.url), 'utf8')));
   const v = verificar(fase, true);
   const s = v.principal.solucao;
   console.log(`== ${n} ${fase.json.nome.pt}: ${v.ok ? 'ok' : 'ERRO'} | ${s?.length ?? '-'} passos | ${v.principal.explorados} estados, ${v.principal.becos} becos`);
