@@ -37,3 +37,6 @@ Só `breu/`; push só em `claude/busy-noether-s1atqo`; sem PR; nada publicado fo
 ## Estado em 23/12, 06h30 UTC (1ª sessão da noite)
 Feitos: 1, 2, 4, 5, 9. Parciais: 3 (espelho/farol sem sala), 6 (sem sala), 7 (cera sem sala), 10 (sons e duas cenas; faltam pistas no cenário), 11 (críticos passaram; falta testar a 20 nova e medir desempenho; BOM_DIA escrito).
 Próximas retomadas, em ordem: crítico na 20 nova; rascunhos do Ato 2 (espelho/farol, espinhos, chão rachado, cera, sombra, fio, giz) em `rascunhos/`; trocar as salas 2 e 7; pistas de história no cenário; desempenho.
+
+## Retomada 1 (23/12, 10h30 UTC)
+Salas 21–24 no jogo (cera, eco, fio, chão rachado), página atualizada com VITE_ATE=24; crítico jogando. Falta: espelho/farol, espinhos, sombra e giz (buscas em `scripts/projetos/r-*.ts` não acharam variação válida: redesenhar as salas), trocar a 2 e a 7, desempenho.

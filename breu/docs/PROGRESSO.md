@@ -6,7 +6,7 @@
 - [x] 1. Planejamento
 - [x] 2. Núcleo, testes, solucionador
 - [ ] 3. Amostra vertical — visual refinado em andamento, esperando o dono
-- [ ] 4. Produção — Ato 1 completo (20); Ato 2 só em rascunho · [ ] 5. História · [ ] 6. Polimento · [ ] 7. Entrega
+- [ ] 4. Produção — Ato 1 completo (20); Ato 2 começado (21–24) · [ ] 5. História · [ ] 6. Polimento · [ ] 7. Entrega
 
 ## Modo de trabalho pedido pelo dono
 - Criação na conversa principal. Subagentes só para pesquisa e crítica.
@@ -17,7 +17,7 @@
 ## Ferramentas
 - `node scripts/testar.ts 3 r11` — solução, atalhos e sobras.
 - `python3 scripts/fases-ato1.py`, `scripts/fases-ato1b.py` (11–20), `node scripts/ajustar.ts scripts/projetos/pNN.ts` (testa posições), `scripts/rascunhos.py`, `scripts/tabela.py`.
-- `VITE_ATE=20 node scripts/single-file.mjs && node scripts/conferir-pagina.mjs 20` — página de teste.
+- `VITE_ATE=24 node scripts/single-file.mjs && node scripts/conferir-pagina.mjs 24` — página de teste.
 - Página privada: https://claude.ai/artifact/PXqx3JyKJLpVSAfehD4NJF
 
 ## Anotações de ambiente (versões vistas no npm em 23/12/2026)
