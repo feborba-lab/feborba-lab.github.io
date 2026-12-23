@@ -211,6 +211,8 @@ function caixa(g: Graphics, s: number, luz: boolean): void {
     .stroke({ width: s * 0.05, color: clara });
 }
 
+export { saida as saidaTinta };
+
 export const tinta: Estilo = {
   id: 'tinta',
   nome: 'A · Tinta',

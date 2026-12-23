@@ -13,6 +13,9 @@
 | As salas novas são escritas em `scripts/fases-ato1.py`, que gera os JSON | desenho legível numa grade só | editar os JSON direto e apagar o script |
 | Fase 6 nova: a caixa cai quando o chão escurece | a antiga não tinha descoberta | voltar no git |
 | Página de teste mostra só os andares conferidos (`VITE_ATE`) | não testar sala quebrada | gerar sem a variável |
+| Fase 2 fica fácil (o crítico achou repetida) | as 3 primeiras ensinam, como você escolheu; numa sala só de ponte de luz, "chamar e andar" sempre resolve | redesenhar ou cortar a 2 |
+| Três visuais da fase 1: A refinado, Bordado (pano costurado pela mãe) e Vitral | o Bordado combina com o clima delicado e triste; o Vitral é o oposto | estilos antigos continuam no código |
+| Vaga 35% maior em todos os estilos | o crítico de arte achou pequena | `render/actors.ts` |
 | Solucionador aponta peças sem função (aviso, não reprova) | enxugar salas | — |
 
 ## Deixadas para o dono

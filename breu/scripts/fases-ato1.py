@@ -36,19 +36,6 @@ fase(1, T('Soleira', 'Threshold'),
       T('Chame Vaga e suba até a escada.', 'Call Vaga and walk up to the stairs.')],
      vaga=[2, 1])
 
-fase(2, T('Vá na frente', 'Go ahead'),
-     T('Vaga passa por onde Nina não passa, e leva o chão consigo.', 'Vaga goes where Nina cannot, and takes the floor with her.'),
-     ['vaga'], ['#>###',
-                '#._##',
-                '#L_##',
-                '#L_##',
-                '#L_##',
-                '#.###'], [1, 5],
-     [T('Toque numa casa na mesma linha ou coluna de Vaga. Ela voa sobre o vão.', 'Tap a tile in line with Vaga. She flies over the gap.'),
-      T('Traga a luz para perto de Nina, pelo poço ao lado.', 'Bring the light down the shaft, close to Nina.'),
-      T('Mande Vaga descer, suba até ficar ao lado dela e chame.', 'Send Vaga down, step up beside her and call.')],
-     vaga=[2, 1])
-
 fase(3, T('O que o escuro guarda', 'What the dark keeps'),
      T('Você vai achar que falta uma ponte; ela está lá, mas só quando Vaga não olha.', 'A bridge seems missing; it is there, only when Vaga is not looking.'),
      ['vaga'], ['##>##',

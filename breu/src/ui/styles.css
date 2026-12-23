@@ -49,3 +49,4 @@ svg { display: block; }
 .ato1 { background: #17202a; } .ato2 { background: #101e18; } .ato3 { background: #141730; } .ato4 { background: #141416; } .ato5 { background: #1d170c; }
 .parado #frase.viva { animation-duration: 8s; }
 .parado #cortina { transition: none; }
+#visual { position: absolute; z-index: 5; left: 50%; transform: translateX(-50%); top: calc(env(safe-area-inset-top) + 56px); min-height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid #f2c07888; background: #14131fdd; color: #f6e6c8; font: inherit; white-space: nowrap; }

@@ -37,7 +37,7 @@ export function granulado(c: Ctx, rnd: Rnd, x: number, y: number, s: number, cor
 export type Cor3 = [number, number, number];
 
 export interface Estilo {
-  id: 'tinta' | 'papel' | 'nanquim';
+  id: 'tinta' | 'papel' | 'nanquim' | 'tinta2' | 'bordado' | 'vitral';
   nome: string;
   fundo: number;
   /** Três planos de cenário, do mais distante ao mais próximo. */

@@ -124,6 +124,12 @@ export class Cena {
     return { x: this.origem.x + c.x, y: this.origem.y + c.y };
   }
 
+  trocarEstilo(estilo: Estilo): void {
+    this.estilo = estilo;
+    this.pintarFundo();
+    this.montar(this.fase, this.estado);
+  }
+
   private pintarFundo(): void {
     for (const f of this.fundo.removeChildren()) {
       // O brilho é compartilhado; só as texturas pintadas para este fundo são descartadas.

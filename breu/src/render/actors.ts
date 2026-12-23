@@ -138,13 +138,13 @@ export class Vaga extends Container {
       ant = p;
       g.circle(p.x - this.x, p.y - this.y, s * (0.075 - i * 0.012) * pulsa).fill({ color: 0xffdf9a, alpha: 0.6 - i * 0.1 });
     });
-    g.circle(0, flutua, s * 0.135 * pulsa).fill(0xfff1c4).stroke({ width: s * 0.022, color: 0xb5651d, alpha: 0.9 });
+    g.circle(0, flutua, s * 0.185 * pulsa).fill(0xfff1c4).stroke({ width: s * 0.022, color: 0xb5651d, alpha: 0.9 });
     // Duas antenas e olhos miúdos.
     for (const lado of [-1, 1])
       g.moveTo(lado * s * 0.05, flutua - s * 0.11)
         .quadraticCurveTo(lado * s * 0.11, flutua - s * 0.24, lado * s * (0.15 + this.emocao * 0.05), flutua - s * 0.2)
         .stroke({ width: s * 0.018, color: 0xfff1c4, cap: 'round' });
-    g.circle(-s * 0.04, flutua, s * 0.018).circle(s * 0.04, flutua, s * 0.018).fill(0x5a2c12);
+    g.circle(-s * 0.055, flutua, s * 0.025).circle(s * 0.055, flutua, s * 0.025).fill(0x5a2c12);
   }
 }
 

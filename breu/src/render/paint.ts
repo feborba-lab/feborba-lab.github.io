@@ -80,6 +80,11 @@ function rasgar(c: Ctx, fase: Fase, s: number): void {
       const p = y * fase.w + x;
       // Só a rocha maciça é roída; chão, escada e paredes da luz ficam inteiros.
       if (fora(x, y) || fase.luz[p] !== '#' || fase.breu[p] !== '#') continue;
+      // A mordida nunca passa da própria rocha: não come a escada nem o chão vizinho.
+      c.save();
+      c.beginPath();
+      c.rect(x * s, y * s, s, s);
+      c.clip();
       for (const [dx, dy] of [[0, -1], [1, 0], [0, 1], [-1, 0]] as const) {
         if (!fora(x + dx, y + dy)) continue;
         for (let i = 0; i < 5; i++) {
@@ -90,6 +95,7 @@ function rasgar(c: Ctx, fase: Fase, s: number): void {
           c.fill();
         }
       }
+      c.restore();
     }
   c.restore();
 }
