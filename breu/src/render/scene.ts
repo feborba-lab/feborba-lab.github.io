@@ -2,7 +2,7 @@
 import { Application, Container, type Filter, Graphics, Sprite, Texture, TilingSprite } from 'pixi.js';
 import type { Estado, Evento, Fase, Terreno } from '../core/types.ts';
 import { mundo, posVaga, versao, opaco, vizinho, facho, objetoEm } from '../core/world.ts';
-import { olhar } from '../core/step.ts';
+import { olhar, passo as jogar } from '../core/step.ts';
 import { brilho, desenharGuardada, desenharLampiao, Nina, Vaga } from './actors.ts';
 import { contornoOutra, pintarCamada } from './paint.ts';
 import { amortecer, canvas, sorteio } from './util.ts';
@@ -21,6 +21,39 @@ interface Particula {
   vy: number;
   vida: number;
   dura: number;
+}
+
+/** O caminho mais curto de cada laje ou alavanca até a porta dela. */
+function tracarSulcos(fase: Fase): { porta: 'a' | 'b'; casas: number[] }[] {
+  const solido = (p: number): boolean => fase.luz[p] === '#' && fase.breu[p] === '#';
+  const r: { porta: 'a' | 'b'; casas: number[] }[] = [];
+  for (const porta of ['a', 'b'] as const) {
+    const portas = fase.luz.flatMap((t, p) => (t === porta.toUpperCase() || fase.breu[p] === porta.toUpperCase() ? [p] : []));
+    if (!portas.length) continue;
+    const fontes = fase.luz.flatMap((t, p) => (t === porta || fase.breu[p] === porta ? [p] : []));
+    for (const l of fase.json.alavancas ?? []) if (l.porta === porta) fontes.push(l.em[1] * fase.w + l.em[0]);
+    for (const fonte of fontes) {
+      const veio = new Map<number, number>([[fonte, -1]]);
+      const fila = [fonte];
+      for (let k = 0; k < fila.length; k++) {
+        const p = fila[k]!;
+        if (portas.includes(p)) {
+          const casas: number[] = [];
+          for (let q = p; q >= 0; q = veio.get(q)!) casas.unshift(q);
+          r.push({ porta, casas });
+          break;
+        }
+        for (let d = 0; d < 4; d++) {
+          const q = vizinho(fase, p, d);
+          if (q >= 0 && !veio.has(q) && !solido(q)) {
+            veio.set(q, p);
+            fila.push(q);
+          }
+        }
+      }
+    }
+  }
+  return r;
 }
 
 export interface Guias {
@@ -64,6 +97,11 @@ export class Cena {
   private mariposas: Graphics[] = [];
   private olhar!: Graphics;
   private guia!: Graphics;
+  private sulco!: Graphics;
+  /** Casas de cada risco, da laje (ou alavanca) até a porta. */
+  private sulcos: { porta: 'a' | 'b'; casas: number[] }[] = [];
+  /** Para onde cada criatura iria se o turno passasse agora. */
+  private intencoes: { de: number; para: number }[] = [];
   /** Quem o dedo está mexendo e para onde pode ir: marcado no chão. */
   private guias: Guias = { quem: 'nina', passos: [], voos: [] };
   private lanternas: Graphics[] = [];
@@ -243,6 +281,9 @@ export class Cena {
     contorno.width = W;
     contorno.height = H;
     this.sala.addChild(this.veu, contorno);
+    this.sulco = new Graphics();
+    this.sala.addChild(this.sulco);
+    this.sulcos = tracarSulcos(fase);
 
     this.lampioes = (fase.json.lampioes ?? []).map((l) => {
       const halo = new Sprite(this.texBrilho);
@@ -389,7 +430,9 @@ export class Cena {
       desenharCulpado(this.culpado.g, s, this.culpado.t);
     }
     this.nina.medo = this.emPerigo();
+    this.desenharSulcos();
     this.desenharGuias();
+    this.nina.apoio = this.encostado();
     this.olhar.clear();
     const passo = [-this.fase.w, 1, this.fase.w, -1];
     // O boi preparado mostra por onde vai passar.
@@ -412,7 +455,7 @@ export class Cena {
       const n = this.centro(e.nina);
       const d = Math.hypot(n.x - g.x, n.y - g.y) || 1;
       desenharOlho(g, s, tempo, aberto, (n.x - g.x) / d, (n.y - g.y) / d);
-      if (!aberto) return;
+      // Fechado, mostra de leve por onde veria se houvesse luz ali.
       // Quatro direções, até o primeiro obstáculo.
       for (let d = 0; d < 4; d++) {
         let p = o;
@@ -421,7 +464,7 @@ export class Cena {
           if (q < 0 || q !== p + passo[d]! || opaco(e, q, this.terreno[q]!)) break;
           p = q;
         }
-        if (p !== o) desenharOlhar(this.olhar, s, g.x, g.y, this.centro(p).x, this.centro(p).y);
+        if (p !== o) desenharOlhar(this.olhar, s, g.x, g.y, this.centro(p).x, this.centro(p).y, aberto ? 0.75 : 0.25);
       }
     });
   }
@@ -449,6 +492,18 @@ export class Cena {
     const m = mundo(this.fase, this.estado);
     this.lit = m.lit;
     this.terreno = m.terreno;
+    this.intencoes = [];
+    if (this.estado.status === 'jogando' && (this.estado.quietos.length || this.estado.mariposas.length)) {
+      const depois = jogar(this.fase, this.estado, { t: 'esperar' }).estado;
+      this.estado.quietos.forEach((q, i) => {
+        const para = depois.quietos[i]!.pos;
+        if (q.pos >= 0 && para >= 0 && para !== q.pos) this.intencoes.push({ de: q.pos, para });
+      });
+      this.estado.mariposas.forEach((de, i) => {
+        const para = depois.mariposas[i]!;
+        if (de >= 0 && para >= 0 && para !== de) this.intencoes.push({ de, para });
+      });
+    }
     const s = this.s;
     const apertadas = this.terreno.map((_, p) => p === this.estado.nina || objetoEm(this.estado, p));
     if (repintar) {
@@ -532,11 +587,58 @@ export class Cena {
     this.guias = g;
   }
 
+  /** O risco no chão que liga a laje à porta; acende quando a porta abre. */
+  private desenharSulcos(): void {
+    const g = this.sulco.clear();
+    const s = this.s;
+    for (const { porta, casas } of this.sulcos) {
+      const aberta = this.estado.portas[porta];
+      const pontos = casas.map((p) => this.centro(p));
+      for (let i = 1; i < pontos.length; i++) {
+        const a = pontos[i - 1]!;
+        const b = pontos[i]!;
+        for (let k = 0; k < 4; k++) {
+          // Começa fora da laje e para antes da porta.
+          if ((i === 1 && k < 2) || (i === pontos.length - 1 && k > 1)) continue;
+          const t = (k + 0.5) / 4;
+          const brilho = aberta && this.movimento ? 0.75 + 0.25 * Math.sin(this.tempo * 6 - (i * 4 + k) * 0.7) : 1;
+          g.circle(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, s * 0.052).fill({ color: 0x14100c, alpha: 0.75 });
+          g.circle(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, s * 0.028).fill({ color: aberta ? 0x9dffd0 : 0xcaa77a, alpha: brilho });
+        }
+      }
+    }
+  }
+
+  /** Direção de algo empurrável ao lado de Nina, para ela pôr as mãos. */
+  private encostado(): { x: number; y: number } | null {
+    const e = this.estado;
+    if (e.status !== 'jogando') return null;
+    for (let d = 0; d < 4; d++) {
+      const p = vizinho(this.fase, e.nina, d);
+      if (p >= 0 && this.terreno[p] !== '#' && (e.caixas.includes(p) || e.quietos.some((q) => q.pos === p && q.estatua))) {
+        return { x: [0, 1, 0, -1][d]!, y: [-1, 0, 1, 0][d]! };
+      }
+    }
+    return null;
+  }
+
   private desenharGuias(): void {
     const g = this.guia.clear();
     if (this.estado.status !== 'jogando') return;
     const s = this.s;
     const pulsa = this.movimento ? 0.5 + 0.5 * Math.sin(this.tempo * 3.2) : 0.5;
+    // Intenção: uma ponta de seta mostra o próximo passo de cada criatura.
+    for (const { de, para } of this.intencoes) {
+      const a = this.centro(de);
+      const b = this.centro(para);
+      const dx = Math.sign(b.x - a.x);
+      const dy = Math.sign(b.y - a.y);
+      const x = a.x + dx * s * (0.42 + pulsa * 0.06);
+      const y = a.y + dy * s * (0.42 + pulsa * 0.06);
+      g.poly([x + dx * s * 0.12, y + dy * s * 0.12, x - dy * s * 0.12, y + dx * s * 0.12, x + dy * s * 0.12, y - dx * s * 0.12])
+        .fill({ color: 0xff5a5f, alpha: 0.95 })
+        .stroke({ width: s * 0.03, color: 0x1a1020 });
+    }
     if (this.guias.quem === 'nina') {
       // Setas nas casas vizinhas: é para lá que um deslize (ou um toque) leva.
       for (const { p, d } of this.guias.passos) {
@@ -583,6 +685,11 @@ export class Cena {
   /** Toque sem efeito: a sala treme de leve na direção pedida. */
   recusar(dx: number, dy: number): void {
     this.empurrao = { x: dx * 5, y: dy * 5 };
+  }
+
+  /** A Vaga balança a cabeça: ali não dá. */
+  negarVaga(): void {
+    this.vaga.nao = 0.5;
   }
 
   marcar(p: number, ok: boolean): void {

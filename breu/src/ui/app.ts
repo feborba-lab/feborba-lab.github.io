@@ -310,7 +310,10 @@ export class Jogo {
       if (p === nina && !separada) return this.escolher('nina');
       const ok = this.agir(p === nina || emVaga ? { t: 'chamar' } : { t: 'vaga', p });
       this.cena.marcar(p, ok);
-      if (!ok) return this.som.negar();
+      if (!ok) {
+        this.cena.negarVaga();
+        return this.som.negar();
+      }
       return this.escolher('nina');
     }
     if (emVaga) return this.escolher('vaga');

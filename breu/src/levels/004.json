@@ -1,12 +1,12 @@
 {
  "id": 4,
  "nome": {
-  "pt": "Não olhe",
-  "en": "Do not look"
+  "pt": "Teimosa",
+  "en": "Stubborn"
  },
  "ideia": {
-  "pt": "O Olho só enxerga o que você ilumina: atravesse a linha dele no escuro.",
-  "en": "The Eye only sees what you light: cross its line in the dark."
+  "pt": "A caixa que não dá para empurrar cai sozinha quando você tira o chão de baixo dela.",
+  "en": "The box you cannot push falls once you take the floor from under it."
  },
  "principal": [
   "vaga"
@@ -14,40 +14,36 @@
  "luz": [
   "##>##",
   "##.##",
-  ".....",
-  "##.##",
-  "##.##"
+  "#..._"
  ],
  "breu": [
   "##>##",
-  "##.##",
-  ".....",
-  "##.##",
-  "##.##"
+  "##_##",
+  "#..._"
  ],
  "nina": [
-  2,
-  4
+  1,
+  2
  ],
  "vaga": "junto",
- "olhos": [
+ "caixas": [
   [
-   0,
-   2
+   2,
+   1
   ]
  ],
  "dicas": [
   {
-   "pt": "Quando ele abre?",
-   "en": "When does it open?"
+   "pt": "Empurrar não adianta. Olhe o contorno embaixo da caixa.",
+   "en": "Pushing will not work. Look under the box."
   },
   {
-   "pt": "No escuro ele dorme.",
-   "en": "It sleeps in the dark."
+   "pt": "No escuro, ali não há chão.",
+   "en": "In the dark there is no floor there."
   },
   {
-   "pt": "Mande Vaga para o alto, longe do Olho, e suba.",
-   "en": "Send Vaga up, away from the Eye, and walk."
+   "pt": "Mande Vaga para o vão da direita.",
+   "en": "Send Vaga over the gap on the right."
   }
  ]
 }

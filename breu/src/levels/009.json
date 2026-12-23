@@ -1,56 +1,51 @@
 {
  "id": 9,
  "nome": {
-  "pt": "O peso já estava lá",
-  "en": "The weight was already there"
+  "pt": "Asas",
+  "en": "Wings"
  },
  "ideia": {
-  "pt": "A sua própria luz mantém a porta fechada: atrás da parede já há um peso sobre a placa.",
-  "en": "Your own light keeps the door shut: behind the wall a weight already sits on the plate."
+  "pt": "A mariposa barra a escada, mas vai para onde a luz for.",
+  "en": "The moth bars the stairs, but goes where the light goes."
  },
  "principal": [
-  "placa",
   "vaga"
  ],
  "luz": [
   "##>##",
-  "##A##",
-  "##.##",
-  "##.##",
+  "##...",
   "##.##",
   "##.##"
  ],
  "breu": [
   "##>##",
-  "##A##",
-  "##.##",
-  "#a.##",
+  "##...",
   "##.##",
   "##.##"
  ],
  "nina": [
   2,
-  4
+  3
  ],
  "vaga": "junto",
- "caixas": [
+ "mariposas": [
   [
-   1,
-   3
+   2,
+   1
   ]
  ],
  "dicas": [
   {
-   "pt": "Há uma caixa dentro daquela parede.",
-   "en": "There is a box inside that wall."
+   "pt": "Ela gosta de alguma coisa.",
+   "en": "It likes something."
   },
   {
-   "pt": "A parede só existe iluminada. O que há embaixo dela no escuro?",
-   "en": "The wall only exists when lit. What lies under it in the dark?"
+   "pt": "Leve a luz para o lado, e ela vai atrás.",
+   "en": "Move the light aside and it follows."
   },
   {
-   "pt": "Mande Vaga para baixo, longe da parede, e passe pela porta.",
-   "en": "Send Vaga down, away from the wall, and go through the door."
+   "pt": "Suba um passo e mande Vaga para onde a mariposa possa ir.",
+   "en": "Step up and send Vaga where the moth can go."
   }
  ]
 }

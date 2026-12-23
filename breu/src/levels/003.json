@@ -1,49 +1,55 @@
 {
  "id": 3,
  "nome": {
-  "pt": "O que o escuro guarda",
-  "en": "What the dark keeps"
+  "pt": "Olhos no corredor",
+  "en": "Eyes in the hall"
  },
  "ideia": {
-  "pt": "Você vai achar que falta uma ponte; ela está lá, mas só quando Vaga não olha.",
-  "en": "A bridge seems missing; it is there, only when Vaga is not looking."
+  "pt": "O vulto que assusta no escuro vira pedra na luz; e a pedra tapa o buraco.",
+  "en": "The shape that scares in the dark turns to stone in light, and stone fills the hole."
  },
  "principal": [
-  "vaga"
+  "caixa"
  ],
  "luz": [
   "##>##",
-  "#...#",
   "##_##",
-  "##_##",
-  "#...#",
-  "#...#"
+  "##.##",
+  "##.##",
+  "##.##",
+  "##.##"
  ],
  "breu": [
   "##>##",
-  "#...#",
+  "##_##",
   "##.##",
   "##.##",
-  "#...#",
-  "#...#"
+  "##.##",
+  "##.##"
  ],
  "nina": [
   2,
-  4
+  5
  ],
  "vaga": "junto",
+ "quietos": [
+  [
+   2,
+   2
+  ]
+ ],
  "dicas": [
   {
-   "pt": "O contorno fraco no vão mostra o que existe no escuro.",
-   "en": "The faint outline shows what exists in the dark."
+   "pt": "Chegue perto. A luz muda o que ele é.",
+   "en": "Get closer. Light changes what it is."
   },
   {
-   "pt": "Enquanto Vaga está com você, o vão fica aceso.",
-   "en": "While Vaga is with you, the gap stays lit."
+   "pt": "Pedra se empurra.",
+   "en": "Stone can be pushed."
   },
   {
-   "pt": "Mande Vaga para um canto de baixo e atravesse sem ela.",
-   "en": "Send Vaga to a lower corner and cross without her."
+   "pt": "Suba empurrando a pedra até o buraco.",
+   "en": "Walk up, pushing the stone into the hole."
   }
  ]
 }

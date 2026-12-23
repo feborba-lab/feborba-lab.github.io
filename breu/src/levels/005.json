@@ -1,49 +1,55 @@
 {
  "id": 5,
  "nome": {
-  "pt": "Teimosa",
-  "en": "Stubborn"
+  "pt": "O que a laje ouve",
+  "en": "What the slab hears"
  },
  "ideia": {
-  "pt": "A caixa que não dá para empurrar cai sozinha quando você tira o chão de baixo dela.",
-  "en": "The box you cannot push falls once you take the floor from under it."
+  "pt": "A laje abre a porta só enquanto houver peso nela: o seu passa, o da caixa fica.",
+  "en": "The slab opens only while weighed: your weight passes, the box stays."
  },
  "principal": [
-  "vaga"
+  "placa"
  ],
  "luz": [
-  "##>##",
-  "##.##",
-  "#..._"
+  "#>###",
+  "#A###",
+  "#.###",
+  "#....",
+  "#a...",
+  "#.###"
  ],
  "breu": [
-  "##>##",
-  "##_##",
-  "#..._"
+  "#>###",
+  "#A###",
+  "#.###",
+  "#....",
+  "#a...",
+  "#.###"
  ],
  "nina": [
   1,
-  2
+  5
  ],
  "vaga": "junto",
  "caixas": [
   [
    2,
-   1
+   4
   ]
  ],
  "dicas": [
   {
-   "pt": "Empurrar não adianta. Olhe o contorno embaixo da caixa.",
-   "en": "Pushing will not work. Look under the box."
+   "pt": "Pise na laje e olhe a porta. Depois saia.",
+   "en": "Step on the slab and watch the door. Then step off."
   },
   {
-   "pt": "No escuro, ali não há chão.",
-   "en": "In the dark there is no floor there."
+   "pt": "Alguma coisa precisa ficar no seu lugar.",
+   "en": "Something has to stay there in your place."
   },
   {
-   "pt": "Mande Vaga para o vão da direita.",
-   "en": "Send Vaga over the gap on the right."
+   "pt": "Dê a volta pela direita e empurre a caixa para a esquerda.",
+   "en": "Go round by the right and push the box left."
   }
  ]
 }

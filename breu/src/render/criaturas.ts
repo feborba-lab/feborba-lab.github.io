@@ -101,14 +101,14 @@ export function desenharMariposa(g: Graphics, s: number, tempo: number): void {
 }
 
 /** Linha do olhar: tracejada, do Olho até o primeiro obstáculo. */
-export function desenharOlhar(g: Graphics, s: number, x0: number, y0: number, x1: number, y1: number): void {
+export function desenharOlhar(g: Graphics, s: number, x0: number, y0: number, x1: number, y1: number, alfa = 0.75): void {
   const d = Math.hypot(x1 - x0, y1 - y0);
   for (let k = s * 0.45; k < d; k += s * 0.22) {
     const a = k / d;
     const b = Math.min(1, (k + s * 0.11) / d);
     g.moveTo(x0 + (x1 - x0) * a, y0 + (y1 - y0) * a).lineTo(x0 + (x1 - x0) * b, y0 + (y1 - y0) * b);
   }
-  g.stroke({ width: s * 0.05, color: 0xff5a5f, alpha: 0.75 });
+  g.stroke({ width: s * 0.05, color: 0xff5a5f, alpha: alfa });
 }
 
 /** Lampião solto: caixote baixo com a chama em cima, para não confundir com o da parede. */

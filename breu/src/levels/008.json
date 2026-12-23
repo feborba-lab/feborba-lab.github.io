@@ -1,29 +1,29 @@
 {
  "id": 8,
  "nome": {
-  "pt": "Asa e olho",
-  "en": "Wing and eye"
+  "pt": "Anteparo",
+  "en": "Screen"
  },
  "ideia": {
-  "pt": "Sem caixa: a própria mariposa, atraída pela luz, pode cegar o Olho.",
-  "en": "No box: the moth, lured by light, can blind the Eye."
+  "pt": "A luz que você precisa acorda o Olho; só uma caixa no caminho dele deixa as duas coisas.",
+  "en": "The light you need wakes the Eye; only a box in its way allows both."
  },
  "principal": [
-  "vaga"
+  "caixa"
  ],
  "luz": [
   "##>##",
   "##.##",
-  ".....",
-  "##.##",
-  "##.##"
+  "....#",
+  "#..##",
+  "#..##"
  ],
  "breu": [
   "##>##",
   "##_##",
-  ".....",
-  "##.##",
-  "##.##"
+  "....#",
+  "#..##",
+  "#..##"
  ],
  "nina": [
   2,
@@ -36,24 +36,33 @@
    2
   ]
  ],
- "mariposas": [
+ "caixas": [
   [
-   4,
-   2
+   1,
+   3
   ]
+ ],
+ "lampioes": [
+  {
+   "em": [
+    0,
+    1
+   ],
+   "raio": 1
+  }
  ],
  "dicas": [
   {
-   "pt": "Ela também tapa a vista.",
-   "en": "It blocks sight too."
+   "pt": "Ele só vê em linha reta.",
+   "en": "It only sees in straight lines."
   },
   {
-   "pt": "Onde a mariposa precisa estar?",
-   "en": "Where does the moth need to be?"
+   "pt": "A caixa não precisa ir a buraco nenhum.",
+   "en": "The box does not belong in any hole."
   },
   {
-   "pt": "Atraia a mariposa para junto do Olho e chame Vaga de volta.",
-   "en": "Lure the moth next to the Eye, then call Vaga back."
+   "pt": "Empurre a caixa para cima, entre o Olho e você.",
+   "en": "Push the box up, between the Eye and you."
   }
  ]
 }

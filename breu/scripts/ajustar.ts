@@ -17,6 +17,8 @@ interface Projeto {
   vagas: { nome: string; opcoes: unknown[]; aplicar: (f: FaseJSON, v: never) => void }[];
   min?: number;
   max?: number;
+  /** Lições: nenhuma jogada pode deixar a sala sem saída. */
+  semBecos?: boolean;
 }
 
 const p = (await import(pathToFileURL(process.argv[2]!).href)) as Projeto;
@@ -63,7 +65,7 @@ function tentar(i: number, f: FaseJSON, escolhas: string[]): void {
   const n = curta.solucao?.length ?? 0;
   if (n < (p.min ?? 4) || n > (p.max ?? 30)) return;
   const v = verificar(fase, true);
-  if (!v.ok) return;
+  if (!v.ok || (p.semBecos && v.principal.becos)) return;
   const s = v.principal.solucao!;
   const sobra = sobras(fase, s);
   if (sobra.pecas.length) return;

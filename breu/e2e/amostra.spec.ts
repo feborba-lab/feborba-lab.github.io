@@ -72,7 +72,7 @@ test('joga as fases em sequência, do título ao fim da amostra', async ({ page 
 test('desfazer, reiniciar, dica, pausa e andares funcionam', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Andares' }).tap();
-  await page.getByRole('button', { name: 'Andar 4', exact: true }).tap();
+  await page.getByRole('button', { name: 'Andar 7', exact: true }).tap();
   await arrastar(page, 0);
   await expect.poll(() => turno(page)).toBe(1);
   await page.getByRole('button', { name: 'Desfazer' }).tap();
@@ -100,7 +100,7 @@ test('desfazer, reiniciar, dica, pausa e andares funcionam', async ({ page }) =>
 test('morrer recomeça a sala', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Andares' }).tap();
-  await page.getByRole('button', { name: 'Andar 4', exact: true }).tap();
+  await page.getByRole('button', { name: 'Andar 7', exact: true }).tap();
   await arrastar(page, 0);
   await expect.poll(() => turno(page)).toBe(1);
   await arrastar(page, 0);

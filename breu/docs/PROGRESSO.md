@@ -28,3 +28,7 @@
 
 ## Pendências para a etapa 3
 - "Rodar com `--host` e abrir pela rede local" só funciona se o projeto rodar no computador do dono. Em sessão na nuvem o celular não alcança o servidor. Alternativas: publicar em `/breu/` no GitHub Pages (exige merge na `main` e um passo novo no CI) ou rodar no computador dele.
+
+## 23/12 — salas 1 a 10 refeitas na ordem de ensino
+1 chamar · 2 mandar · 3 empurrar/Quieto · 4 caixa que cai · 5 laje (nova) · 6 laje cobrada · 7 Olho · 8 Olho e caixa · 9 mariposa · 10 mariposa e Olho.
+"Sombra da caixa" (antiga 10) saiu do jogo e está em `rascunhos/`. Na tela: risco no chão da laje à porta, setinha com o próximo passo das criaturas, linha fraca da visão do Olho, mãos da Nina no que dá para empurrar, "não" da Vaga.

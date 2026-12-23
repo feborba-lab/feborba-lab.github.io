@@ -9,15 +9,15 @@ As linhas 1 a 10 são as salas que existem hoje (`python3 scripts/tabela.py`). D
 | Fase | Nome | Ideia | Mecânica | Dif. |
 |---:|---|---|---|:--:|
 | 1 | Soleira | A luz presa lá no fundo é o único chão do caminho: chame-a. | andar, chamar | 1 |
-| 2 | Olhos no corredor | O vulto que assusta no escuro vira pedra na luz; e a pedra tapa o buraco. | vaga | 1 |
-| 3 | O que o escuro guarda | Você vai achar que falta uma ponte; ela está lá, mas só quando Vaga não olha. | duplas | 1 |
-| 4 | Não olhe | O Olho só enxerga o que você ilumina: atravesse a linha dele no escuro. | duplas | 1 |
-| 5 | Teimosa | A caixa que não dá para empurrar cai sozinha quando você tira o chão de baixo dela. | duplas, vaga | 2 |
-| 6 | Asas | A mariposa barra a escada, mas vai para onde a luz for. | caixa | 1 |
-| 7 | Anteparo | A luz que você precisa acorda o Olho; só uma caixa no caminho dele deixa as duas coisas. | caixa, duplas | 2 |
-| 8 | Asa e olho | Sem caixa: a própria mariposa, atraída pela luz, pode cegar o Olho. | duplas | R |
-| 9 | O peso já estava lá | A sua própria luz mantém a porta fechada: atrás da parede já há um peso sobre a placa. | placa, caixa | 2 |
-| 10 | Sombra da caixa | A caixa não serve de ponte nem de peso: serve de sombra. | caixa, sombra | 3 |
+| 2 | O que o escuro guarda | Você vai achar que falta uma ponte; ela está lá, mas só quando Vaga não olha. | vaga | 1 |
+| 3 | Olhos no corredor | O vulto que assusta no escuro vira pedra na luz; e a pedra tapa o buraco. | duplas | 1 |
+| 4 | Teimosa | A caixa que não dá para empurrar cai sozinha quando você tira o chão de baixo dela. | duplas | 1 |
+| 5 | O que a laje ouve | A laje abre a porta só enquanto houver peso nela: o seu passa, o da caixa fica. | duplas, vaga | 2 |
+| 6 | O peso já estava lá | A sua própria luz mantém a porta fechada: atrás da parede já há um peso sobre a placa. | caixa | 1 |
+| 7 | Não olhe | O Olho só enxerga o que você ilumina: atravesse a linha dele no escuro. | caixa, duplas | 2 |
+| 8 | Anteparo | A luz que você precisa acorda o Olho; só uma caixa no caminho dele deixa as duas coisas. | duplas | R |
+| 9 | Asas | A mariposa barra a escada, mas vai para onde a luz for. | placa, caixa | 2 |
+| 10 | Asa e olho | Sem caixa: a própria mariposa, atraída pela luz, pode cegar o Olho. | caixa, sombra | 3 |
 | 11 | Lamparina | Uma luz voa, a outra se empurra; só as duas juntas passam pelo Olho. | duplas | 2 |
 | 12 | Pavio curto | Menos luz abre mais caminho, e deixa o Olho dormir. | vaga | 1 |
 | 13 | Trocar de lugar | Trocar leva Nina até a Vaga e a Vaga até onde Nina estava; por isso importa onde se começa. | caixa, duplas | 3 |

@@ -31,6 +31,8 @@ export class Nina extends Container {
   luz = 1;
   /** Há perigo por perto: olhos arregalados e um tremor. */
   medo = false;
+  /** Lado em que há algo para empurrar: as mãos vão até lá. */
+  apoio: { x: number; y: number } | null = null;
 
   constructor() {
     super();
@@ -107,6 +109,17 @@ export class Nina extends Container {
     g.roundRect(-s * 0.09, y + s * 0.2 - Math.max(0, passada), s * 0.065, s * 0.13, s * 0.03).fill(TINTA);
     g.roundRect(s * 0.025, y + s * 0.2 - Math.max(0, -passada), s * 0.065, s * 0.13, s * 0.03).fill(TINTA);
     g.moveTo(-s * 0.08, y - s * 0.09).lineTo(s * 0.08, y - s * 0.09).lineTo(s * 0.15, y + s * 0.22).lineTo(-s * 0.15, y + s * 0.22).closePath().fill(TINTA);
+    if (this.apoio) {
+      const { x: ax, y: ay } = this.apoio;
+      for (const lado of [-1, 1]) {
+        const ox = -ay * lado * s * 0.09;
+        const oy = y - s * 0.02 + ax * lado * s * 0.09;
+        const mx = ox + ax * s * 0.34;
+        const my = oy + ay * s * 0.34;
+        g.moveTo(ox, oy).lineTo(mx, my).stroke({ width: s * 0.06, color: TINTA, cap: 'round' });
+        g.circle(mx, my, s * 0.038).fill(olhos);
+      }
+    }
     // Cabelo: duas fitas que arrastam atrás.
     const [f0, f1, f2, f3] = this.fita.map(rel) as [Ponto, Ponto, Ponto, Ponto];
     g.moveTo(f0.x, f0.y).bezierCurveTo(f1.x, f1.y, f2.x, f2.y, f3.x, f3.y).stroke({ width: s * 0.075, color: TINTA, cap: 'round' });
@@ -134,6 +147,8 @@ export class Vaga extends Container {
   private cauda: Ponto[] = [];
   /** Sobe quando ela se emociona (canção, fim de fase) e decai sozinho. */
   emocao = 0;
+  /** Tempo restante do balanço de "não". */
+  nao = 0;
 
   constructor(textura: Texture) {
     super();
@@ -157,7 +172,9 @@ export class Vaga extends Container {
 
     if (this.cauda.length !== 8) this.cauda = Array.from({ length: 8 }, () => ({ x: this.x, y: this.y }));
     // Flutua em oito, devagar.
-    const vx = movimento ? Math.sin(tempo * 1.3) * s * 0.045 : 0;
+    this.nao = Math.max(0, this.nao - dt);
+    const recusa = movimento ? Math.sin(this.nao * 38) * this.nao * s * 0.28 : 0;
+    const vx = (movimento ? Math.sin(tempo * 1.3) * s * 0.045 : 0) + recusa;
     const vy = flutua + (movimento ? Math.sin(tempo * 2.6) * s * 0.022 : 0);
     let ant: Ponto = { x: this.x + vx, y: this.y + vy };
     const g = this.corpo.clear();
