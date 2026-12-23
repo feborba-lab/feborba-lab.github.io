@@ -9,13 +9,13 @@ As linhas 1 a 10 são as salas que existem hoje (`python3 scripts/tabela.py`). D
 | Fase | Nome | Ideia | Mecânica | Dif. |
 |---:|---|---|---|:--:|
 | 1 | Soleira | A luz presa lá no fundo é o único chão do caminho: chame-a. | andar, chamar | 1 |
-| 2 | Vá na frente | Vaga passa por onde Nina não passa, e leva o chão consigo. | vaga | 1 |
+| 2 | Olhos no corredor | O vulto que assusta no escuro vira pedra na luz; e a pedra tapa o buraco. | vaga | 1 |
 | 3 | O que o escuro guarda | Você vai achar que falta uma ponte; ela está lá, mas só quando Vaga não olha. | duplas | 1 |
-| 4 | Parede de dia | A parede só existe enquanto é vista: recue a luz e ela nunca esteve ali. | duplas | 1 |
-| 5 | Meio a meio | Uma ponte pede luz, a outra pede escuro, e Vaga precisa ir e voltar. | duplas, vaga | 2 |
-| 6 | Teimosa | A caixa que não dá para empurrar cai sozinha quando você tira o chão de baixo dela. | caixa | 1 |
-| 7 | Duas metades | Leve a luz para chegar à caixa, mas mande-a de volta antes de empurrar: a caixa só enche o mundo em que cai. | caixa, duplas | 2 |
-| 8 | Claraboia | Quando a luz vai embora, o caminho inteiro se desenha. | duplas | R |
+| 4 | Não olhe | O Olho só enxerga o que você ilumina: atravesse a linha dele no escuro. | duplas | 1 |
+| 5 | O número | Não há nada na sala para tapar o buraco, mas há um número solto no canto da tela. | duplas, vaga | 2 |
+| 6 | Asas | A mariposa barra a escada, mas vai para onde a luz for. | caixa | 1 |
+| 7 | Anteparo | A luz que você precisa acorda o Olho; só uma caixa no caminho dele deixa as duas coisas. | caixa, duplas | 2 |
+| 8 | Asa e olho | Sem caixa: a própria mariposa, atraída pela luz, pode cegar o Olho. | duplas | R |
 | 9 | O peso já estava lá | A sua própria luz mantém a porta fechada: atrás da parede já há um peso sobre a placa. | placa, caixa | 2 |
 | 10 | Sombra da caixa | A caixa não serve de ponte nem de peso: serve de sombra. | caixa, sombra | 3 |
 | 11 | Onze | O desenho do chão é o número do andar, e um dos dois riscos é ponte de breu. | duplas | 2 |

@@ -1,6 +1,6 @@
 import type { Estado, Fase, FaseJSON, Ponto, Terreno } from './types.ts';
 
-const VALIDOS = '#._>abAB';
+const VALIDOS = '#._>abABr';
 
 export function lerFase(json: FaseJSON): Fase {
   const h = json.luz.length;
@@ -31,6 +31,10 @@ export function estadoBruto(fase: Fase): Estado {
     vaga: j.vaga === 'junto' ? -1 : indice(fase, j.vaga),
     caixas: (j.caixas ?? []).map((p) => indice(fase, p)),
     quietos: (j.quietos ?? []).map((p) => ({ pos: indice(fase, p), estatua: false, acordando: false })),
+    olhos: (j.olhos ?? []).map((p) => indice(fase, p)),
+    mariposas: (j.mariposas ?? []).map((p) => indice(fase, p)),
+    quebrado: [],
+    numeroUsado: false,
     cheioLuz: [],
     cheioBreu: [],
     portas: { a: false, b: false },

@@ -25,6 +25,7 @@ export function versao(fase: Fase, e: Estado, p: number, iluminada: boolean, r: 
   const luz = r.soCamada ? r.soCamada === 'luz' : iluminada;
   const cheio = luz ? e.cheioLuz : e.cheioBreu;
   if (cheio.includes(p)) return '.';
+  if (e.quebrado.includes(p)) return '_';
   return (luz ? fase.luz : fase.breu)[p]!;
 }
 
@@ -40,9 +41,14 @@ export function quietoEm(e: Estado, p: number): number {
   return e.quietos.findIndex((q) => q.pos === p);
 }
 
+/** Caixa, Quieto, Olho ou mariposa na célula. */
+export function objetoEm(e: Estado, p: number): boolean {
+  return caixaEm(e, p) >= 0 || quietoEm(e, p) >= 0 || e.olhos.includes(p) || e.mariposas.includes(p);
+}
+
 /** Algo que a luz e o voo de Vaga não atravessam, dada a versão `t` da célula. */
 export function opaco(e: Estado, p: number, t: Terreno): boolean {
-  return t === '#' || portaFechada(e, t) || caixaEm(e, p) >= 0 || quietoEm(e, p) >= 0;
+  return t === '#' || portaFechada(e, t) || objetoEm(e, p);
 }
 
 /**
@@ -55,7 +61,7 @@ export function calcularLuz(fase: Fase, e: Estado, r: Regras = {}): boolean[] {
   const passa = (p: number): boolean => {
     const t = versao(fase, e, p, true, r);
     if (t === '#' || portaFechada(e, t)) return false;
-    return r.semSombra ? true : caixaEm(e, p) < 0 && quietoEm(e, p) < 0;
+    return r.semSombra ? true : !objetoEm(e, p);
   };
   const acender = (fonte: number, raio: number): void => {
     const fx = fonte % fase.w;
@@ -79,7 +85,8 @@ export function calcularLuz(fase: Fase, e: Estado, r: Regras = {}): boolean[] {
       }
     }
   };
-  acender(posVaga(e), RAIO_VAGA);
+  // Mariposa pousada na Vaga abafa a luz.
+  if (e.vaga < 0 || !e.mariposas.includes(e.vaga)) acender(posVaga(e), RAIO_VAGA);
   for (const l of fase.json.lampioes ?? []) acender(l.em[1] * fase.w + l.em[0], l.raio);
   return lit;
 }

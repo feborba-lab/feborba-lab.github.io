@@ -1,0 +1,52 @@
+{
+ "id": 1,
+ "nome": {
+  "pt": "Soleira",
+  "en": "Threshold"
+ },
+ "ideia": {
+  "pt": "A luz presa lá no fundo é o único chão do caminho: chame-a.",
+  "en": "The light held far away is the only floor: call it."
+ },
+ "principal": [
+  "vaga"
+ ],
+ "luz": [
+  "##>##",
+  "#...#",
+  "##.##",
+  "##.##",
+  "##.##",
+  "#...#"
+ ],
+ "breu": [
+  "##>##",
+  "#...#",
+  "##.##",
+  "##_##",
+  "##_##",
+  "#...#"
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": [
+  2,
+  1
+ ],
+ "dicas": [
+  {
+   "pt": "Falta chão no meio. Quem pode levar luz até lá?",
+   "en": "The middle has no floor. Who can bring light there?"
+  },
+  {
+   "pt": "Toque em Vaga, ou em Nina, para chamá-la.",
+   "en": "Tap Vaga, or Nina, to call her."
+  },
+  {
+   "pt": "Chame Vaga e suba até a escada.",
+   "en": "Call Vaga and walk up to the stairs."
+  }
+ ]
+}

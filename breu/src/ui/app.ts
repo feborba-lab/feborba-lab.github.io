@@ -34,6 +34,9 @@ export class Jogo {
     $('reiniciar').addEventListener('click', () => this.reiniciar());
     $('dica').addEventListener('click', () => this.abrirDica());
     $('pausa').addEventListener('click', () => this.telaPausa());
+    $('numero').addEventListener('click', () => {
+      if (this.fase.json.numero) this.agir({ t: 'numero' });
+    });
     this.abrir(this.salvo.atual, false);
     this.telaTitulo();
   }
@@ -77,6 +80,10 @@ export class Jogo {
 
   private atualizarCabecalho(): void {
     $('numero').textContent = String(this.fase.json.id);
+    // Onde o número é uma peça da sala, ele balança de leve; depois de cair, some do canto.
+    const usado = this.estado.numeroUsado;
+    $('numero').classList.toggle('solto', !!this.fase.json.numero && !usado);
+    $('numero').classList.toggle('caido', usado);
     $('nome').textContent = tx(this.fase.json.nome);
     $<HTMLButtonElement>('desfazer').disabled = this.historico.length === 0;
     $<HTMLButtonElement>('reiniciar').disabled = this.historico.length === 0;
@@ -101,7 +108,7 @@ export class Jogo {
       if (e.t === 'andou') this.som.passo(superficie);
       else if (e.t === 'empurrou') this.som.empurrar();
       else if (e.t === 'voou') this.som.voar(Math.abs((e.para % this.fase.w) - (e.de % this.fase.w)) + Math.abs(Math.floor(e.para / this.fase.w) - Math.floor(e.de / this.fase.w)));
-      else if (e.t === 'caiu') this.som.cair();
+      else if (e.t === 'caiu' || e.t === 'quebrou' || e.t === 'numero') this.som.cair();
       else if (e.t === 'porta') this.som.porta(e.aberta);
       else if (e.t === 'morreu') this.morrer();
       else if (e.t === 'venceu') this.vencer();

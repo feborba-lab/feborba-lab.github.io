@@ -1,0 +1,87 @@
+/** Desenho das criaturas e objetos do ato. Cada um muda de forma (não só de cor) com o estado. */
+import type { Graphics } from 'pixi.js';
+
+/** Quieto: vulto de olhos abertos no breu; pedra trincada, de olhos fechados, na luz. */
+export function desenharQuieto(g: Graphics, s: number, tempo: number, estatua: boolean, acordando: boolean): void {
+  g.clear().ellipse(0, s * 0.34, s * 0.34, s * 0.08).fill({ color: 0x000000, alpha: 0.4 });
+  if (estatua) {
+    g.poly([-s * 0.34, s * 0.34, -s * 0.3, -s * 0.14, -s * 0.12, -s * 0.36, s * 0.16, -s * 0.34, s * 0.32, -s * 0.08, s * 0.34, s * 0.34])
+      .fill(0x9b9283)
+      .stroke({ width: s * 0.045, color: 0x3c362e })
+      .moveTo(-s * 0.16, -s * 0.08)
+      .lineTo(-s * 0.05, -s * 0.08)
+      .moveTo(s * 0.05, -s * 0.08)
+      .lineTo(s * 0.16, -s * 0.08)
+      .moveTo(s * 0.02, -s * 0.34)
+      .lineTo(-s * 0.04, -s * 0.2)
+      .lineTo(s * 0.08, s * 0.02)
+      .stroke({ width: s * 0.03, color: 0x3c362e });
+    return;
+  }
+  const r = 1 + Math.sin(tempo * 2) * 0.05;
+  const pontas: number[] = [];
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2;
+    const k = (i % 2 ? 0.3 : 0.41 + Math.sin(tempo * 3 + i) * 0.03) * s * r;
+    pontas.push(Math.cos(a) * k, Math.sin(a) * k * 0.95);
+  }
+  g.poly(pontas).fill(0x0c0610).stroke({ width: s * 0.035, color: 0x7ff0d8 });
+  const abre = acordando ? 0.25 : 1;
+  for (const lado of [-1, 1]) g.ellipse(lado * s * 0.11, -s * 0.04, s * 0.065, s * 0.08 * abre).fill(0xeafff8);
+}
+
+/** Olho de pedra: fechado no breu, arregalado na luz. */
+export function desenharOlho(g: Graphics, s: number, tempo: number, aberto: boolean): void {
+  g.clear()
+    .ellipse(0, s * 0.36, s * 0.36, s * 0.08)
+    .fill({ color: 0x000000, alpha: 0.4 })
+    .roundRect(-s * 0.32, -s * 0.4, s * 0.64, s * 0.74, s * 0.28)
+    .fill(0x5d5468)
+    .stroke({ width: s * 0.045, color: 0x1c1524 });
+  if (!aberto) {
+    g.moveTo(-s * 0.2, -s * 0.06).quadraticCurveTo(0, s * 0.08, s * 0.2, -s * 0.06).stroke({ width: s * 0.05, color: 0x1c1524, cap: 'round' });
+    for (const x of [-0.12, 0, 0.12]) g.moveTo(x * s, s * 0.02).lineTo(x * s * 1.3, s * 0.11);
+    g.stroke({ width: s * 0.025, color: 0x1c1524 });
+    return;
+  }
+  g.moveTo(-s * 0.28, -s * 0.06)
+    .quadraticCurveTo(0, -s * 0.34, s * 0.28, -s * 0.06)
+    .quadraticCurveTo(0, s * 0.22, -s * 0.28, -s * 0.06)
+    .fill(0xfff2e0)
+    .stroke({ width: s * 0.035, color: 0x1c1524 })
+    .circle(Math.sin(tempo * 1.3) * s * 0.04, -s * 0.06, s * 0.1)
+    .fill(0xc22f3c)
+    .circle(Math.sin(tempo * 1.3) * s * 0.04, -s * 0.06, s * 0.045)
+    .fill(0x12060a);
+}
+
+export function desenharMariposa(g: Graphics, s: number, tempo: number): void {
+  const bate = 0.6 + Math.abs(Math.sin(tempo * 9)) * 0.4;
+  g.clear().ellipse(0, s * 0.36, s * 0.22, s * 0.06).fill({ color: 0x000000, alpha: 0.3 });
+  for (const lado of [-1, 1]) {
+    g.moveTo(0, -s * 0.08)
+      .quadraticCurveTo(lado * s * 0.48 * bate, -s * 0.46, lado * s * 0.42 * bate, -s * 0.06)
+      .quadraticCurveTo(lado * s * 0.28 * bate, s * 0.02, 0, 0)
+      .fill(0xc9b7e8)
+      .stroke({ width: s * 0.03, color: 0x2a1d44 });
+    g.moveTo(0, 0)
+      .quadraticCurveTo(lado * s * 0.36 * bate, s * 0.04, lado * s * 0.24 * bate, s * 0.26)
+      .quadraticCurveTo(lado * s * 0.1, s * 0.22, 0, s * 0.08)
+      .fill(0x9a86c8)
+      .stroke({ width: s * 0.03, color: 0x2a1d44 });
+    g.circle(lado * s * 0.24 * bate, -s * 0.18, s * 0.06).fill(0x2a1d44);
+    g.moveTo(lado * s * 0.02, -s * 0.16).lineTo(lado * s * 0.13, -s * 0.36).stroke({ width: s * 0.022, color: 0x2a1d44 });
+  }
+  g.ellipse(0, 0, s * 0.06, s * 0.19).fill(0x2a1d44);
+}
+
+/** Linha do olhar: tracejada, do Olho até o primeiro obstáculo. */
+export function desenharOlhar(g: Graphics, s: number, x0: number, y0: number, x1: number, y1: number): void {
+  const d = Math.hypot(x1 - x0, y1 - y0);
+  for (let k = s * 0.45; k < d; k += s * 0.22) {
+    const a = k / d;
+    const b = Math.min(1, (k + s * 0.11) / d);
+    g.moveTo(x0 + (x1 - x0) * a, y0 + (y1 - y0) * a).lineTo(x0 + (x1 - x0) * b, y0 + (y1 - y0) * b);
+  }
+  g.stroke({ width: s * 0.05, color: 0xff5a5f, alpha: 0.75 });
+}

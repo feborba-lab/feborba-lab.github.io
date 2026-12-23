@@ -49,6 +49,7 @@ export function pintarCamada(estilo: Estilo, c: Ctx, fase: Fase, e: Estado, s: n
       estilo.vazio(c, rnd, x, y, s, luz, cima >= 0 && !'#_'.includes(terrenoDe(fase, e, cima, luz)));
     } else {
       estilo.chao(c, rnd, x, y, s, luz);
+      if (t === 'r') rachaduras(c, x, y, s, luz);
       if (t === '>') estilo.saida(c, x, y, s, luz);
       else if (t === 'a' || t === 'b') estilo.placa(c, x, y, s, apertadas[p]!, luz);
       else if (t === 'A' || t === 'B') estilo.porta(c, x, y, s, t === 'A' ? e.portas.a : e.portas.b, luz);
@@ -65,6 +66,18 @@ export function pintarCamada(estilo: Estilo, c: Ctx, fase: Fase, e: Estado, s: n
     c.restore();
   }
   rasgar(c, fase, s);
+}
+
+/** Chão rachado: as mesmas fendas em qualquer estilo, escuras na luz e claras no breu. */
+function rachaduras(c: Ctx, x: number, y: number, s: number, luz: boolean): void {
+  c.strokeStyle = luz ? '#2b120a' : '#d8fff4';
+  c.lineWidth = Math.max(1.5, s * 0.035);
+  c.lineJoin = 'round';
+  for (const linha of [[0.1, 0.3, 0.36, 0.42, 0.5, 0.33, 0.72, 0.5, 0.92, 0.44], [0.5, 0.33, 0.46, 0.6, 0.58, 0.72, 0.5, 0.92], [0.46, 0.6, 0.22, 0.74]]) {
+    c.beginPath();
+    for (let i = 0; i < linha.length; i += 2) c.lineTo(x + linha[i]! * s, y + linha[i + 1]! * s);
+    c.stroke();
+  }
 }
 
 /** Rói a rocha de fora, para a sala parecer recortada à mão e não uma caixa. */

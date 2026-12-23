@@ -1,0 +1,52 @@
+{
+ "id": 2,
+ "nome": {
+  "pt": "Vá na frente",
+  "en": "Go ahead"
+ },
+ "ideia": {
+  "pt": "Vaga passa por onde Nina não passa, e leva o chão consigo.",
+  "en": "Vaga goes where Nina cannot, and takes the floor with her."
+ },
+ "principal": [
+  "vaga"
+ ],
+ "luz": [
+  "#>###",
+  "#._##",
+  "#._##",
+  "#._##",
+  "#._##",
+  "#.###"
+ ],
+ "breu": [
+  "#>###",
+  "#._##",
+  "#__##",
+  "#__##",
+  "#__##",
+  "#.###"
+ ],
+ "nina": [
+  1,
+  5
+ ],
+ "vaga": [
+  2,
+  1
+ ],
+ "dicas": [
+  {
+   "pt": "Toque numa casa na mesma linha ou coluna de Vaga. Ela voa sobre o vão.",
+   "en": "Tap a tile in line with Vaga. She flies over the gap."
+  },
+  {
+   "pt": "Traga a luz para perto de Nina, pelo poço ao lado.",
+   "en": "Bring the light down the shaft, close to Nina."
+  },
+  {
+   "pt": "Mande Vaga descer, suba até ficar ao lado dela e chame.",
+   "en": "Send Vaga down, step up beside her and call."
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "id": 4,
+ "nome": {
+  "pt": "Parede de dia",
+  "en": "Day wall"
+ },
+ "ideia": {
+  "pt": "A parede só existe enquanto é vista: recue a luz e ela nunca esteve ali.",
+  "en": "The wall only exists while seen: pull the light back and it was never there."
+ },
+ "principal": [
+  "vaga",
+  "duplas"
+ ],
+ "luz": [
+  "##>##",
+  "#...#",
+  "##.##",
+  "##.##",
+  "#####",
+  "##..#",
+  "##..#",
+  "##.##"
+ ],
+ "breu": [
+  "##>##",
+  "#...#",
+  "##_##",
+  "##_##",
+  "##.##",
+  "##..#",
+  "##..#",
+  "##.##"
+ ],
+ "nina": [
+  2,
+  6
+ ],
+ "vaga": "junto",
+ "dicas": [
+  {
+   "pt": "A parede some quando a luz não chega nela.",
+   "en": "The wall vanishes when light cannot reach it."
+  },
+  {
+   "pt": "Primeiro afaste Vaga para trás; depois a coluna fica livre para ela voar.",
+   "en": "First move Vaga back; then the column is free for her to fly."
+  },
+  {
+   "pt": "Mande Vaga para a casa de baixo e, de lá, até o alto.",
+   "en": "Send Vaga to the bottom tile, then from there to the top."
+  }
+ ]
+}

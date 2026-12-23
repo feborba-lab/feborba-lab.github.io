@@ -1,10 +1,11 @@
 /** A sala na tela: camadas, véu, personagens, partículas e animações. */
-import { Application, Container, type Filter, Graphics, Sprite, Texture, TilingSprite } from 'pixi.js';
+import { Application, Container, type Filter, Graphics, Sprite, Texture, TilingSprite, Text } from 'pixi.js';
 import type { Estado, Evento, Fase, Terreno } from '../core/types.ts';
-import { mundo, posVaga, versao } from '../core/world.ts';
+import { mundo, posVaga, versao, opaco, vizinho } from '../core/world.ts';
 import { brilho, desenharGuardada, desenharLampiao, Nina, Vaga } from './actors.ts';
 import { contornoOutra, pintarCamada } from './paint.ts';
 import { amortecer, canvas, sorteio } from './util.ts';
+import { desenharMariposa, desenharOlhar, desenharOlho, desenharQuieto } from './criaturas.ts';
 import type { Estilo } from './estilos/base.ts';
 import { tinta } from './estilos/tinta.ts';
 import { Veu } from './veil.ts';
@@ -51,6 +52,11 @@ export class Cena {
   private nina = new Nina();
   private vaga!: Vaga;
   private caixas: { g: Graphics; luz: boolean; queda: number }[] = [];
+  private quietos: Graphics[] = [];
+  private olhos: Graphics[] = [];
+  private mariposas: Graphics[] = [];
+  private olhar!: Graphics;
+  private rotulo: Text | null = null;
   private lampioes: { g: Graphics; halo: Sprite }[] = [];
   private particulas: Particula[] = [];
 
@@ -232,13 +238,25 @@ export class Cena {
       this.sala.addChild(halo, g);
       return { g, halo };
     });
-    this.caixas = estado.caixas.map(() => {
+    this.rotulo?.destroy();
+    this.rotulo = null;
+    this.caixas = estado.caixas.map(() => this.novaCaixa());
+    this.olhar = new Graphics();
+    this.sala.addChild(this.olhar);
+    const criar = (p: number): Graphics => {
       const g = new Graphics();
+      const c = this.centro(Math.max(0, p));
+      g.position.set(c.x, c.y);
       this.sala.addChild(g);
-      return { g, luz: true, queda: 0 };
-    });
+      return g;
+    };
+    this.quietos = estado.quietos.map((q) => criar(q.pos));
+    this.olhos = estado.olhos.map(criar);
+    this.mariposas = estado.mariposas.map(criar);
     this.nina.cores = this.estilo.nina;
     this.sala.addChild(this.nina, this.vaga);
+    // Mariposa pousa por cima da Vaga: dá para ver quem abafou a luz.
+    for (const m of this.mariposas) this.sala.addChild(m);
     this.nina.assentar();
     this.vaga.assentar();
     this.morte = this.vitoria = this.pulo = this.tremor = 0;
@@ -261,6 +279,65 @@ export class Cena {
     this.sala.position.set(this.origem.x, this.origem.y);
     // Se o tamanho da tela mudar, o fundo acompanha.
     if (mesma) this.pintarFundo();
+  }
+
+  private novaCaixa(): { g: Graphics; luz: boolean; queda: number } {
+    const g = new Graphics();
+    this.sala.addChild(g);
+    return { g, luz: true, queda: 0 };
+  }
+
+  /** O número do andar, agora bloco dentro da sala. */
+  private rotular(caixa: Graphics, s: number): void {
+    if (!this.rotulo) {
+      this.rotulo = new Text({ text: String(this.fase.json.id), style: { fontFamily: 'Georgia, serif', fontSize: s * 0.52, fill: 0xffe2ae, stroke: { color: 0x14080c, width: s * 0.09 } } });
+      this.rotulo.anchor.set(0.5);
+      this.sala.addChild(this.rotulo);
+    }
+    this.rotulo.position.copyFrom(caixa.position);
+    this.rotulo.scale.copyFrom(caixa.scale);
+    this.rotulo.alpha = caixa.alpha;
+  }
+
+  private criaturas(dt: number): void {
+    const s = this.s;
+    const e = this.estado;
+    const mover = (g: Graphics, p: number): boolean => {
+      g.visible = p >= 0;
+      if (p < 0) return false;
+      const c = this.centro(p);
+      g.x = amortecer(g.x, c.x, 14, dt);
+      g.y = amortecer(g.y, c.y, 14, dt);
+      return true;
+    };
+    const tempo = this.movimento ? this.tempo : 0;
+    e.quietos.forEach((q, i) => {
+      const g = this.quietos[i]!;
+      if (mover(g, q.pos)) desenharQuieto(g, s, tempo, q.estatua, q.acordando);
+    });
+    e.mariposas.forEach((p, i) => {
+      const g = this.mariposas[i]!;
+      if (mover(g, p)) desenharMariposa(g, s, tempo);
+    });
+    this.olhar.clear();
+    const passo = [-this.fase.w, 1, this.fase.w, -1];
+    e.olhos.forEach((o, i) => {
+      const g = this.olhos[i]!;
+      if (!mover(g, o)) return;
+      const aberto = !!this.lit[o] && this.terreno[o] !== '#';
+      desenharOlho(g, s, tempo, aberto);
+      if (!aberto) return;
+      // Quatro direções, até o primeiro obstáculo.
+      for (let d = 0; d < 4; d++) {
+        let p = o;
+        for (;;) {
+          const q = vizinho(this.fase, p, d);
+          if (q < 0 || q !== p + passo[d]! || opaco(e, q, this.terreno[q]!)) break;
+          p = q;
+        }
+        if (p !== o) desenharOlhar(this.olhar, s, g.x, g.y, this.centro(p).x, this.centro(p).y);
+      }
+    });
   }
 
   private alvoVaga(): { x: number; y: number } {
@@ -446,13 +523,23 @@ export class Cena {
     }
     this.vaga.desenhar(s, this.tempo, dt, this.movimento);
 
+    this.criaturas(dt);
+
     // Caixas.
+    while (this.caixas.length < this.estado.caixas.length) {
+      const nova = this.novaCaixa();
+      const c = this.centro(this.estado.caixas[this.caixas.length]!);
+      // O número cai do alto da tela.
+      nova.g.position.set(c.x, -this.origem.y);
+      this.caixas.push(nova);
+    }
     this.estado.caixas.forEach((p, i) => {
       const cx = this.caixas[i]!;
       if (p < 0) {
         cx.queda = Math.min(1, cx.queda + dt * 4);
         cx.g.scale.set(1 - cx.queda * 0.75);
         cx.g.alpha = 1 - cx.queda;
+        if (this.fase.json.numero && i === (this.fase.json.caixas?.length ?? 0)) this.rotular(cx.g, s);
         return;
       }
       cx.queda = 0;
@@ -463,6 +550,7 @@ export class Cena {
       cx.g.y = amortecer(cx.g.y, c.y, 24, dt);
       if (this.terreno[p] === '#') desenharGuardada(cx.g, s);
       else this.estilo.caixa(cx.g, s, this.valor[p]! > 0.5);
+      if (this.fase.json.numero && i === (this.fase.json.caixas?.length ?? 0)) this.rotular(cx.g, s);
     });
 
     this.lampioes.forEach((l) => desenharLampiao(l.g, s, this.movimento ? this.tempo : 0));

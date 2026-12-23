@@ -121,3 +121,16 @@ Formato de fase (resumo):
 - **Teste de atalho:** cada fase declara `principal`; o solucionador desliga essa regra (ex.: Vaga não voa; caixas não se empurram; só a camada da luz; plantas não crescem) e exige que fique impossível. Respiro é isento e marcado.
 - Relatório: passos mínimos, estados explorados, becos sem saída.
 - A dificuldade da tabela é uma **previsão**; o relatório manda, e a ordem das fases pode mudar.
+
+## Criaturas e peças (pedido do dono, 23/12/2026)
+Nenhuma é explicada em texto: o jogo mostra, e morrer só volta um turno (automático).
+
+| Peça | Poder | Fraqueza | Entra na |
+|---|---|---|:--:|
+| Quieto | no escuro anda um passo por turno até Nina | na luz vira pedra, empurrável; cai no vazio | 2 |
+| Olho | acordado na luz, mata em linha reta (linha visível) | dorme no escuro; caixa, pedra ou mariposa tapam | 4 |
+| Número do andar | tocado, cai na sala e vira bloco | só uma vez | 5 |
+| Mariposa | voa um passo por turno até a Vaga; pousada nela, apaga a luz | vai aonde a luz for; Nina não a deixa passar | 6 |
+| Chão rachado (`r`) | desaba depois que Nina sai | dá para cruzar uma vez | regra pronta, sem sala ainda |
+
+Ordem do turno: ação → luz → quedas → Quietos → mariposas → placas → parede/vazio/Quieto matam → escada vence → Olho.

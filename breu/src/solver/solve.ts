@@ -4,7 +4,7 @@ import type { Acao, Estado, Fase, Mecanica, Regras } from '../core/types.ts';
 
 export function chave(e: Estado): string {
   const q = e.quietos.map((x) => `${x.pos}${x.estatua ? 'e' : x.acordando ? 'a' : 'v'}`).sort();
-  return `${e.nina},${e.vaga},${e.caixas.slice().sort((a, b) => a - b)},${q},${e.cheioLuz},${e.cheioBreu},${+e.portas.a}${+e.portas.b}`;
+  return `${e.nina},${e.vaga},${e.caixas.slice().sort((a, b) => a - b)},${q},${e.olhos},${e.mariposas.slice().sort((a, b) => a - b)},${e.quebrado},${+e.numeroUsado},${e.cheioLuz},${e.cheioBreu},${+e.portas.a}${+e.portas.b}`;
 }
 
 export interface Solucao {
@@ -82,6 +82,7 @@ export const DESLIGAR: Record<Mecanica, Regras[]> = {
   placa: [{ semPlaca: true }],
   sombra: [{ semSombra: true }],
   quieto: [{ semQuieto: true }],
+  numero: [{ semNumero: true }],
 };
 
 export interface Veredito {
@@ -109,6 +110,7 @@ export function verificar(fase: Fase, completo = false): Veredito {
 }
 
 export function escrever(fase: Fase, a: Acao): string {
+  if (a.t === 'numero') return 'T';
   if (a.t === 'andar') return '↑→↓←'[a.d]!;
   if (a.t === 'vaga') return `V(${a.p % fase.w},${Math.floor(a.p / fase.w)})`;
   return a.t === 'chamar' ? 'C' : '.';
@@ -129,7 +131,7 @@ export function sobras(fase: Fase, solucao: Acao[]): { pecas: string[]; casas: s
     return e.status === 'venceu';
   };
   const pecas: string[] = [];
-  for (const tipo of ['caixas', 'lampioes', 'quietos'] as const) {
+  for (const tipo of ['caixas', 'lampioes', 'quietos', 'olhos', 'mariposas'] as const) {
     (fase.json[tipo] ?? []).forEach((_, i) => {
       const json = { ...fase.json, [tipo]: fase.json[tipo]!.filter((__, j) => j !== i) };
       const sem = { ...fase, json };

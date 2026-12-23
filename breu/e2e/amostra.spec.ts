@@ -48,6 +48,7 @@ test('joga as fases em sequência, do título ao fim da amostra', async ({ page 
       if (a.t === 'andar') await arrastar(page, a.d);
       else if (a.t === 'vaga') await tocar(page, a.p);
       else if (a.t === 'chamar') await tocar(page, await page.evaluate(() => window.breu.jogo.estado.nina));
+      else if (a.t === 'numero') await page.locator('#numero').tap({ force: true });
       else {
         await page.mouse.down();
         await page.waitForTimeout(500);

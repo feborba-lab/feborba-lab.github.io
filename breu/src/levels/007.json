@@ -1,60 +1,68 @@
 {
  "id": 7,
  "nome": {
-  "pt": "Duas metades",
-  "en": "Two halves"
+  "pt": "Anteparo",
+  "en": "Screen"
  },
  "ideia": {
-  "pt": "Leve a luz para chegar à caixa, mas mande-a de volta antes de empurrar: a caixa só enche o mundo em que cai.",
-  "en": "Bring the light to reach the box, but send it back before pushing: a box only fills the world it falls into."
+  "pt": "A luz que você precisa acorda o Olho; só uma caixa no caminho dele deixa as duas coisas.",
+  "en": "The light you need wakes the Eye; only a box in its way allows both."
  },
  "principal": [
-  "caixa",
-  "vaga"
+  "caixa"
  ],
  "luz": [
   "##>##",
-  "##_##",
-  "##_##",
-  "##_##",
   "##.##",
-  "#...#",
-  "##.##",
-  "##.##"
+  "....#",
+  "#..##",
+  "#..##"
  ],
  "breu": [
   "##>##",
-  "##.##",
   "##_##",
-  "##.##",
-  "##.##",
-  "#...#",
-  "##_##",
-  "##.##"
+  "....#",
+  "#..##",
+  "#..##"
  ],
  "nina": [
   2,
-  7
+  4
  ],
  "vaga": "junto",
+ "olhos": [
+  [
+   0,
+   2
+  ]
+ ],
  "caixas": [
   [
-   2,
-   4
+   1,
+   3
   ]
+ ],
+ "lampioes": [
+  {
+   "em": [
+    0,
+    1
+   ],
+   "raio": 1
+  }
  ],
  "dicas": [
   {
-   "pt": "A caixa preenche só o mundo em que ela caiu.",
-   "en": "The box only fills the world it fell into."
+   "pt": "Ele só vê em linha reta.",
+   "en": "It only sees in straight lines."
   },
   {
-   "pt": "A luz leva você até a caixa; depois ela atrapalha.",
-   "en": "The light gets you to the box; then it is in the way."
+   "pt": "A caixa não precisa ir a buraco nenhum.",
+   "en": "The box does not belong in any hole."
   },
   {
-   "pt": "Depois de atravessar a primeira ponte, mande Vaga de volta ao começo.",
-   "en": "After the first bridge, send Vaga back to the start."
+   "pt": "Empurre a caixa para cima, entre o Olho e você.",
+   "en": "Push the box up, between the Eye and you."
   }
  ]
 }

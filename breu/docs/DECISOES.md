@@ -20,3 +20,10 @@
 
 ## Rascunhos (crítico, 23/12)\n11 boa (fácil); 13 e 14 óbvias: falta um custo para a luz. Refazer antes de entrarem no jogo. A 15 (três caixas) saiu: duas não faziam nada. 12, 17 e 20 pedem regras que o núcleo ainda não tem (Vaga que hesita, terceira placa, farol que pisca).\n\n## Deixadas para o dono
 (ver `BOM_DIA.md`)
+
+## Segunda rodada: inimigos e brincadeiras com a tela
+| Decisão | Por quê | Como desfazer |
+|---|---|---|
+| Dez salas novas, com criatura desde a fase 2 | pedido do dono | as anteriores estão em `rascunhos/ato1-anterior/` |
+| Criaturas originais (Quieto, Olho, Mariposa) | referências servem só de princípio | — |
+| A tabela das 100 fases ainda não distribui as criaturas novas da 11 em diante | falta o seu aval do bestiário | replanejar `FASES.md` |

@@ -1,52 +1,55 @@
 {
  "id": 2,
  "nome": {
-  "pt": "Vá na frente",
-  "en": "Go ahead"
+  "pt": "Olhos no corredor",
+  "en": "Eyes in the hall"
  },
  "ideia": {
-  "pt": "Vaga passa por onde Nina não passa, e leva o chão consigo.",
-  "en": "Vaga goes where Nina cannot, and takes the floor with her."
+  "pt": "O vulto que assusta no escuro vira pedra na luz; e a pedra tapa o buraco.",
+  "en": "The shape that scares in the dark turns to stone in light, and stone fills the hole."
  },
  "principal": [
-  "vaga"
+  "caixa"
  ],
  "luz": [
-  "#>###",
-  "#._##",
-  "#._##",
-  "#._##",
-  "#._##",
-  "#.###"
+  "##>##",
+  "##_##",
+  "##.##",
+  "##.##",
+  "##.##",
+  "##.##"
  ],
  "breu": [
-  "#>###",
-  "#._##",
-  "#__##",
-  "#__##",
-  "#__##",
-  "#.###"
+  "##>##",
+  "##_##",
+  "##.##",
+  "##.##",
+  "##.##",
+  "##.##"
  ],
  "nina": [
-  1,
+  2,
   5
  ],
- "vaga": [
-  2,
-  1
+ "vaga": "junto",
+ "quietos": [
+  [
+   2,
+   2
+  ]
  ],
  "dicas": [
   {
-   "pt": "Toque numa casa na mesma linha ou coluna de Vaga. Ela voa sobre o vão.",
-   "en": "Tap a tile in line with Vaga. She flies over the gap."
+   "pt": "Chegue perto. A luz muda o que ele é.",
+   "en": "Get closer. Light changes what it is."
   },
   {
-   "pt": "Traga a luz para perto de Nina, pelo poço ao lado.",
-   "en": "Bring the light down the shaft, close to Nina."
+   "pt": "Pedra se empurra.",
+   "en": "Stone can be pushed."
   },
   {
-   "pt": "Mande Vaga descer, suba até ficar ao lado dela e chame.",
-   "en": "Send Vaga down, step up beside her and call."
+   "pt": "Suba empurrando a pedra até o buraco.",
+   "en": "Walk up, pushing the stone into the hole."
   }
  ]
 }

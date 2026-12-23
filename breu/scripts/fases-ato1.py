@@ -23,95 +23,79 @@ def fase(n, nome, ideia, principal, grade, nina, dicas, vaga='junto', **extra):
     (DESTINO / f'{n:03}.json').write_text(json.dumps(dados, ensure_ascii=False, indent=1) + '\n')
 
 
+def D(a, b, c):
+    return [T(*a), T(*b), T(*c)]
+
+
 if __name__ == '__main__':
     fase(1, T('Soleira', 'Threshold'),
          T('A luz presa lá no fundo é o único chão do caminho: chame-a.', 'The light held far away is the only floor: call it.'),
-         ['vaga'], ['##>##',
-                    '#...#',
-                    '##.##',
-                    '##L##',
-                    '##L##',
-                    '#...#'], [2, 5],
-         [T('Falta chão no meio. Quem pode levar luz até lá?', 'The middle has no floor. Who can bring light there?'),
-          T('Toque em Vaga, ou em Nina, para chamá-la.', 'Tap Vaga, or Nina, to call her.'),
-          T('Chame Vaga e suba até a escada.', 'Call Vaga and walk up to the stairs.')],
-         vaga=[2, 1])
+         ['vaga'], ['##>##', '#...#', '##.##', '##L##', '##L##', '#...#'], [2, 5],
+         D(('Falta chão no meio. Quem pode levar luz até lá?', 'The middle has no floor. Who can bring light there?'),
+           ('Toque em Vaga, ou em Nina, para chamá-la.', 'Tap Vaga, or Nina, to call her.'),
+           ('Chame Vaga e suba até a escada.', 'Call Vaga and walk up to the stairs.')), vaga=[2, 1])
+
+    fase(2, T('Olhos no corredor', 'Eyes in the hall'),
+         T('O vulto que assusta no escuro vira pedra na luz; e a pedra tapa o buraco.', 'The shape that scares in the dark turns to stone in light, and stone fills the hole.'),
+         ['caixa'], ['##>##', '##_##', '##.##', '##.##', '##.##', '##.##'], [2, 5],
+         D(('Chegue perto. A luz muda o que ele é.', 'Get closer. Light changes what it is.'),
+           ('Pedra se empurra.', 'Stone can be pushed.'),
+           ('Suba empurrando a pedra até o buraco.', 'Walk up, pushing the stone into the hole.')), quietos=[[2, 2]])
 
     fase(3, T('O que o escuro guarda', 'What the dark keeps'),
          T('Você vai achar que falta uma ponte; ela está lá, mas só quando Vaga não olha.', 'A bridge seems missing; it is there, only when Vaga is not looking.'),
-         ['vaga'], ['##>##',
-                    '#...#',
-                    '##B##',
-                    '##B##',
-                    '#...#',
-                    '#...#'], [2, 4],
-         [T('O contorno fraco no vão mostra o que existe no escuro.', 'The faint outline in the gap shows what exists in the dark.'),
-          T('Enquanto Vaga está com você, o vão fica aceso.', 'While Vaga is with you, the gap stays lit.'),
-          T('Mande Vaga para um canto de baixo e atravesse sem ela.', 'Send Vaga to a lower corner and cross without her.')])
+         ['vaga'], ['##>##', '#...#', '##B##', '##B##', '#...#', '#...#'], [2, 4],
+         D(('O contorno fraco no vão mostra o que existe no escuro.', 'The faint outline shows what exists in the dark.'),
+           ('Enquanto Vaga está com você, o vão fica aceso.', 'While Vaga is with you, the gap stays lit.'),
+           ('Mande Vaga para um canto de baixo e atravesse sem ela.', 'Send Vaga to a lower corner and cross without her.')))
 
-    fase(4, T('Parede de dia', 'Day wall'),
-         T('A parede só existe enquanto é vista: recue a luz e ela nunca esteve ali.', 'The wall only exists while seen: pull the light back and it was never there.'),
-         ['vaga', 'duplas'], ['##>##',
-                              '#...#',
-                              '##L##',
-                              '##L##',
-                              '##W##',
-                              '##..#',
-                              '##..#',
-                              '##.##'], [2, 6],
-         [T('A parede some quando a luz não chega nela.', 'The wall vanishes when light cannot reach it.'),
-          T('Primeiro afaste Vaga para trás; depois a coluna fica livre para ela voar.', 'First move Vaga back; then the column is free for her to fly.'),
-          T('Mande Vaga para a casa de baixo e, de lá, até o alto.', 'Send Vaga to the bottom tile, then from there to the top.')])
+    fase(4, T('Não olhe', 'Do not look'),
+         T('O Olho só enxerga o que você ilumina: atravesse a linha dele no escuro.', 'The Eye only sees what you light: cross its line in the dark.'),
+         ['vaga'], ['##>##', '##.##', '.....', '##.##', '##.##'], [2, 4],
+         D(('Quando ele abre?', 'When does it open?'),
+           ('No escuro ele dorme.', 'It sleeps in the dark.'),
+           ('Mande Vaga para o alto, longe do Olho, e suba.', 'Send Vaga up, away from the Eye, and walk.')), olhos=[[0, 2]])
 
-    fase(6, T('Teimosa', 'Stubborn'),
-         T('A caixa que não dá para empurrar cai sozinha quando você tira o chão de baixo dela.', 'The box you cannot push falls by itself once you take the floor from under it.'),
-         ['vaga'], ['##>##',
-                             '##L##',
-                             '#..._'], [1, 2],
-         [T('Empurrar não adianta. Olhe o contorno embaixo da caixa.', 'Pushing will not work. Look at the outline under the box.'),
-          T('No escuro, ali não há chão.', 'In the dark there is no floor there.'),
-          T('Mande Vaga para o vão da direita, longe da caixa.', 'Send Vaga over the gap on the right, far from the box.')],
-         caixas=[[2, 1]])
+    fase(5, T('O número', 'The number'),
+         T('Não há nada na sala para tapar o buraco, mas há um número solto no canto da tela.', 'Nothing in the room fills the hole, but a number hangs loose on screen.'),
+         ['numero'], ['#>#', '#_#', '#.#', '#.#'], [1, 3],
+         D(('Nem tudo que ajuda está dentro da sala.', 'Not all help is inside the room.'),
+           ('Olhe o canto da tela.', 'Look at the corner of the screen.'),
+           ('Toque no número do andar.', 'Tap the floor number.')), numero=[1, 2])
 
-    fase(7, T('Duas metades', 'Two halves'),
-         T('Leve a luz para chegar à caixa, mas mande-a de volta antes de empurrar: a caixa só enche o mundo em que cai.', 'Bring the light to reach the box, but send it back before pushing: a box only fills the world it falls into.'),
-         ['caixa', 'vaga'], ['##>##',
-                             '##B##',
-                             '##_##',
-                             '##B##',
-                             '##.##',
-                             '#...#',
-                             '##L##',
-                             '##.##'], [2, 7],
-         [T('A caixa preenche só o mundo em que ela caiu.', 'The box only fills the world it fell into.'),
-          T('A luz leva você até a caixa; depois ela atrapalha.', 'The light gets you to the box; then it is in the way.'),
-          T('Depois de atravessar a primeira ponte, mande Vaga de volta ao começo.', 'After the first bridge, send Vaga back to the start.')],
-         caixas=[[2, 4]])
+    fase(6, T('Asas', 'Wings'),
+         T('A mariposa barra a escada, mas vai para onde a luz for.', 'The moth bars the stairs, but goes where the light goes.'),
+         ['vaga'], ['##>##', '##...', '##.##', '##.##'], [2, 3],
+         D(('Ela gosta de alguma coisa.', 'It likes something.'),
+           ('Leve a luz para o lado, e ela vai atrás.', 'Move the light aside and it follows.'),
+           ('Suba um passo e mande Vaga para onde a mariposa possa ir.', 'Step up and send Vaga where the moth can go.')), mariposas=[[2, 1]])
 
-    fase(8, T('Claraboia', 'Skylight'),
-         T('Quando a luz vai embora, o caminho inteiro se desenha.', 'When the light leaves, the whole path draws itself.'),
-         ['vaga'], ['#####',
-                    '#BBB#',
-                    '#B_B#',
-                    '#B>B#',
-                    '#.###',
-                    '#.###',
-                    '#.###',
-                    '#.###'], [1, 4],
-         [T('Olhe os contornos: há um desenho no chão.', 'Look at the outlines: there is a drawing.'),
-          T('Vaga precisa ficar longe de todo o desenho.', 'Vaga must stay away from the whole drawing.'),
-          T('Mande Vaga para o fim do corredor de baixo.', 'Send Vaga to the end of the lower corridor.')],
-         respiro=True)
+    fase(7, T('Anteparo', 'Screen'),
+         T('A luz que você precisa acorda o Olho; só uma caixa no caminho dele deixa as duas coisas.', 'The light you need wakes the Eye; only a box in its way allows both.'),
+         ['caixa'], ['##>##', '##L##', '....#', '#..##', '#..##'], [2, 4],
+         D(('Ele só vê em linha reta.', 'It only sees in straight lines.'),
+           ('A caixa não precisa ir a buraco nenhum.', 'The box does not belong in any hole.'),
+           ('Empurre a caixa para cima, entre o Olho e você.', 'Push the box up, between the Eye and you.')), olhos=[[0, 2]], caixas=[[1, 3]], lampioes=[{'em': [0, 1], 'raio': 1}])
+
+    fase(8, T('Asa e olho', 'Wing and eye'),
+         T('Sem caixa: a própria mariposa, atraída pela luz, pode cegar o Olho.', 'No box: the moth, lured by light, can blind the Eye.'),
+         ['vaga'], ['##>##', '##L##', '.....', '##.##', '##.##'], [2, 4],
+         D(('Ela também tapa a vista.', 'It blocks sight too.'),
+           ('Onde a mariposa precisa estar?', 'Where does the moth need to be?'),
+           ('Atraia a mariposa para junto do Olho e chame Vaga de volta.', 'Lure the moth next to the Eye, then call Vaga back.')), olhos=[[0, 2]], mariposas=[[4, 2]])
 
     fase(9, T('O peso já estava lá', 'The weight was already there'),
          T('A sua própria luz mantém a porta fechada: atrás da parede já há um peso sobre a placa.', 'Your own light keeps the door shut: behind the wall a weight already sits on the plate.'),
-         ['placa', 'vaga'], ['##>##',
-                             '##A##',
-                             '##.##',
-                             '#P.##',
-                             '##.##',
-                             '##.##'], [2, 4],
-         [T('Há uma caixa dentro daquela parede.', 'There is a box inside that wall.'),
-          T('A parede só existe iluminada. O que há embaixo dela no escuro?', 'The wall only exists when lit. What lies under it in the dark?'),
-          T('Mande Vaga para baixo, longe da parede, e passe pela porta.', 'Send Vaga down, away from the wall, and go through the door.')],
+         ['placa', 'vaga'], ['##>##', '##A##', '##.##', '#P.##', '##.##', '##.##'], [2, 4],
+         D(('Há uma caixa dentro daquela parede.', 'There is a box inside that wall.'),
+           ('A parede só existe iluminada. O que há embaixo dela no escuro?', 'The wall only exists when lit. What lies under it in the dark?'),
+           ('Mande Vaga para baixo, longe da parede, e passe pela porta.', 'Send Vaga down, away from the wall, and go through the door.')),
          caixas=[[1, 3]])
+
+    fase(10, T('Sombra da caixa', "The box's shadow"),
+         T('A caixa não serve de ponte nem de peso: serve de sombra.', 'The box is not a bridge or a weight: it is a shadow.'),
+         ['sombra', 'vaga'], ['###>###', '##...##', '###.###', '###B.##', '#....##', '#.....#'], [3, 5],
+         D(('O lampião da parede apaga a ponte. O que faz sombra?', 'The wall lamp erases the bridge. What casts a shadow?'),
+           ('Ponha a caixa entre o lampião e a ponte.', 'Put the box between the lamp and the bridge.'),
+           ('Empurre a caixa para cima e depois mande Vaga para longe.', 'Push the box up, then send Vaga far away.')),
+         caixas=[[4, 4]], lampioes=[{'em': [5, 3], 'raio': 2}])

@@ -1,0 +1,60 @@
+{
+ "id": 7,
+ "nome": {
+  "pt": "Duas metades",
+  "en": "Two halves"
+ },
+ "ideia": {
+  "pt": "Leve a luz para chegar à caixa, mas mande-a de volta antes de empurrar: a caixa só enche o mundo em que cai.",
+  "en": "Bring the light to reach the box, but send it back before pushing: a box only fills the world it falls into."
+ },
+ "principal": [
+  "caixa",
+  "vaga"
+ ],
+ "luz": [
+  "##>##",
+  "##_##",
+  "##_##",
+  "##_##",
+  "##.##",
+  "#...#",
+  "##.##",
+  "##.##"
+ ],
+ "breu": [
+  "##>##",
+  "##.##",
+  "##_##",
+  "##.##",
+  "##.##",
+  "#...#",
+  "##_##",
+  "##.##"
+ ],
+ "nina": [
+  2,
+  7
+ ],
+ "vaga": "junto",
+ "caixas": [
+  [
+   2,
+   4
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "A caixa preenche só o mundo em que ela caiu.",
+   "en": "The box only fills the world it fell into."
+  },
+  {
+   "pt": "A luz leva você até a caixa; depois ela atrapalha.",
+   "en": "The light gets you to the box; then it is in the way."
+  },
+  {
+   "pt": "Depois de atravessar a primeira ponte, mande Vaga de volta ao começo.",
+   "en": "After the first bridge, send Vaga back to the start."
+  }
+ ]
+}

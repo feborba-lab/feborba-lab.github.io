@@ -17,6 +17,7 @@ function lerJogada(j: string): Acao {
   if (d >= 0) return { t: 'andar', d: d as 0 | 1 | 2 | 3 };
   if (j.toUpperCase() === 'C') return { t: 'chamar' };
   if (j.toUpperCase() === 'W') return { t: 'esperar' };
+  if (j.toUpperCase() === 'T') return { t: 'numero' };
   const m = /^V(\d+),(\d+)$/i.exec(j);
   if (!m) throw new Error(`jogada desconhecida: ${j}`);
   return { t: 'vaga', p: Number(m[2]) * fase.w + Number(m[1]) };
@@ -30,6 +31,10 @@ function desenhar(f: Fase, e: Estado): string {
   const agora = (p: number): string => {
     if (p === e.nina) return 'N';
     if (e.vaga >= 0 && p === posVaga(e)) return 'V';
+    const q = e.quietos.find((x) => x.pos === p);
+    if (q) return q.estatua ? 'E' : 'Q';
+    if (e.olhos.includes(p)) return 'O';
+    if (e.mariposas.includes(p)) return 'M';
     if (e.caixas.includes(p)) return terreno[p] === '#' ? 'x' : 'B';
     if (lampioes.includes(p)) return 'L';
     return terreno[p]!;
@@ -55,10 +60,10 @@ jogadas.forEach((j, i) => {
   const r = passo(fase, e, lerJogada(j));
   if (r.estado === e) notas.push(`jogada ${i + 1} (${j}): não é possível`);
   for (const ev of r.eventos)
-    if (['caiu', 'morreu', 'porta', 'venceu'].includes(ev.t)) notas.push(`jogada ${i + 1} (${j}): ${JSON.stringify(ev)}`);
+    if (['caiu', 'morreu', 'porta', 'venceu', 'quebrou', 'numero'].includes(ev.t)) notas.push(`jogada ${i + 1} (${j}): ${JSON.stringify(ev)}`);
   e = r.estado;
 });
-console.log('Legenda: # parede, . chão, _ vazio, > escada, a placa, A porta, N Nina, V Vaga, B caixa, x caixa guardada, L lampião');
+console.log('Legenda: # parede, . chão, _ vazio, > escada, a placa, A porta, N Nina, V Vaga, B caixa, x caixa guardada, L lampião, r chão rachado, Q/E/O/M criaturas e figuras (descubra o que fazem). W = esperar; T = tocar no número do andar no canto da tela.');
 console.log(desenhar(fase, e));
 console.log(notas.join('\n') || 'sem acontecimentos');
 console.log(`estado: ${e.status}`);

@@ -1,0 +1,49 @@
+{
+ "id": 3,
+ "nome": {
+  "pt": "O que o escuro guarda",
+  "en": "What the dark keeps"
+ },
+ "ideia": {
+  "pt": "Você vai achar que falta uma ponte; ela está lá, mas só quando Vaga não olha.",
+  "en": "A bridge seems missing; it is there, only when Vaga is not looking."
+ },
+ "principal": [
+  "vaga"
+ ],
+ "luz": [
+  "##>##",
+  "#...#",
+  "##_##",
+  "##_##",
+  "#...#",
+  "#...#"
+ ],
+ "breu": [
+  "##>##",
+  "#...#",
+  "##.##",
+  "##.##",
+  "#...#",
+  "#...#"
+ ],
+ "nina": [
+  2,
+  4
+ ],
+ "vaga": "junto",
+ "dicas": [
+  {
+   "pt": "O contorno fraco no vão mostra o que existe no escuro.",
+   "en": "The faint outline in the gap shows what exists in the dark."
+  },
+  {
+   "pt": "Enquanto Vaga está com você, o vão fica aceso.",
+   "en": "While Vaga is with you, the gap stays lit."
+  },
+  {
+   "pt": "Mande Vaga para um canto de baixo e atravesse sem ela.",
+   "en": "Send Vaga to a lower corner and cross without her."
+  }
+ ]
+}

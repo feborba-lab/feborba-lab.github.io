@@ -1,54 +1,53 @@
 {
  "id": 4,
  "nome": {
-  "pt": "Parede de dia",
-  "en": "Day wall"
+  "pt": "Não olhe",
+  "en": "Do not look"
  },
  "ideia": {
-  "pt": "A parede só existe enquanto é vista: recue a luz e ela nunca esteve ali.",
-  "en": "The wall only exists while seen: pull the light back and it was never there."
+  "pt": "O Olho só enxerga o que você ilumina: atravesse a linha dele no escuro.",
+  "en": "The Eye only sees what you light: cross its line in the dark."
  },
  "principal": [
-  "vaga",
-  "duplas"
+  "vaga"
  ],
  "luz": [
   "##>##",
-  "#...#",
   "##.##",
+  ".....",
   "##.##",
-  "#####",
-  "##..#",
-  "##..#",
   "##.##"
  ],
  "breu": [
   "##>##",
-  "#...#",
-  "##_##",
-  "##_##",
   "##.##",
-  "##..#",
-  "##..#",
+  ".....",
+  "##.##",
   "##.##"
  ],
  "nina": [
   2,
-  6
+  4
  ],
  "vaga": "junto",
+ "olhos": [
+  [
+   0,
+   2
+  ]
+ ],
  "dicas": [
   {
-   "pt": "A parede some quando a luz não chega nela.",
-   "en": "The wall vanishes when light cannot reach it."
+   "pt": "Quando ele abre?",
+   "en": "When does it open?"
   },
   {
-   "pt": "Primeiro afaste Vaga para trás; depois a coluna fica livre para ela voar.",
-   "en": "First move Vaga back; then the column is free for her to fly."
+   "pt": "No escuro ele dorme.",
+   "en": "It sleeps in the dark."
   },
   {
-   "pt": "Mande Vaga para a casa de baixo e, de lá, até o alto.",
-   "en": "Send Vaga to the bottom tile, then from there to the top."
+   "pt": "Mande Vaga para o alto, longe do Olho, e suba.",
+   "en": "Send Vaga up, away from the Eye, and walk."
   }
  ]
 }
