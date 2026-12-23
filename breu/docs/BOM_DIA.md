@@ -14,7 +14,7 @@ https://claude.ai/artifact/PXqx3JyKJLpVSAfehD4NJF (Chrome, na sua conta). "Andar
 
 ## O que falhou ou ficou fraco
 - O crítico é uma IA jogando em texto. Ele achou boas: 11, 12, 13, 15, 16, 19. A 2 e a 7 são óbvias.
-- **O chefe (20) é o ponto fraco:** o crítico não passou. Ele quebrou a parede, mas não percebeu que o boi serve de peso. Por isso refiz a 17 para ensinar justamente isso antes; a 17 nova não foi testada por ele.
+- **O chefe (20) é o ponto fraco:** o crítico não passou. Em três tentativas ele quebrou o pilar, mas não conseguiu levar o boi até a placa. Por isso refiz a 17, onde só o boi pode ser o peso da placa; essa versão final não foi testada pelo crítico.
 - Não têm sala ainda: espelho e farol, espinhos, chão rachado, boneca de cera, giz, fio, sombra, natureza. O eco tem um rascunho bom (`rascunhos/ato2-eco.json`).
 - Quase nada de pistas de história no cenário: só as cenas do 16 e do 19.
 - Não medi fluidez nem bateria num Android de verdade.

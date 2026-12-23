@@ -34,14 +34,17 @@
  "bois": [
   [
    2,
-   2
-  ]
- ],
- "lanternas": [
-  [
-   2,
    3
   ]
+ ],
+ "lampioes": [
+  {
+   "em": [
+    3,
+    3
+   ],
+   "raio": 6
+  }
  ],
  "dicas": [
   {
@@ -49,8 +52,8 @@
    "en": "The door stays open while something heavy sits on the plate."
   },
   {
-   "pt": "Ele só enxerga o que está aceso, e a lamparina se empurra.",
-   "en": "It only sees what is lit, and the lamp can be pushed."
+   "pt": "Aqui só há uma coisa pesada além de Nina.",
+   "en": "Only one thing here is heavy besides Nina."
   },
   {
    "pt": "Ele corre até bater: escolha de onde ele vai ver Nina.",

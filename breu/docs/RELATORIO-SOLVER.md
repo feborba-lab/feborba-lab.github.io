@@ -20,7 +20,7 @@ Gerado por `npm run solve`. "Becos": posições vivas de onde não dá mais para
 | 14 | A alavanca | 10 | 142 | 0 | 98 | alavanca | ok |
 | 15 | O andar de cima | 11 | 1526 | 800 | 8 | caixa | ok |
 | 16 | Sozinha | 12 | 112 | 34 | 0 | caixa | ok |
-| 17 | O sino | 9 | 98 | 65 | 9 | boi, placa | ok |
+| 17 | O sino | 9 | 216 | 167 | 70 | boi, placa | ok |
 | 18 | Cantiga | 7 | 107 | 0 | 0 | poder | ok |
 | 19 | Onde ela ficou | 10 | 761 | 0 | 230 | vaga | ok |
 | 20 | O boi do farol | 18 | 5691 | 4745 | 3739 | boi, placa, vaga | ok |

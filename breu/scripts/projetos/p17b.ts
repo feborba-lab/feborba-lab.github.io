@@ -5,7 +5,8 @@ const ponha = (f: any, [x, y]: any, c: string) => { for (const l of [f.luz, f.br
 export const vagas = [
   { nome: 'boi', opcoes: livres(base).filter(([, y]) => y > 1), aplicar: (f: any, v: any) => (f.bois = [v]) },
   { nome: 'placa', opcoes: livres(base).filter(([, y]) => y > 1), aplicar: (f: any, v: any) => ponha(f, v, 'a') },
-  { nome: 'luz', opcoes: livres(base).filter(([, y]) => y > 1), aplicar: (f: any, [x, y]: any) => (f.lanternas = [[x, y]]) },
+  { nome: 'luz', opcoes: livres(base).filter(([, y]) => y > 1), aplicar: (f: any, v: any) => (f.lampioes = [{ em: v, raio: 6 }]) },
+  { nome: 'raio', opcoes: [1, 2, 6], aplicar: (f: any, v: any) => (f.lampioes[0].raio = v) },
 ];
 export const min = 4;
 export const max = 12;

@@ -43,8 +43,8 @@ if __name__ == '__main__':
     fase(17, T('O sino', 'The bell'),
          T('Quem guarda a porta também pode ser o peso dela: é preciso levá-lo até a placa.', 'What guards the door can also be its weight: you have to bring it onto the plate.'),
          ['boi', 'placa'], ['#>###', '#A###', '#...#', '#a..#', '#...#'], [2, 4],
-         D(('A porta abre enquanto algo pesado estiver na placa.', 'The door stays open while something heavy sits on the plate.'), ('Ele só enxerga o que está aceso, e a lamparina se empurra.', 'It only sees what is lit, and the lamp can be pushed.'), ('Ele corre até bater: escolha de onde ele vai ver Nina.', 'It runs until it hits something: choose where it sees you from.')),
-         vaga='nenhuma', bois=[[2, 2]], lanternas=[[2, 3]])
+         D(('A porta abre enquanto algo pesado estiver na placa.', 'The door stays open while something heavy sits on the plate.'), ('Aqui só há uma coisa pesada além de Nina.', 'Only one thing here is heavy besides Nina.'), ('Ele corre até bater: escolha de onde ele vai ver Nina.', 'It runs until it hits something: choose where it sees you from.')),
+         vaga='nenhuma', bois=[[2, 3]], lampioes=[{'em': [3, 3], 'raio': 6}])
 
     fase(18, T('Cantiga', 'Lullaby'),
          T('Cantando, os vultos dão um passo para onde se pede, até para dentro do vão.', 'When you sing, the shapes step where asked, even into the gap.'),
