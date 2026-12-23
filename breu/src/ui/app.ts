@@ -314,7 +314,7 @@ export class Jogo {
         this.salvo.menosMovimento ? 60 : 420,
       );
     };
-    const cena = ({ 20: 'sino', 24: 'estrela' } as const)[id as 20 | 24];
+    const cena = ({ 20: 'sino', 24: 'estrela', 40: 'raizes', 60: 'mar', 80: 'volta', 100: 'final' } as const)[id as 20 | 24 | 40 | 60 | 80 | 100];
     this.espera = window.setTimeout(() => (cena ? this.cenar(cena, seguir) : seguir()), 620);
   }
 
@@ -384,12 +384,45 @@ export class Jogo {
     }
     const vizinha = this.passos().find((v) => v.p === p);
     if (vizinha) return this.andar(vizinha.d);
+    const rota = this.rota(p);
+    if (rota) return this.seguir(rota);
     // Longe demais para Nina: o retrato da Vaga pisca, mostrando quem vai lá.
     this.som.negar();
     const botao = $('quem-vaga');
     botao.classList.remove('chama');
     void botao.offsetWidth;
     botao.classList.add('chama');
+  }
+
+  /**
+   * Caminho até `p` feito só de passos inofensivos: nada é empurrado, nada cai,
+   * ninguém morre. Com criaturas na sala não há atalho: cada passo é uma jogada.
+   */
+  private rota(p: number): Direcao[] | null {
+    const e = this.estado;
+    if (e.quietos.length || e.mariposas.length || e.bois.length || e.ceras.length || e.chama || this.fase.json.plantas) return null;
+    const fila: { e: Estado; passos: Direcao[] }[] = [{ e, passos: [] }];
+    const vistos = new Set([e.nina]);
+    for (let i = 0; i < fila.length; i++) {
+      const no = fila[i]!;
+      for (const d of [0, 1, 2, 3] as const) {
+        const r = passo(this.fase, no.e, { t: 'andar', d });
+        if (r.estado === no.e || vistos.has(r.estado.nina) || r.estado.status === 'morreu' || r.eventos.some((v) => v.t !== 'andou' && v.t !== 'venceu')) continue;
+        const passos = [...no.passos, d];
+        if (r.estado.nina === p) return passos;
+        vistos.add(r.estado.nina);
+        if (r.estado.status === 'jogando') fila.push({ e: r.estado, passos });
+      }
+    }
+    return null;
+  }
+
+  /** Anda a rota passo a passo; qualquer outra jogada no meio interrompe. */
+  private seguir(rota: Direcao[]): void {
+    const [d, ...resto] = rota;
+    if (d === undefined || !this.agir({ t: 'andar', d })) return;
+    const depois = this.estado;
+    if (resto.length) window.setTimeout(() => this.estado === depois && this.seguir(resto), 180);
   }
 
   private ligarGestos(): void {

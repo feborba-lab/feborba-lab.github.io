@@ -2,11 +2,13 @@
  * Cenas do meio do caminho, narradas por Nina. Mesmo projetor da abertura.
  */
 import { ABERTURA } from './abertura.ts';
+import { FINAIS } from './finais.ts';
 import { camera, ceu, elipse, fundo, gato, halo, menina, mistura, passo, poeira, poligono, sapo, TAU, torre, touro, vaga, ondas, } from './desenho.ts';
 import type { Plano } from './filme.ts';
 
 export const CENAS: Record<string, Plano[]> = {
   abertura: ABERTURA,
+  ...FINAIS,
 
   // O sapo canta, a luz o alcança e o canto vira pedra.
   voz: [

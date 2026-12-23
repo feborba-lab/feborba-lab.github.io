@@ -35,7 +35,7 @@ async function entendi(page: Page): Promise<void> {
   if (await ok.isVisible()) await ok.tap();
 }
 
-const VISTAS = { cenas: ['abertura', 'voz', 'cacador', 'reencontro', 'sino', 'estrela'] };
+const VISTAS = { cenas: ['abertura', 'voz', 'cacador', 'reencontro', 'sino', 'estrela', 'raizes', 'mar', 'volta', 'final'] };
 test.beforeEach(async ({ page }, info) => {
   if (info.title.startsWith('cena')) return;
   await page.addInitScript((v) => localStorage.getItem('breu') ?? localStorage.setItem('breu', v), JSON.stringify(VISTAS));

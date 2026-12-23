@@ -7,7 +7,7 @@ import type { C } from './desenho.ts';
 import type { Plano } from './filme.ts';
 
 /** O quarto de Nina; `vela` de 0 a 1 é a força da luz. */
-function quarto(c: C, t: number, vela: number): void {
+export function quarto(c: C, t: number, vela: number): void {
   fundo(c, '#0c0a18');
   c.fillStyle = '#1c1630';
   c.fillRect(-200, 40, 760, 440);
@@ -36,7 +36,7 @@ function quarto(c: C, t: number, vela: number): void {
   }
 }
 
-function cama(c: C, t: number): void {
+export function cama(c: C, t: number): void {
   c.fillStyle = '#4a3350';
   c.fillRect(140, 448, 190, 40);
   c.fillRect(322, 392, 14, 96);
@@ -52,7 +52,7 @@ function cama(c: C, t: number): void {
   c.fill();
 }
 
-function notas(c: C, t: number, x: number, y: number): void {
+export function notas(c: C, t: number, x: number, y: number): void {
   for (let i = 0; i < 5; i++) {
     const k = ((t * 0.28 + i / 5) % 1 + 1) % 1;
     const a = Math.sin(k * Math.PI);
@@ -470,7 +470,7 @@ export const ABERTURA: Plano[] = [
 ];
 
 /** A manta por cima das pernas, desenhada depois da menina. */
-function cama_manta(c: C, t: number): void {
+export function cama_manta(c: C, t: number): void {
   const respira = Math.sin(t * 1.5) * 3;
   c.fillStyle = '#6a3b52';
   c.beginPath();
