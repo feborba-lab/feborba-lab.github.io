@@ -70,7 +70,61 @@ export function pintarCamada(estilo: Estilo, c: Ctx, fase: Fase, e: Estado, s: n
     }
     c.restore();
   }
+  // O giz só brilha no breu: a história se lê onde a luz não está.
+  if (!luz) desenharPista(c, fase, s);
   rasgar(c, fase, s);
+}
+
+/** Desenhos de criança nas paredes, sem uma palavra: quem é a Vaga. */
+const PISTAS: Record<number, 'maos' | 'farol' | 'chama' | 'sozinha' | 'mae'> = { 1: 'maos', 5: 'farol', 9: 'chama', 16: 'sozinha', 19: 'mae' };
+
+function desenharPista(c: Ctx, fase: Fase, s: number): void {
+  const qual = PISTAS[fase.json.id];
+  if (!qual) return;
+  // A parede mais alta que tem chão logo abaixo: é a que o olho encontra primeiro.
+  const p = fase.breu.findIndex((t, i) => t === '#' && i + fase.w < fase.breu.length && !'#_'.includes(fase.breu[i + fase.w]!));
+  if (p < 0) return;
+  const x = (p % fase.w) * s;
+  const y = Math.floor(p / fase.w) * s;
+  const tracos = (pontos: number[]): void => {
+    c.beginPath();
+    for (let i = 0; i < pontos.length; i += 2) c.lineTo(x + pontos[i]! * s, y + pontos[i + 1]! * s);
+    c.stroke();
+  };
+  const roda = (px: number, py: number, r: number): void => {
+    c.beginPath();
+    c.arc(x + px * s, y + py * s, r * s, 0, TAU);
+    c.stroke();
+  };
+  const gente = (px: number, alto: number): void => {
+    const topo = 0.82 - alto;
+    roda(px, topo, 0.065);
+    tracos([px, topo + 0.07, px - 0.09, 0.82, px + 0.09, 0.82, px, topo + 0.07]);
+  };
+  const chama = (px: number, py: number): void => tracos([px, py - 0.14, px + 0.07, py, px, py + 0.06, px - 0.07, py, px, py - 0.14]);
+  c.strokeStyle = 'rgba(214,240,232,.55)';
+  c.lineWidth = Math.max(1, s * 0.022);
+  c.lineJoin = c.lineCap = 'round';
+  if (qual === 'maos') {
+    gente(0.3, 0.55);
+    gente(0.68, 0.38);
+    tracos([0.34, 0.52, 0.49, 0.62, 0.64, 0.63]);
+  } else if (qual === 'farol') {
+    tracos([0.36, 0.85, 0.43, 0.32, 0.57, 0.32, 0.64, 0.85, 0.36, 0.85]);
+    tracos([0.43, 0.32, 0.5, 0.18, 0.57, 0.32]);
+    for (const l of [-1, 1]) tracos([0.5 + l * 0.14, 0.27, 0.5 + l * 0.34, 0.2]);
+  } else if (qual === 'chama') {
+    gente(0.45, 0.55);
+    chama(0.45, 0.52);
+    gente(0.75, 0.34);
+  } else if (qual === 'sozinha') {
+    gente(0.3, 0.38);
+    chama(0.72, 0.22);
+  } else {
+    gente(0.36, 0.38);
+    chama(0.62, 0.46);
+    for (const [px, py] of [[0.75, 0.3], [0.8, 0.5], [0.52, 0.22]] as const) roda(px, py, 0.012);
+  }
 }
 
 /** Chão rachado: as mesmas fendas em qualquer estilo, escuras na luz e claras no breu. */
