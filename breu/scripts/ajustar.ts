@@ -7,6 +7,7 @@
  */
 import { pathToFileURL } from 'node:url';
 import { lerFase } from '../src/core/level.ts';
+import { estadoInicial } from '../src/core/step.ts';
 import type { FaseJSON, Ponto } from '../src/core/types.ts';
 import { escrever, resolver, sobras, verificar } from '../src/solver/solve.ts';
 
@@ -54,6 +55,9 @@ function tentar(i: number, f: FaseJSON, escolhas: string[]): void {
   if (pos.some(([x, y]) => (f.luz[y]?.[x] ?? '#') === '#' && (f.breu[y]?.[x] ?? '#') === '#' && !(f.fachos ?? []).some((q) => q.em[0] === x && q.em[1] === y))) return;
   testadas++;
   const fase = lerFase(f);
+  // Nada pode despencar antes da primeira jogada: o jogador não veria.
+  const antes = estadoInicial(fase);
+  if (antes.cheioLuz.length || antes.cheioBreu.length) return;
   const curta = resolver(fase, {}, false, 60_000);
   const n = curta.solucao?.length ?? 0;
   if (n < (p.min ?? 4) || n > (p.max ?? 30)) return;

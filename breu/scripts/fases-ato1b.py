@@ -5,10 +5,10 @@ fase, T, D = b['fase'], b['T'], b['D']
 
 if __name__ == '__main__':
     fase(11, T('Lamparina', 'Little lamp'),
-         T('A luz que se empurra abre o chão debaixo do Olho.', 'The light you push opens the floor under the Eye.'),
-         ['caixa'], ['##>##', '##_##', '#...#', '#...#', '##.##'], [2, 4],
-         D(('A lamparina anda se você empurrar.', 'The lamp moves if you push it.'), ('Onde a luz chega, o chão do Olho não existe.', 'Where light reaches, there is no floor under the Eye.'), ('Leve a luz até ele.', 'Bring the light to it.')),
-         breu=['##>##', '##.##', '#...#', '#...#', '##.##'], lanternas=[[2, 2]], olhos=[[2, 1]])
+         T('Uma luz voa, a outra se empurra; só as duas juntas passam pelo Olho.', 'One light flies, the other is pushed; only both get past the Eye.'),
+         ['caixa'], ['##>##', '##.##', '#...#', '#.._#', '#...#', '##.##'], [2, 5],
+         D(('A lamparina anda se você empurrar.', 'The lamp moves if you push it.'), ('Um dos vãos só existe na luz.', 'One gap only exists in light.'), ('Decida o que deve ficar aceso antes de chegar ao Olho.', 'Decide what should stay lit before you reach the Eye.')),
+         breu=['##>##', '##.##', '#...#', '#...#', '#...#', '##.##'], lanternas=[[2, 3]], olhos=[[1, 4]])
 
     fase(12, T('Pavio curto', 'Short wick'),
          T('Menos luz abre mais caminho.', 'Less light opens more of the way.'),
@@ -36,9 +36,9 @@ if __name__ == '__main__':
 
     fase(16, T('Sozinha', 'Alone'),
          T('Sem a Vaga, resta empurrar a luz que houver.', 'Without Vaga, all that is left is pushing whatever light there is.'),
-         ['caixa'], ['##>##', '##_##', '#...#', '#._.#', '#...#', '##.##'], [2, 5],
-         D(('Ela não está aqui.', 'She is not here.'), ('A lamparina é a sua luz agora.', 'The lamp is your light now.'), ('Mude a lamparina de coluna.', 'Move the lamp to another column.')),
-         vaga='nenhuma', breu=['##>##', '##.##', '#._.#', '#...#', '#...#', '##.##'], lanternas=[[2, 4]], quietos=[[2, 3]])
+         ['caixa'], ['##>##', '##_##', '#...#', '#._.#', '#...#', '#...#', '##.##'], [2, 6],
+         D(('Ela não está aqui.', 'She is not here.'), ('A lamparina é a sua luz agora.', 'The lamp is your light now.'), ('Há chão onde a lamparina não olha.', 'There is floor where the lamp is not looking.')),
+         vaga='nenhuma', breu=['##>##', '##.##', '#._.#', '#...#', '#...#', '#...#', '##.##'], lanternas=[[2, 4]])
 
     fase(17, T('O sino', 'The bell'),
          T('Quem investe não freia no vão; visto do lado certo, vira ponte.', 'What charges cannot brake at a gap; seen from the right side, it becomes a bridge.'),

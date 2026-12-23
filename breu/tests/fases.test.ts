@@ -8,6 +8,13 @@ describe('fases', () => {
     expect(FASES.map((f) => f.json.id)).toEqual(FASES.map((_, i) => i + 1));
   });
 
+  it('nada despenca antes da primeira jogada', () => {
+    for (const fase of FASES) {
+      const e = estadoInicial(fase);
+      expect([e.cheioLuz, e.cheioBreu], `fase ${fase.json.id}`).toEqual([[], []]);
+    }
+  });
+
   it('não repetem ideia nem sala', () => {
     expect(new Set(FASES.map((f) => f.json.ideia.pt)).size).toBe(FASES.length);
     expect(new Set(FASES.map((f) => `${f.json.luz}|${f.json.breu}|${f.json.caixas}`)).size).toBe(FASES.length);

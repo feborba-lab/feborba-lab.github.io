@@ -5,16 +5,17 @@
   "en": "Little lamp"
  },
  "ideia": {
-  "pt": "A luz que se empurra abre o chão debaixo do Olho.",
-  "en": "The light you push opens the floor under the Eye."
+  "pt": "Uma luz voa, a outra se empurra; só as duas juntas passam pelo Olho.",
+  "en": "One light flies, the other is pushed; only both get past the Eye."
  },
  "principal": [
   "caixa"
  ],
  "luz": [
   "##>##",
-  "##_##",
+  "##.##",
   "#...#",
+  "#.._#",
   "#...#",
   "##.##"
  ],
@@ -23,23 +24,24 @@
   "##.##",
   "#...#",
   "#...#",
+  "#...#",
   "##.##"
  ],
  "nina": [
   2,
-  4
+  5
  ],
  "vaga": "junto",
  "lanternas": [
   [
    2,
-   2
+   3
   ]
  ],
  "olhos": [
   [
-   2,
-   1
+   1,
+   4
   ]
  ],
  "dicas": [
@@ -48,12 +50,12 @@
    "en": "The lamp moves if you push it."
   },
   {
-   "pt": "Onde a luz chega, o chão do Olho não existe.",
-   "en": "Where light reaches, there is no floor under the Eye."
+   "pt": "Um dos vãos só existe na luz.",
+   "en": "One gap only exists in light."
   },
   {
-   "pt": "Leve a luz até ele.",
-   "en": "Bring the light to it."
+   "pt": "Decida o que deve ficar aceso antes de chegar ao Olho.",
+   "en": "Decide what should stay lit before you reach the Eye."
   }
  ]
 }

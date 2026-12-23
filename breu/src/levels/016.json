@@ -17,6 +17,7 @@
   "#...#",
   "#._.#",
   "#...#",
+  "#...#",
   "##.##"
  ],
  "breu": [
@@ -25,23 +26,18 @@
   "#._.#",
   "#...#",
   "#...#",
+  "#...#",
   "##.##"
  ],
  "nina": [
   2,
-  5
+  6
  ],
  "vaga": "nenhuma",
  "lanternas": [
   [
    2,
    4
-  ]
- ],
- "quietos": [
-  [
-   2,
-   3
   ]
  ],
  "dicas": [
@@ -54,8 +50,8 @@
    "en": "The lamp is your light now."
   },
   {
-   "pt": "Mude a lamparina de coluna.",
-   "en": "Move the lamp to another column."
+   "pt": "Há chão onde a lamparina não olha.",
+   "en": "There is floor where the lamp is not looking."
   }
  ]
 }

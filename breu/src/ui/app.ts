@@ -84,6 +84,11 @@ export class Jogo {
     el.classList.remove('viva');
     void el.offsetWidth;
     if (frase) el.classList.add('viva');
+    // Entre o 15 e o 16, a Vaga se solta e sobe: Nina segue sozinha.
+    if (this.fase.json.id === 16) {
+      this.som.cancao(2, 0.5);
+      this.cena.despedida();
+    }
     // Vaga reage à canção de ninar: uma pista plantada cedo.
     if (this.fase.json.id === 4) {
       this.som.cancao(2, 0.4);

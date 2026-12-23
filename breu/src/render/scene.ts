@@ -65,6 +65,7 @@ export class Cena {
   private ceras: Graphics[] = [];
   private eco!: Graphics;
   private giz!: Graphics;
+  private partida: { g: Sprite; k: number; x: number; y: number } | null = null;
   private culpado: { g: Graphics; t: number } | null = null;
   private lampioes: { g: Graphics; halo: Sprite }[] = [];
   private particulas: Particula[] = [];
@@ -272,6 +273,7 @@ export class Cena {
     this.sala.addChild(this.feixes);
     for (const f of fase.json.fachos ?? []) desenharFarol(criar(em(f.em)), this.s, f.d);
     this.culpado = null;
+    this.partida = null;
     this.nina.cores = this.estilo.nina;
     this.sala.addChild(this.nina, this.vaga);
     // Mariposa pousa por cima da Vaga: dá para ver quem abafou a luz.
@@ -359,6 +361,16 @@ export class Cena {
         else this.feixes.moveTo(c.x, c.y);
       });
       this.feixes.stroke({ width: s * 0.2, color: 0xffe9b0, alpha: 0.28, cap: 'round' });
+    }
+    if (this.partida) {
+      const p = this.partida;
+      p.k += dt / 3.2;
+      p.g.position.set(p.x + Math.sin(p.k * 9) * s * 0.3 * p.k, p.y - p.k * p.k * (p.y + this.origem.y + s));
+      p.g.alpha = Math.min(1, 2 * (1 - p.k));
+      if (p.k >= 1) {
+        p.g.visible = false;
+        this.partida = null;
+      }
     }
     if (this.culpado) {
       this.culpado.t += dt;
@@ -472,6 +484,19 @@ export class Cena {
     g.position.set(c.x, c.y);
     this.sala.addChild(g);
     this.culpado = { g, t: 0 };
+  }
+
+  /** A Vaga se desprende de Nina e sobe pelo poço até sumir. */
+  despedida(): void {
+    if (!this.movimento) return;
+    const g = new Sprite(this.texBrilho);
+    g.anchor.set(0.5);
+    g.blendMode = 'add';
+    g.width = g.height = this.s * 1.8;
+    const n = this.centro(this.estado.nina);
+    g.position.set(n.x, n.y);
+    this.sala.addChild(g);
+    this.partida = { g, k: 0, x: n.x, y: n.y };
   }
 
   emocionar(): void {
