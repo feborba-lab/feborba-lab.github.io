@@ -24,6 +24,9 @@ svg { display: block; }
 #barra button { pointer-events: auto; width: 56px; height: 56px; border-radius: 50% 46% 52% 48%; border: 1px solid rgba(242,192,120,.35); background: rgba(20,50,60,.45); }
 #barra button:active { background: rgba(242,192,120,.25); transform: scale(.95); }
 #barra button:disabled { opacity: .3; }
+#poder[hidden] { display: none; }
+#barra #poder { border-color: #c9b8ff; background: rgba(80,60,140,.55); }
+#barra #poder.armado { background: #e9deff; color: #1c1236; box-shadow: 0 0 16px #c9b8ff; }
 #cortina { position: absolute; inset: 0; background: var(--fundo); opacity: 0; pointer-events: none; transition: opacity .4s; }
 #cortina.fechada { opacity: 1; }
 #tela { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6rem; padding: calc(env(safe-area-inset-top) + 24px) 24px calc(env(safe-area-inset-bottom) + 24px); text-align: center; touch-action: pan-y; }

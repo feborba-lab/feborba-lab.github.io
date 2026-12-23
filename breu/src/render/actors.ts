@@ -40,6 +40,10 @@ export class Nina extends Container {
     this.fita = [];
   }
 
+  corpoAlpha(a: number): void {
+    this.corpo.alpha = a;
+  }
+
   virar(dx: number): void {
     if (dx) this.rumo = Math.sign(dx);
   }

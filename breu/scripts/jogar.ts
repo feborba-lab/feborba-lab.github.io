@@ -17,6 +17,11 @@ function lerJogada(j: string): Acao {
   if (d >= 0) return { t: 'andar', d: d as 0 | 1 | 2 | 3 };
   if (j.toUpperCase() === 'C') return { t: 'chamar' };
   if (j.toUpperCase() === 'W') return { t: 'esperar' };
+  const k = /^P([URDL])?(?:(\d+),(\d+))?$/i.exec(j);
+  if (k) {
+    if (k[1]) return { t: 'poder', d: 'URDL'.indexOf(k[1].toUpperCase()) as 0 | 1 | 2 | 3 };
+    return k[2] ? { t: 'poder', p: Number(k[3]) * fase.w + Number(k[2]) } : { t: 'poder' };
+  }
   const m = /^V(\d+),(\d+)$/i.exec(j);
   if (!m) throw new Error(`jogada desconhecida: ${j}`);
   return { t: 'vaga', p: Number(m[2]) * fase.w + Number(m[1]) };
@@ -35,12 +40,16 @@ function desenhar(f: Fase, e: Estado): string {
     if (e.olhos.includes(p)) return 'O';
     if (e.mariposas.includes(p)) return 'M';
     if (e.lanternas.includes(p)) return 'I';
+    if (e.eco === p) return 'n';
+    if (e.bois.some((b) => b.pos === p)) return 'B';
+    if (e.ceras.some((c) => c.pos === p)) return 'X';
     const m = e.espelhos.indexOf(p);
     if (m >= 0) return f.json.espelhos![m]!.tipo;
     if ((f.json.alavancas ?? []).some((l, i) => l.em[1] * f.w + l.em[0] === p && !e.alavancas[i])) return 'i';
     if ((f.json.alavancas ?? []).some((l) => l.em[1] * f.w + l.em[0] === p)) return 'j';
     const fa = (f.json.fachos ?? []).find((l) => l.em[1] * f.w + l.em[0] === p);
     if (fa) return '^}v{'[fa.d]!;
+    if ((f.json.passagens ?? []).flat().some((x) => x[1] * f.w + x[0] === p)) return 'H';
     if (e.caixas.includes(p)) return terreno[p] === '#' ? 'x' : 'B';
     if (lampioes.includes(p)) return 'L';
     return terreno[p]!;
@@ -56,7 +65,7 @@ function desenhar(f: Fase, e: Estado): string {
     `     ${cab.padEnd(larg)}${cab.padEnd(larg)}${cab}`,
     ...Array.from({ length: f.h }, (_, y) =>
       `y=${y}  ${linha(y, agora).padEnd(larg)}${linha(y, (p) => (lit[p] ? '*' : '-')).padEnd(larg)}${linha(y, outra)}`),
-    e.vaga < 0 ? 'Vaga está junto de Nina.' : 'Vaga está separada (V).',
+    e.vaga === -2 ? 'Vaga não está aqui.' : e.vaga < 0 ? 'Vaga está junto de Nina.' : 'Vaga está separada (V).',
   ].join('\n');
 }
 
@@ -69,7 +78,7 @@ jogadas.forEach((j, i) => {
     if (['caiu', 'morreu', 'porta', 'venceu', 'quebrou', 'alavanca'].includes(ev.t)) notas.push(`jogada ${i + 1} (${j}): ${JSON.stringify(ev)}`);
   e = r.estado;
 });
-console.log('Legenda: # parede, . chão, _ vazio, > escada, a placa, A porta, N Nina, V Vaga, B caixa, x caixa guardada, L lampião, r chão rachado, Q/E/O/M criaturas e figuras (descubra o que fazem). I, / \\, i/j, ^ } v { são objetos (descubra o que fazem). W = esperar; andar contra um objeto é uma forma de usá-lo.');
+console.log('Legenda: # parede, . chão, _ vazio, > escada, a placa, A porta, N Nina, V Vaga, B caixa, x caixa guardada, L lampião, r chão rachado, Q/E/O/M criaturas e figuras (descubra o que fazem). I, / \\, i/j, ^ } v { são objetos (descubra o que fazem). H escada entre andares (pisar leva à outra ponta). A escada > só vale com a Vaga junto. P, P U/R/D/L ou P2,3 = usar o poder da sala, se houver. W = esperar; andar contra um objeto é uma forma de usá-lo.');
 console.log(desenhar(fase, e));
 console.log(notas.join('\n') || 'sem acontecimentos');
 console.log(`estado: ${e.status}`);

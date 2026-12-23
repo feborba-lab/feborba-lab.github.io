@@ -13,6 +13,7 @@ const TEXTOS = {
   desfazer: { pt: 'Desfazer', en: 'Undo' },
   reiniciar: { pt: 'Reiniciar', en: 'Restart' },
   dica: { pt: 'Dica', en: 'Hint' },
+  poder: { pt: 'Poder', en: 'Power' },
   outraDica: { pt: 'Mais uma dica', en: 'Another hint' },
   fechar: { pt: 'Fechar', en: 'Close' },
   som: { pt: 'Som', en: 'Sound' },

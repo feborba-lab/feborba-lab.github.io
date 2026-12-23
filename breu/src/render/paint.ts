@@ -44,12 +44,17 @@ export function pintarCamada(estilo: Estilo, c: Ctx, fase: Fase, e: Estado, s: n
         return q >= 0 && terrenoDe(fase, e, q, luz) !== '#';
       });
       estilo.parede(c, rnd, x, y, s, luz, abertos);
+      if (fase.luz[p] === 'p') pilar(c, x, y, s, luz);
     } else if (t === '_') {
       const cima = vizinho(fase, p, 0);
       estilo.vazio(c, rnd, x, y, s, luz, cima >= 0 && !'#_'.includes(terrenoDe(fase, e, cima, luz)));
     } else {
       estilo.chao(c, rnd, x, y, s, luz);
       if (t === 'r') rachaduras(c, x, y, s, luz);
+      if (t === 'c') cortina(c, x, y, s, luz);
+      // Erguidos quando vão matar quem ficar: a cada turno alternam.
+      if (t === 's' || t === 'z') espinhos(c, x, y, s, (e.turno + (t === 's' ? 0 : 1)) % 2 === 0, luz);
+      if ((fase.json.passagens ?? []).flat().some(([px, py]) => py * fase.w + px === p)) volta(c, x, y, s, luz);
       if (t === '>') estilo.saida(c, x, y, s, luz);
       else if (t === 'a' || t === 'b') estilo.placa(c, x, y, s, apertadas[p]!, luz);
       else if (t === 'A' || t === 'B') estilo.porta(c, x, y, s, t === 'A' ? e.portas.a : e.portas.b, luz);
@@ -78,6 +83,77 @@ function rachaduras(c: Ctx, x: number, y: number, s: number, luz: boolean): void
     for (let i = 0; i < linha.length; i += 2) c.lineTo(x + linha[i]! * s, y + linha[i + 1]! * s);
     c.stroke();
   }
+}
+
+/** Pilar rachado: um toco redondo com uma fenda, distinto da parede lisa. */
+function pilar(c: Ctx, x: number, y: number, s: number, luz: boolean): void {
+  c.fillStyle = luz ? '#6d4a33' : '#2d4a52';
+  c.beginPath();
+  c.ellipse(x + s / 2, y + s * 0.52, s * 0.3, s * 0.38, 0, 0, TAU);
+  c.fill();
+  c.strokeStyle = luz ? '#f3d9a8' : '#bfeee6';
+  c.lineWidth = Math.max(2, s * 0.045);
+  c.stroke();
+  c.beginPath();
+  for (const [px, py] of [[0.52, 0.16], [0.42, 0.4], [0.6, 0.55], [0.46, 0.72], [0.52, 0.88]] as const) c.lineTo(x + px * s, y + py * s);
+  c.stroke();
+}
+
+/** Cortina: tiras de pano penduradas; gente passa, luz não. */
+function cortina(c: Ctx, x: number, y: number, s: number, luz: boolean): void {
+  for (let i = 0; i < 5; i++) {
+    const px = x + s * (0.06 + i * 0.18);
+    c.fillStyle = luz ? (i % 2 ? '#7a2f3e' : '#8f3a47') : i % 2 ? '#24304f' : '#2d3b60';
+    c.beginPath();
+    c.moveTo(px, y);
+    c.quadraticCurveTo(px + s * 0.05, y + s * 0.45, px - s * 0.01, y + s * 0.92);
+    c.lineTo(px + s * 0.08, y + s * 0.82);
+    c.lineTo(px + s * 0.15, y + s * 0.95);
+    c.quadraticCurveTo(px + s * 0.11, y + s * 0.45, px + s * 0.16, y);
+    c.fill();
+  }
+  c.fillStyle = luz ? '#c7a15a' : '#7d8fb8';
+  c.fillRect(x, y, s, s * 0.07);
+}
+
+/** Espinhos: quatro furos sempre; pontas só quando erguidos. */
+function espinhos(c: Ctx, x: number, y: number, s: number, erguidos: boolean, luz: boolean): void {
+  for (const [px, py] of [[0.3, 0.34], [0.7, 0.34], [0.3, 0.74], [0.7, 0.74]] as const) {
+    const cx = x + px * s;
+    const cy = y + py * s;
+    c.fillStyle = '#10070a';
+    c.beginPath();
+    c.ellipse(cx, cy, s * 0.11, s * 0.055, 0, 0, TAU);
+    c.fill();
+    if (!erguidos) continue;
+    c.fillStyle = luz ? '#e9dccb' : '#cfe9ff';
+    c.strokeStyle = '#2a1418';
+    c.lineWidth = Math.max(1, s * 0.02);
+    c.beginPath();
+    c.moveTo(cx - s * 0.08, cy);
+    c.lineTo(cx, cy - s * 0.27);
+    c.lineTo(cx + s * 0.08, cy);
+    c.closePath();
+    c.fill();
+    c.stroke();
+  }
+}
+
+/** Escada de volta entre andares: degraus em leque. */
+function volta(c: Ctx, x: number, y: number, s: number, luz: boolean): void {
+  c.fillStyle = 'rgba(8,4,10,.55)';
+  c.beginPath();
+  c.arc(x + s / 2, y + s / 2, s * 0.4, 0, TAU);
+  c.fill();
+  c.strokeStyle = luz ? '#ffe2ae' : '#cfeee8';
+  c.lineWidth = Math.max(1.5, s * 0.04);
+  c.beginPath();
+  for (let i = 0; i < 7; i++) {
+    const a = i * 0.8;
+    c.moveTo(x + s / 2, y + s / 2);
+    c.lineTo(x + s / 2 + Math.cos(a) * s * (0.16 + i * 0.035), y + s / 2 + Math.sin(a) * s * (0.16 + i * 0.035));
+  }
+  c.stroke();
 }
 
 /** Rói a rocha de fora, para a sala parecer recortada à mão e não uma caixa. */

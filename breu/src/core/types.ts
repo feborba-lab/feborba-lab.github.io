@@ -1,5 +1,12 @@
-/** Terrenos de uma camada: parede, chão, vazio, saída, placa (a/b) e porta (A/B). */
-export type Terreno = '#' | '.' | '_' | '>' | 'a' | 'b' | 'A' | 'B' | 'r';
+/**
+ * Terrenos de uma camada: parede, chão, vazio, saída, placa (a/b), porta (A/B),
+ * chão rachado (r), cortina (c: passa gente, não passa luz), espinhos que sobem
+ * nos turnos pares (s) ou ímpares (z) e pilar rachado (p: parede até levar uma investida).
+ */
+export type Terreno = '#' | '.' | '_' | '>' | 'a' | 'b' | 'A' | 'B' | 'r' | 'c' | 's' | 'z' | 'p';
+
+/** Habilidade emprestada por uma ou poucas salas. */
+export type Poder = 'pavio' | 'troca' | 'giz' | 'fio' | 'cantiga' | 'eco' | 'sombra';
 
 export type Ponto = [number, number];
 
@@ -8,7 +15,7 @@ export interface Texto {
   en: string;
 }
 
-export type Mecanica = 'vaga' | 'duplas' | 'caixa' | 'placa' | 'sombra' | 'quieto' | 'alavanca' | 'facho';
+export type Mecanica = 'vaga' | 'duplas' | 'caixa' | 'placa' | 'sombra' | 'quieto' | 'alavanca' | 'facho' | 'poder' | 'boi' | 'cera';
 
 export interface FaseJSON {
   id: number;
@@ -19,8 +26,15 @@ export interface FaseJSON {
   luz: string[];
   breu: string[];
   nina: Ponto;
-  /** `junto` = na célula de Nina, acompanhando. */
-  vaga: Ponto | 'junto';
+  /**
+   * `junto` = na célula de Nina; `nenhuma` = perdida (a sala se vence sem ela).
+   * Havendo Vaga na sala, a escada só leva adiante com ela junto.
+   */
+  vaga: Ponto | 'junto' | 'nenhuma';
+  /** Dois andares empilhados: a metade de cima é o de cima. O que cai nele aparece no de baixo. */
+  andares?: 2;
+  /** Pares ligados (escadas de volta): pisar numa ponta leva à outra. */
+  passagens?: [Ponto, Ponto][];
   caixas?: Ponto[];
   quietos?: Ponto[];
   /** Parado; acordado só na luz, mata quem estiver na mesma linha ou coluna, sem nada no meio. */
@@ -36,6 +50,11 @@ export interface FaseJSON {
   /** Esbarrar liga ou desliga; ligada, abre a porta da letra. */
   alavancas?: { em: Ponto; porta: 'a' | 'b' }[];
   lampioes?: { em: Ponto; raio: number }[];
+  /** Vê Nina em linha reta, abaixa a cabeça e no turno seguinte investe. */
+  bois?: Ponto[];
+  /** Só anda iluminada, atrás da Vaga; após três passos derrete e vira chão. */
+  ceras?: Ponto[];
+  poder?: Poder;
   dicas: [Texto, Texto, Texto];
 }
 
@@ -56,9 +75,21 @@ export interface Quieto {
   acordando: boolean;
 }
 
+export interface Boi {
+  pos: number; // -1 = caiu
+  /** Direção da investida preparada; -1 = nenhuma. */
+  rumo: number;
+  tonto: number;
+}
+
+export interface Cera {
+  pos: number; // -1 = derreteu ou caiu
+  gotas: number;
+}
+
 export interface Estado {
   nina: number;
-  /** -1 = junto de Nina. */
+  /** -1 = junto de Nina; -2 = não está na sala. */
   vaga: number;
   caixas: number[]; // -1 = caiu no vazio
   quietos: Quieto[];
@@ -69,6 +100,16 @@ export interface Estado {
   lanternas: number[]; // -1 = caiu no vazio
   espelhos: number[];
   alavancas: boolean[];
+  bois: Boi[];
+  ceras: Cera[];
+  /** Pavio curto: a Vaga ilumina um passo só. */
+  pavio: boolean;
+  /** Nina virada em sombra: para ela, tudo é breu. */
+  sombra: boolean;
+  /** Casa riscada com giz; fica sempre no breu. -1 = nenhuma. */
+  giz: number;
+  /** Cópia de cera de Nina: -1 = ainda não criada, -2 = perdida. */
+  eco: number;
   /** Vazios preenchidos, um bit por célula, separado por versão. */
   cheioLuz: number[];
   cheioBreu: number[];
@@ -83,7 +124,8 @@ export type Acao =
   | { t: 'andar'; d: Direcao }
   | { t: 'vaga'; p: number }
   | { t: 'chamar' }
-  | { t: 'esperar' };
+  | { t: 'esperar' }
+  | { t: 'poder'; d?: Direcao; p?: number };
 
 /** Regras desligadas pelo solucionador para detectar atalhos. */
 export interface Regras {
@@ -95,16 +137,24 @@ export interface Regras {
   semQuieto?: boolean;
   semAlavanca?: boolean;
   semFacho?: boolean;
+  semPoder?: boolean;
+  semBoi?: boolean;
+  semCera?: boolean;
 }
 
 export type Evento =
   | { t: 'andou' }
+  | { t: 'passou'; de: number; para: number }
+  | { t: 'desceu'; de: number; para: number }
   | { t: 'empurrou' }
   | { t: 'voou'; de: number; para: number }
   | { t: 'caiu'; em: number }
   | { t: 'porta'; aberta: boolean }
   | { t: 'acordou'; em: number }
-  | { t: 'morreu'; causa: 'parede' | 'vazio' | 'quieto' | 'olho' }
+  | { t: 'morreu'; causa: 'parede' | 'vazio' | 'quieto' | 'olho' | 'boi' | 'cera' | 'espinho' }
+  | { t: 'poder'; poder: Poder }
+  | { t: 'investiu'; de: number; para: number }
+  | { t: 'derreteu'; em: number }
   | { t: 'alavanca'; em: number }
   | { t: 'quebrou'; em: number }
   | { t: 'venceu' };

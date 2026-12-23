@@ -26,8 +26,9 @@ export function versao(fase: Fase, e: Estado, p: number, iluminada: boolean, r: 
   const luz = r.soCamada ? r.soCamada === 'luz' : iluminada;
   const cheio = luz ? e.cheioLuz : e.cheioBreu;
   if (cheio.includes(p)) return '.';
-  if (e.quebrado.includes(p)) return '_';
-  return (luz ? fase.luz : fase.breu)[p]!;
+  const t = (luz ? fase.luz : fase.breu)[p]!;
+  if (e.quebrado.includes(p)) return t === 'p' || fase.luz[p] === 'p' ? '.' : '_';
+  return t === 'p' ? '#' : t;
 }
 
 export function portaFechada(e: Estado, t: Terreno): boolean {
@@ -45,13 +46,14 @@ export function quietoEm(e: Estado, p: number): number {
 /** Qualquer coisa que ocupa a célula. */
 export function objetoEm(e: Estado, p: number): boolean {
   return (
-    caixaEm(e, p) >= 0 || quietoEm(e, p) >= 0 || e.olhos.includes(p) || e.mariposas.includes(p) || e.lanternas.includes(p) || e.espelhos.includes(p)
+    caixaEm(e, p) >= 0 || quietoEm(e, p) >= 0 || e.olhos.includes(p) || e.mariposas.includes(p) || e.lanternas.includes(p) || e.espelhos.includes(p) ||
+    e.eco === p || e.bois.some((b) => b.pos === p) || e.ceras.some((c) => c.pos === p)
   );
 }
 
 /** Algo que a luz e o voo de Vaga não atravessam, dada a versão `t` da célula. */
 export function opaco(e: Estado, p: number, t: Terreno): boolean {
-  return t === '#' || portaFechada(e, t) || objetoEm(e, p);
+  return t === '#' || t === 'c' || portaFechada(e, t) || objetoEm(e, p);
 }
 
 /**
@@ -62,8 +64,8 @@ export function calcularLuz(fase: Fase, e: Estado, r: Regras = {}): boolean[] {
   const n = fase.w * fase.h;
   const lit = new Array<boolean>(n).fill(false);
   const passa = (p: number): boolean => {
-    const t = versao(fase, e, p, true, r);
-    if (t === '#' || portaFechada(e, t)) return false;
+    const t = versao(fase, e, p, p !== e.giz, r);
+    if (t === '#' || t === 'c' || portaFechada(e, t)) return false;
     return r.semSombra ? true : !objetoEm(e, p);
   };
   const acender = (fonte: number, raio: number): void => {
@@ -89,10 +91,11 @@ export function calcularLuz(fase: Fase, e: Estado, r: Regras = {}): boolean[] {
     }
   };
   // Mariposa pousada na Vaga abafa a luz.
-  if (e.vaga < 0 || !e.mariposas.includes(e.vaga)) acender(posVaga(e), RAIO_VAGA);
+  if (e.vaga !== -2 && (e.vaga < 0 || !e.mariposas.includes(e.vaga))) acender(posVaga(e), e.pavio ? 1 : RAIO_VAGA);
   for (const l of fase.json.lampioes ?? []) acender(l.em[1] * fase.w + l.em[0], l.raio);
   for (const p of e.lanternas) if (p >= 0) acender(p, RAIO_LANTERNA);
   if (!r.semFacho) for (const f of fase.json.fachos ?? []) for (const p of facho(fase, e, f.em[1] * fase.w + f.em[0], f.d, r)) lit[p] = true;
+  if (e.giz >= 0) lit[e.giz] = false;
   return lit;
 }
 
@@ -112,7 +115,7 @@ export function facho(fase: Fase, e: Estado, origem: number, direcao: number, r:
       continue;
     }
     const t = versao(fase, e, p, true, r);
-    if (t === '#' || portaFechada(e, t) || objetoEm(e, p)) break;
+    if (t === '#' || t === 'c' || portaFechada(e, t) || objetoEm(e, p)) break;
   }
   return caminho;
 }

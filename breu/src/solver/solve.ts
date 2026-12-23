@@ -2,9 +2,9 @@
 import { acoes, estadoInicial, passo } from '../core/step.ts';
 import type { Acao, Estado, Fase, Mecanica, Regras } from '../core/types.ts';
 
-export function chave(e: Estado): string {
+export function chave(e: Estado, ritmo = false): string {
   const q = e.quietos.map((x) => `${x.pos}${x.estatua ? 'e' : x.acordando ? 'a' : 'v'}`).sort();
-  return `${e.nina},${e.vaga},${e.caixas.slice().sort((a, b) => a - b)},${q},${e.olhos},${e.mariposas.slice().sort((a, b) => a - b)},${e.quebrado},${e.lanternas},${e.espelhos},${e.alavancas.map(Number)},${e.cheioLuz},${e.cheioBreu},${+e.portas.a}${+e.portas.b}`;
+  return `${e.nina},${e.vaga},${e.caixas.slice().sort((a, b) => a - b)},${q},${e.olhos},${e.mariposas.slice().sort((a, b) => a - b)},${e.quebrado},${e.lanternas},${e.espelhos},${e.alavancas.map(Number)},${e.cheioLuz},${e.cheioBreu},${+e.portas.a}${+e.portas.b},${e.bois.map((b) => `${b.pos}.${b.rumo}.${b.tonto}`)},${e.ceras.map((c) => `${c.pos}.${c.gotas}`)},${+e.pavio}${+e.sombra},${e.giz},${e.eco},${ritmo ? e.turno % 2 : 0}`;
 }
 
 export interface Solucao {
@@ -26,8 +26,9 @@ interface No {
 
 export function resolver(fase: Fase, r: Regras = {}, completo = false, limite = 1_000_000): Solucao {
   const inicio = estadoInicial(fase, r);
+  const ritmo = [...fase.luz, ...fase.breu].some((t) => t === 's' || t === 'z');
   const nos: No[] = [{ e: inicio, pai: -1, acao: null, prof: 0 }];
-  const visto = new Map<string, number>([[chave(inicio), 0]]);
+  const visto = new Map<string, number>([[chave(inicio, ritmo), 0]]);
   const antes: number[][] = [[]];
   const vitorias: number[] = [];
   let mortes = 0;
@@ -43,7 +44,7 @@ export function resolver(fase: Fase, r: Regras = {}, completo = false, limite = 
         mortes++;
         continue;
       }
-      const k = chave(estado);
+      const k = chave(estado, ritmo);
       let j = visto.get(k);
       if (j === undefined) {
         j = nos.length;
@@ -84,6 +85,9 @@ export const DESLIGAR: Record<Mecanica, Regras[]> = {
   quieto: [{ semQuieto: true }],
   alavanca: [{ semAlavanca: true }],
   facho: [{ semFacho: true }],
+  poder: [{ semPoder: true }],
+  boi: [{ semBoi: true }],
+  cera: [{ semCera: true }],
 };
 
 export interface Veredito {
@@ -113,6 +117,7 @@ export function verificar(fase: Fase, completo = false): Veredito {
 export function escrever(fase: Fase, a: Acao): string {
   if (a.t === 'andar') return '↑→↓←'[a.d]!;
   if (a.t === 'vaga') return `V(${a.p % fase.w},${Math.floor(a.p / fase.w)})`;
+  if (a.t === 'poder') return a.d !== undefined ? `P${'↑→↓←'[a.d]}` : a.p !== undefined ? `P(${a.p % fase.w},${Math.floor(a.p / fase.w)})` : 'P';
   return a.t === 'chamar' ? 'C' : '.';
 }
 
@@ -131,7 +136,7 @@ export function sobras(fase: Fase, solucao: Acao[]): { pecas: string[]; casas: s
     return e.status === 'venceu';
   };
   const pecas: string[] = [];
-  for (const tipo of ['caixas', 'lampioes', 'quietos', 'olhos', 'mariposas', 'lanternas', 'espelhos'] as const) {
+  for (const tipo of ['caixas', 'lampioes', 'quietos', 'olhos', 'mariposas', 'lanternas', 'espelhos', 'bois', 'ceras'] as const) {
     (fase.json[tipo] ?? []).forEach((_, i) => {
       const json = { ...fase.json, [tipo]: fase.json[tipo]!.filter((__, j) => j !== i) };
       const sem = { ...fase, json };
@@ -141,7 +146,7 @@ export function sobras(fase: Fase, solucao: Acao[]): { pecas: string[]; casas: s
   }
   const casas: string[] = [];
   const ocupadas = new Set(
-    [fase.json.nina, ...(fase.json.vaga === 'junto' ? [] : [fase.json.vaga]), ...(fase.json.caixas ?? [])].map(([x, y]) => y * fase.w + x),
+    [fase.json.nina, ...(typeof fase.json.vaga === 'string' ? [] : [fase.json.vaga]), ...(fase.json.caixas ?? [])].map(([x, y]) => y * fase.w + x),
   );
   for (let p = 0; p < fase.w * fase.h; p++) {
     if (ocupadas.has(p) || (fase.luz[p] === '#' && fase.breu[p] === '#')) continue;

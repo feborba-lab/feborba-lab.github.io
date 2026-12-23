@@ -157,3 +157,87 @@ export function desenharCulpado(g: Graphics, s: number, t: number): void {
   }
   g.circle(0, 0, s * 0.46).stroke({ width: s * 0.04, color: 0xfff1e0, alpha: 0.9 });
 }
+
+/**
+ * O boi do farol: corpo baixo e largo. Preparado, abaixa a cabeça na direção
+ * que vai investir e raspa o chão; tonto, gira pontinhos em volta.
+ */
+export function desenharBoi(g: Graphics, s: number, tempo: number, rumo: number, tonto: number): void {
+  const [dx, dy] = rumo < 0 ? [0, 0] : [[0, -1], [1, 0], [0, 1], [-1, 0]][rumo]!;
+  const tremor = rumo >= 0 ? Math.sin(tempo * 26) * s * 0.018 : 0;
+  const bafo = 1 + Math.sin(tempo * 2.2) * 0.025;
+  const cx = dx! * s * 0.14;
+  const cy = dy! * s * 0.14 + (rumo >= 0 ? s * 0.04 : -s * 0.12);
+  g.clear()
+    .ellipse(0, s * 0.34, s * 0.4, s * 0.1)
+    .fill({ color: 0x000000, alpha: 0.45 })
+    .ellipse(tremor, s * 0.06, s * 0.38 * bafo, s * 0.28 * bafo)
+    .fill(0x3b2a33)
+    .stroke({ width: s * 0.04, color: 0xd9a86a, alpha: 0.85 })
+    .circle(cx + tremor, cy, s * 0.2)
+    .fill(0x46323c)
+    .stroke({ width: s * 0.035, color: 0xd9a86a, alpha: 0.85 });
+  for (const lado of [-1, 1])
+    g.moveTo(cx + tremor + lado * s * 0.13, cy - s * 0.1)
+      .quadraticCurveTo(cx + lado * s * 0.34, cy - s * 0.14, cx + lado * s * 0.27, cy - s * 0.3)
+      .stroke({ width: s * 0.065, color: 0xf0e2c4, cap: 'round' });
+  const olho = rumo >= 0 ? 0xff8a5a : 0xffe9c4;
+  if (tonto > 0) {
+    for (const lado of [-1, 1])
+      g.moveTo(cx + lado * s * 0.08 - s * 0.03, cy).lineTo(cx + lado * s * 0.08 + s * 0.03, cy).stroke({ width: s * 0.025, color: olho });
+    for (let i = 0; i < tonto + 1; i++) {
+      const a = tempo * 3 + (i * Math.PI * 2) / (tonto + 1);
+      g.circle(cx + Math.cos(a) * s * 0.24, cy - s * 0.27 + Math.sin(a) * s * 0.06, s * 0.035).fill(0xfff1c4);
+    }
+  } else g.circle(cx + tremor - s * 0.08, cy, s * 0.028).circle(cx + tremor + s * 0.08, cy, s * 0.028).fill(olho);
+  // O sino do farol no pescoço.
+  g.circle(tremor, s * 0.22, s * 0.075).fill(0xc7a15a).circle(tremor, s * 0.27, s * 0.02).fill(0x3b2a33);
+}
+
+/** Boneca de cera: três gotas em cima dizem quantos passos restam. */
+export function desenharCera(g: Graphics, s: number, tempo: number, gotas: number, andando: boolean): void {
+  const h = 0.22 + gotas * 0.07;
+  g.clear()
+    .ellipse(0, s * 0.34, s * (0.22 + (3 - gotas) * 0.07), s * 0.09)
+    .fill({ color: 0xf1dfb4, alpha: 0.55 })
+    .roundRect(-s * 0.16, s * 0.32 - s * h, s * 0.32, s * h, s * 0.12)
+    .fill(0xf1dfb4)
+    .stroke({ width: s * 0.03, color: 0x8a6a45 });
+  const cy = s * 0.32 - s * h - s * 0.1;
+  g.circle(0, cy, s * 0.15).fill(0xf7e9c6).stroke({ width: s * 0.03, color: 0x8a6a45 });
+  if (andando) g.circle(-s * 0.05, cy, s * 0.024).circle(s * 0.05, cy, s * 0.024).fill(0x4a2f1a);
+  else
+    for (const lado of [-1, 1])
+      g.moveTo(lado * s * 0.05 - s * 0.025, cy).lineTo(lado * s * 0.05 + s * 0.025, cy).stroke({ width: s * 0.02, color: 0x4a2f1a });
+  for (let i = 0; i < gotas; i++) {
+    const x = (i - (gotas - 1) / 2) * s * 0.12;
+    const y = cy - s * 0.25 + Math.sin(tempo * 3 + i) * s * 0.012;
+    g.moveTo(x, y - s * 0.06).quadraticCurveTo(x + s * 0.05, y + s * 0.02, x, y + s * 0.03).quadraticCurveTo(x - s * 0.05, y + s * 0.02, x, y - s * 0.06).fill(0xffe9b0);
+  }
+}
+
+/** O eco: o contorno de Nina em cera, que repete os passos dela. */
+export function desenharEco(g: Graphics, s: number, tempo: number): void {
+  const y = Math.sin(tempo * 2) * s * 0.01;
+  g.clear()
+    .ellipse(0, s * 0.33, s * 0.22, s * 0.08)
+    .fill({ color: 0x000000, alpha: 0.35 })
+    .moveTo(-s * 0.08, y - s * 0.09)
+    .lineTo(s * 0.08, y - s * 0.09)
+    .lineTo(s * 0.17, y + s * 0.3)
+    .lineTo(-s * 0.17, y + s * 0.3)
+    .closePath()
+    .fill({ color: 0xf1dfb4, alpha: 0.75 })
+    .circle(0, y - s * 0.22, s * 0.165)
+    .fill({ color: 0xf1dfb4, alpha: 0.75 })
+    .stroke({ width: s * 0.028, color: 0x8a6a45 });
+}
+
+/** Risco de giz no chão: uma espiral de criança. */
+export function desenharGiz(g: Graphics, s: number): void {
+  g.clear();
+  g.moveTo(0, 0);
+  for (let a = 0.3; a < Math.PI * 5; a += 0.35) g.lineTo(Math.cos(a) * a * s * 0.022, Math.sin(a) * a * s * 0.022);
+  g.stroke({ width: s * 0.035, color: 0xf4f0ff, alpha: 0.9, cap: 'round' });
+  g.roundRect(-s * 0.42, -s * 0.42, s * 0.84, s * 0.84, s * 0.14).stroke({ width: s * 0.025, color: 0xf4f0ff, alpha: 0.6 });
+}

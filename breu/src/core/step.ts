@@ -30,6 +30,12 @@ function clonar(e: Estado): Estado {
     lanternas: e.lanternas.slice(),
     espelhos: e.espelhos.slice(),
     alavancas: e.alavancas.slice(),
+    bois: e.bois.map((b) => ({ ...b })),
+    ceras: e.ceras.map((c) => ({ ...c })),
+    pavio: e.pavio,
+    sombra: e.sombra,
+    giz: e.giz,
+    eco: e.eco,
     cheioLuz: e.cheioLuz.slice(),
     cheioBreu: e.cheioBreu.slice(),
     portas: { ...e.portas },
@@ -52,7 +58,7 @@ function entre(fase: Fase, a: number, b: number): number[] | null {
 }
 
 export function vooValido(fase: Fase, e: Estado, destino: number, r: Regras = {}): boolean {
-  if (r.semVaga) return false;
+  if (r.semVaga || e.vaga === -2) return false;
   const de = posVaga(e);
   if (destino === de || destino < 0 || destino >= fase.w * fase.h) return false;
   const caminho = entre(fase, de, destino);
@@ -77,9 +83,92 @@ function ocupado(fase: Fase, e: Estado, p: number): boolean {
   return objetoEm(e, p) || (fase.json.alavancas ?? []).some((l) => l.em[1] * fase.w + l.em[0] === p);
 }
 
+/** O terreno como Nina o sente: em sombra, é sempre o do breu. */
+function sob(fase: Fase, e: Estado, m: { terreno: Terreno[] }, p: number, r: Regras): Terreno {
+  return e.sombra ? versao(fase, e, p, false, r) : m.terreno[p]!;
+}
+
+/** Anda um objeto qualquer de `de` para `para`. */
+function mover(e: Estado, de: number, para: number): void {
+  let i = e.caixas.indexOf(de);
+  if (i >= 0) e.caixas[i] = para;
+  i = e.lanternas.indexOf(de);
+  if (i >= 0) e.lanternas[i] = para;
+  i = e.espelhos.indexOf(de);
+  if (i >= 0) e.espelhos[i] = para;
+  i = e.olhos.indexOf(de);
+  if (i >= 0) e.olhos[i] = para;
+  i = e.mariposas.indexOf(de);
+  if (i >= 0) e.mariposas[i] = para;
+  if (e.eco === de) e.eco = para;
+  for (const q of e.quietos) if (q.pos === de) q.pos = para;
+  for (const b of e.bois) if (b.pos === de) b.pos = para;
+  for (const c of e.ceras) if (c.pos === de) c.pos = para;
+}
+
+/** Dá para um objeto entrar em `p`? */
+function cabe(fase: Fase, e: Estado, p: number, t: Terreno): boolean {
+  return p >= 0 && t !== '#' && t !== '>' && !portaFechada(e, t) && !ocupado(fase, e, p) && p !== e.nina && !(e.vaga >= 0 && e.vaga === p);
+}
+
+function usarPoder(fase: Fase, e: Estado, a: { d?: number; p?: number }, r: Regras, ev: Evento[]): boolean {
+  const poder = fase.json.poder;
+  if (!poder || r.semPoder) return false;
+  const m = mundo(fase, e, r);
+  if (poder === 'pavio') e.pavio = !e.pavio;
+  else if (poder === 'sombra') {
+    if (!e.sombra && e.vaga < 0) return false;
+    e.sombra = !e.sombra;
+  } else if (poder === 'troca') {
+    if (e.vaga < 0 || m.terreno[e.vaga] === '#') return false;
+    const para = e.vaga;
+    ev.push({ t: 'voou', de: para, para: e.nina });
+    e.vaga = e.nina;
+    e.nina = para;
+  } else if (poder === 'giz') {
+    const p = a.p;
+    if (p === undefined || p === e.giz) return false;
+    const d = Math.abs((p % fase.w) - (e.nina % fase.w)) + Math.abs(Math.floor(p / fase.w) - Math.floor(e.nina / fase.w));
+    if (d > 2 || p < 0 || (fase.luz[p] === '#' && fase.breu[p] === '#')) return false;
+    e.giz = p;
+  } else if (poder === 'fio') {
+    if (a.d === undefined) return false;
+    let p = e.nina;
+    for (let i = 0; i < 3; i++) {
+      p = vizinho(fase, p, a.d);
+      if (p < 0 || m.terreno[p] === '#') return false;
+      if (objetoEm(e, p)) break;
+    }
+    if (!objetoEm(e, p)) return false;
+    const para = vizinho(fase, p, (a.d + 2) % 4);
+    if (!cabe(fase, e, para, m.terreno[para]!)) return false;
+    mover(e, p, para);
+  } else if (poder === 'cantiga') {
+    if (a.d === undefined) return false;
+    let algum = false;
+    // Quem está mais à frente anda primeiro, para a fila não travar.
+    const ordem = e.quietos.filter((q) => q.pos >= 0).sort((x, y) => (a.d === 0 || a.d === 3 ? x.pos - y.pos : y.pos - x.pos));
+    for (const q of ordem) {
+      const para = vizinho(fase, q.pos, a.d);
+      if (para < 0 || !cabe(fase, e, para, m.terreno[para]!)) continue;
+      q.pos = para;
+      algum = true;
+    }
+    if (!algum) return false;
+  } else {
+    if (a.d === undefined || e.eco !== -1) return false;
+    const para = vizinho(fase, e.nina, a.d);
+    if (para < 0 || m.terreno[para] === '_' || !cabe(fase, e, para, m.terreno[para]!)) return false;
+    e.eco = para;
+  }
+  ev.push({ t: 'poder', poder });
+  return true;
+}
+
 /** Ação do jogador. Devolve false se for inválida (não gasta turno). */
 function agir(fase: Fase, e: Estado, a: Acao, r: Regras, ev: Evento[]): boolean {
   if (a.t === 'esperar') return true;
+  if (a.t === 'poder') return usarPoder(fase, e, a, r, ev);
   if (a.t === 'chamar' || a.t === 'vaga') {
     const destino = a.t === 'chamar' ? e.nina : a.p;
     if (a.t === 'chamar' && e.vaga < 0) return false;
@@ -90,8 +179,9 @@ function agir(fase: Fase, e: Estado, a: Acao, r: Regras, ev: Evento[]): boolean 
   }
   const alvo = vizinho(fase, e.nina, a.d);
   if (alvo < 0) return false;
-  const { terreno } = mundo(fase, e, r);
-  const t = terreno[alvo]!;
+  const m = mundo(fase, e, r);
+  const terreno = m.terreno;
+  const t = sob(fase, e, m, alvo, r);
   if (t === '#' || t === '_' || portaFechada(e, t)) return false;
   const alavanca = (fase.json.alavancas ?? []).findIndex((l) => l.em[1] * fase.w + l.em[0] === alvo);
   if (alavanca >= 0) {
@@ -104,7 +194,7 @@ function agir(fase: Fase, e: Estado, a: Acao, r: Regras, ev: Evento[]): boolean 
   const q = quietoEm(e, alvo);
   const lanterna = e.lanternas.indexOf(alvo);
   const espelho = e.espelhos.indexOf(alvo);
-  if (c >= 0 || q >= 0 || lanterna >= 0 || espelho >= 0) {
+  if (!e.sombra && (c >= 0 || q >= 0 || lanterna >= 0 || espelho >= 0)) {
     if (r.semEmpurrar || (q >= 0 && !e.quietos[q]!.estatua)) return false;
     const dest = vizinho(fase, alvo, a.d);
     if (dest < 0) return false;
@@ -119,7 +209,24 @@ function agir(fase: Fase, e: Estado, a: Acao, r: Regras, ev: Evento[]): boolean 
   } else if (objetoEm(e, alvo)) return false;
   if (terreno[e.nina] === 'r') quebrar(e, e.nina, ev);
   e.nina = alvo;
-  if (e.vaga === alvo) e.vaga = -1;
+  if (e.vaga === alvo) {
+    e.vaga = -1;
+    e.sombra = false;
+  }
+  for (const par of fase.json.passagens ?? []) {
+    const [x, y] = par.map((p) => p[1] * fase.w + p[0]) as [number, number];
+    const outra = alvo === x ? y : alvo === y ? x : -1;
+    if (outra < 0 || ocupado(fase, e, outra)) continue;
+    e.nina = outra;
+    ev.push({ t: 'passou', de: alvo, para: outra });
+    if (e.vaga === outra) e.vaga = -1;
+    break;
+  }
+  // O eco repete o passo, se couber.
+  if (e.eco >= 0) {
+    const para = vizinho(fase, e.eco, a.d);
+    if (para >= 0 && cabe(fase, e, para, terreno[para]!)) e.eco = para;
+  }
   ev.push({ t: 'andou' });
   return true;
 }
@@ -129,6 +236,29 @@ function assentar(fase: Fase, e: Estado, r: Regras, ev: Evento[]): { lit: boolea
   for (;;) {
     const m = mundo(fase, e, r);
     let caiu = false;
+    // No andar de cima, o que cai aparece na mesma casa do de baixo, se houver onde.
+    const abaixo = (p: number): number => {
+      if (fase.json.andares !== 2 || p < 0 || p >= (fase.w * fase.h) / 2 || m.terreno[p] !== '_') return -1;
+      const q = p + (fase.w * fase.h) / 2;
+      const t = m.terreno[q]!;
+      return t === '#' || t === '>' || portaFechada(e, t) || ocupado(fase, e, q) || q === e.nina ? -1 : q;
+    };
+    for (const lista of [e.caixas, e.olhos, e.lanternas, e.espelhos]) {
+      for (let i = 0; i < lista.length && !caiu; i++) {
+        const q = abaixo(lista[i]!);
+        if (q < 0) continue;
+        ev.push({ t: 'desceu', de: lista[i]!, para: q });
+        lista[i] = q;
+        caiu = true;
+      }
+    }
+    for (const x of e.quietos) {
+      const q = caiu ? -1 : abaixo(x.pos);
+      if (q < 0) continue;
+      ev.push({ t: 'desceu', de: x.pos, para: q });
+      x.pos = q;
+      caiu = true;
+    }
     const derrubar = (p: number): boolean => {
       if (p < 0 || m.terreno[p] !== '_') return false;
       const versaoLuz = r.soCamada ? r.soCamada === 'luz' : m.lit[p]!;
@@ -154,6 +284,16 @@ function assentar(fase: Fase, e: Estado, r: Regras, ev: Evento[]): { lit: boolea
     for (let i = 0; i < e.olhos.length && !caiu; i++) {
       if (derrubar(e.olhos[i]!)) {
         e.olhos[i] = -1;
+        caiu = true;
+      }
+    }
+    if (e.eco >= 0 && !caiu && derrubar(e.eco)) {
+      e.eco = -2;
+      caiu = true;
+    }
+    for (const b of [...e.bois, ...e.ceras]) {
+      if (!caiu && derrubar(b.pos)) {
+        b.pos = -1;
         caiu = true;
       }
     }
@@ -221,6 +361,7 @@ function rumo(fase: Fase, de: number, ate: number): number[] {
 }
 
 function voarMariposas(fase: Fase, e: Estado, terreno: Terreno[]): void {
+  if (e.vaga === -2) return;
   const alvo = posVaga(e);
   e.mariposas.forEach((de, i) => {
     if (de === alvo) return;
@@ -235,10 +376,102 @@ function voarMariposas(fase: Fase, e: Estado, terreno: Terreno[]): void {
   });
 }
 
+/** Primeira direção em que `de` enxerga Nina em linha reta, ou -1. */
+function mira(fase: Fase, e: Estado, terreno: Terreno[], de: number): number {
+  const caminho = entre(fase, de, e.nina);
+  if (!caminho || !caminho.every((p) => !opaco(e, p, terreno[p]!))) return -1;
+  const dx = (e.nina % fase.w) - (de % fase.w);
+  const dy = e.nina - de;
+  return dx === 0 ? (dy < 0 ? 0 : 2) : dx > 0 ? 1 : 3;
+}
+
+/** O boi prepara, investe e fica tonto. Devolve verdadeiro se atropelou Nina. */
+function andarBois(fase: Fase, e: Estado, r: Regras, ev: Evento[]): boolean {
+  let pegou = false;
+  for (const b of e.bois) {
+    if (b.pos < 0 || r.semBoi) continue;
+    const { terreno } = mundo(fase, e, r);
+    if (b.tonto > 0) {
+      b.tonto--;
+      continue;
+    }
+    if (b.rumo < 0) {
+      b.rumo = mira(fase, e, terreno, b.pos);
+      continue;
+    }
+    const de = b.pos;
+    for (;;) {
+      const p = vizinho(fase, b.pos, b.rumo);
+      if (p < 0) break;
+      if (p === e.nina) {
+        pegou = true;
+        b.pos = p;
+        break;
+      }
+      const t = terreno[p]!;
+      if (t === '_') {
+        // Não freia: cai no vazio e o tapa.
+        b.pos = p;
+        break;
+      }
+      if (fase.luz[p] === 'p' && !e.quebrado.includes(p)) {
+        e.quebrado.push(p);
+        e.quebrado.sort((x, y) => x - y);
+        ev.push({ t: 'quebrou', em: p });
+        break;
+      }
+      if (objetoEm(e, p)) {
+        const alem = vizinho(fase, p, b.rumo);
+        if (alem >= 0 && cabe(fase, e, alem, terreno[alem]!)) mover(e, p, alem);
+        break;
+      }
+      if (t === '#' || t === '>' || portaFechada(e, t)) break;
+      b.pos = p;
+    }
+    ev.push({ t: 'investiu', de, para: b.pos });
+    b.rumo = -1;
+    b.tonto = 2;
+  }
+  return pegou;
+}
+
+/** A boneca de cera anda iluminada até a Vaga. Devolve verdadeiro se tocou Nina. */
+function andarCeras(fase: Fase, e: Estado, r: Regras, ev: Evento[]): boolean {
+  let pegou = false;
+  for (const c of e.ceras) {
+    if (c.pos < 0 || r.semCera || e.vaga === -2) continue;
+    const m = mundo(fase, e, r);
+    if (!m.lit[c.pos]) continue;
+    const alvo = posVaga(e);
+    if (c.pos === alvo) continue;
+    for (const d of rumo(fase, c.pos, alvo)) {
+      const p = vizinho(fase, c.pos, d);
+      if (p < 0 || ocupado(fase, e, p)) continue;
+      const t = m.terreno[p]!;
+      // Só com a última gota ela se atreve sobre o vazio.
+      if (t === '#' || t === '>' || portaFechada(e, t) || (t === '_' && c.gotas > 1)) continue;
+      c.pos = p;
+      c.gotas--;
+      if (p === e.nina) pegou = true;
+      else if (c.gotas === 0) {
+        if (t === '_') {
+          const lista = m.lit[p] ? e.cheioLuz : e.cheioBreu;
+          lista.push(p);
+          lista.sort((x, y) => x - y);
+        }
+        ev.push({ t: 'derreteu', em: p });
+        c.pos = -1;
+      }
+      break;
+    }
+  }
+  return pegou;
+}
+
 /** Há um Olho iluminado vendo Nina em linha reta? */
 export function olhar(fase: Fase, e: Estado, m: { lit: boolean[]; terreno: Terreno[] }): number {
   return e.olhos.findIndex((o) => {
-    if (o < 0 || !m.lit[o] || m.terreno[o] === '#') return false;
+    if (e.sombra || o < 0 || !m.lit[o] || m.terreno[o] === '#') return false;
     const caminho = entre(fase, o, e.nina);
     return !!caminho && caminho.every((p) => !opaco(e, p, m.terreno[p]!));
   });
@@ -263,14 +496,22 @@ function atualizarPlacas(fase: Fase, e: Estado, terreno: Terreno[], r: Regras, e
   return mudou;
 }
 
-function julgar(fase: Fase, e: Estado, m: { lit: boolean[]; terreno: Terreno[] }, ev: Evento[]): void {
-  const t = m.terreno[e.nina]!;
+function julgar(
+  fase: Fase,
+  e: Estado,
+  m: { lit: boolean[]; terreno: Terreno[] },
+  r: Regras,
+  ev: Evento[],
+  atropelo: 'boi' | 'cera' | null = null,
+): void {
+  const t = sob(fase, e, m, e.nina, r);
   const q = quietoEm(e, e.nina);
-  const causa = t === '#' ? 'parede' : t === '_' ? 'vazio' : q >= 0 ? 'quieto' : null;
+  const espinho = (t === 's' && e.turno % 2 === 0) || (t === 'z' && e.turno % 2 === 1);
+  const causa = atropelo ?? (t === '#' ? 'parede' : t === '_' ? 'vazio' : q >= 0 ? 'quieto' : espinho ? 'espinho' : null);
   if (causa) {
     e.status = 'morreu';
     ev.push({ t: 'morreu', causa });
-  } else if (t === '>') {
+  } else if (t === '>' && (e.vaga === -1 || e.vaga === -2)) {
     e.status = 'venceu';
     ev.push({ t: 'venceu' });
   } else if (olhar(fase, e, m) >= 0) {
@@ -291,9 +532,12 @@ export function passo(fase: Fase, anterior: Estado, acao: Acao, r: Regras = {}):
   e.turno++;
   let m = assentar(fase, e, r, ev);
   petrificar(e, m, ev);
-  if (e.quietos.length || e.mariposas.length) {
+  let atropelo: 'boi' | 'cera' | null = null;
+  if (e.quietos.length || e.mariposas.length || e.bois.length || e.ceras.length) {
     andarQuietos(fase, e, r, m);
     voarMariposas(fase, e, m.terreno);
+    if (andarCeras(fase, e, r, ev)) atropelo = 'cera';
+    if (andarBois(fase, e, r, ev)) atropelo = 'boi';
     m = assentar(fase, e, r, ev); // quietos que andaram mudam as sombras
     petrificar(e, m, ev);
   }
@@ -301,7 +545,7 @@ export function passo(fase: Fase, anterior: Estado, acao: Acao, r: Regras = {}):
     m = assentar(fase, e, r, ev);
     petrificar(e, m, ev);
   }
-  julgar(fase, e, m, ev);
+  julgar(fase, e, m, r, ev, atropelo);
   return { estado: e, eventos: ev };
 }
 
@@ -311,7 +555,7 @@ export function estadoInicial(fase: Fase, r: Regras = {}): Estado {
   let m = assentar(fase, e, r, ev);
   for (const q of e.quietos) q.estatua = q.pos >= 0 && m.lit[q.pos]!;
   if (atualizarPlacas(fase, e, m.terreno, r, ev)) m = assentar(fase, e, r, ev);
-  julgar(fase, e, m, ev);
+  julgar(fase, e, m, r, ev);
   return e;
 }
 
@@ -323,8 +567,14 @@ export function acoes(fase: Fase, e: Estado, r: Regras = {}): Acao[] {
     { t: 'andar', d: 2 },
     { t: 'andar', d: 3 },
   ];
-  if (e.quietos.length || e.mariposas.length) l.push({ t: 'esperar' });
-  if (!r.semVaga) {
+  if (e.quietos.length || e.mariposas.length || e.bois.length || e.ceras.length || fase.luz.some((t) => t === 's' || t === 'z')) l.push({ t: 'esperar' });
+  const poder = fase.json.poder;
+  if (poder && !r.semPoder) {
+    if (poder === 'fio' || poder === 'cantiga' || poder === 'eco') for (const d of [0, 1, 2, 3] as const) l.push({ t: 'poder', d });
+    else if (poder === 'giz') for (let p = 0; p < fase.w * fase.h; p++) l.push({ t: 'poder', p });
+    else l.push({ t: 'poder' });
+  }
+  if (!r.semVaga && e.vaga !== -2) {
     if (e.vaga >= 0) l.push({ t: 'chamar' });
     const de = posVaga(e);
     const x = de % fase.w;

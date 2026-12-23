@@ -13,6 +13,17 @@ const $ = <T extends HTMLElement = HTMLElement>(id: string): T => document.getEl
 const ARRASTE = 24;
 const SEGURAR = 420;
 
+/** Um desenho por poder: chama, troca, giz, fio, sino, boneco duplo e meia-lua. */
+const ICONES = {
+  pavio: 'M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9ZM12 17v4',
+  troca: 'M7 7h11l-3-3M17 17H6l3 3',
+  giz: 'M5 19l3-1 11-11-2-2L6 16ZM14 8l2 2',
+  fio: 'M4 20c6-2 2-10 9-11s5-4 7-6M17 3h3v3',
+  cantiga: 'M9 18V6l10-2v12M9 18a3 3 0 1 1-3-3c2 0 3 1 3 3ZM19 16a3 3 0 1 1-3-3c2 0 3 1 3 3Z',
+  eco: 'M9 7a3 3 0 1 0 0 .1M4 20l5-8 5 8M16 7a2.5 2.5 0 1 0 0 .1M14 13l2-2 4 8',
+  sombra: 'M19 14a8 8 0 1 1-9-10 7 7 0 0 0 9 10Z',
+} as const;
+
 export class Jogo {
   readonly salvo = carregar();
   fase: Fase = FASES[0]!;
@@ -34,6 +45,10 @@ export class Jogo {
     $('reiniciar').addEventListener('click', () => this.reiniciar());
     $('dica').addEventListener('click', () => this.abrirDica());
     $('pausa').addEventListener('click', () => this.telaPausa());
+    $('poder').addEventListener('click', () => {
+      this.som.acordar();
+      this.usarPoder();
+    });
     this.abrir(this.salvo.atual, false);
     this.telaTitulo();
   }
@@ -52,6 +67,7 @@ export class Jogo {
     this.fase = FASES[Math.min(Math.max(id, 1), FASES.length) - 1]!;
     this.estado = estadoInicial(this.fase);
     this.historico = [];
+    this.armado = false;
     this.dicas = 0;
     this.travado = false;
     this.salvo.atual = this.fase.json.id;
@@ -75,7 +91,34 @@ export class Jogo {
     }
   }
 
+  private armado = false;
+
+  private atualizarPoder(): void {
+    const botao = $<HTMLButtonElement>('poder');
+    const poder = this.fase.json.poder;
+    botao.hidden = !poder;
+    if (!poder) return;
+    botao.querySelector('path')!.setAttribute('d', ICONES[poder]);
+    botao.setAttribute('aria-label', t('poder'));
+    botao.setAttribute('aria-pressed', String(this.armado));
+    botao.classList.toggle('armado', this.armado);
+  }
+
+  /** Poder sem alvo age na hora; os outros esperam o próximo deslizar ou toque. */
+  usarPoder(): void {
+    const poder = this.fase.json.poder;
+    if (!poder || this.travado) return;
+    if (poder === 'pavio' || poder === 'troca' || poder === 'sombra') {
+      if (!this.agir({ t: 'poder' })) this.som.negar();
+    } else {
+      this.armado = !this.armado;
+      this.som.toque();
+      this.atualizarPoder();
+    }
+  }
+
   private atualizarCabecalho(): void {
+    this.atualizarPoder();
     $('numero').textContent = String(this.fase.json.id);
     $('nome').textContent = tx(this.fase.json.nome);
     $<HTMLButtonElement>('desfazer').disabled = this.historico.length === 0;
@@ -97,12 +140,16 @@ export class Jogo {
     this.cena.animar(estado, eventos);
     this.atualizarCabecalho();
     const superficie = this.superficie();
+    // Na escada sem a Vaga: ela brilha, pedindo para ser levada.
+    if (estado.status === 'jogando' && estado.vaga >= 0 && mundo(this.fase, estado).terreno[estado.nina] === '>') this.cena.emocionar();
     for (const e of eventos) {
       if (e.t === 'andou') this.som.passo(superficie);
       else if (e.t === 'empurrou') this.som.empurrar();
       else if (e.t === 'voou') this.som.voar(Math.abs((e.para % this.fase.w) - (e.de % this.fase.w)) + Math.abs(Math.floor(e.para / this.fase.w) - Math.floor(e.de / this.fase.w)));
       else if (e.t === 'caiu' || e.t === 'quebrou') this.som.cair();
       else if (e.t === 'alavanca') this.som.porta(true);
+      else if (e.t === 'investiu' || e.t === 'desceu') this.som.cair();
+      else if (e.t === 'poder' || e.t === 'passou') this.som.toque();
       else if (e.t === 'porta') this.som.porta(e.aberta);
       else if (e.t === 'morreu') this.morrer();
       else if (e.t === 'venceu') this.vencer();
@@ -174,6 +221,12 @@ export class Jogo {
   // ---------------- gestos ----------------
 
   andar(d: Direcao): void {
+    if (this.armado && this.fase.json.poder !== 'giz') {
+      this.armado = false;
+      if (!this.agir({ t: 'poder', d })) this.som.negar();
+      this.atualizarPoder();
+      return;
+    }
     if (!this.agir({ t: 'andar', d }) && !this.travado) {
       this.cena.recusar([0, 1, 0, -1][d]!, [-1, 0, 1, 0][d]!);
       this.som.negar();
@@ -182,6 +235,12 @@ export class Jogo {
 
   tocar(p: number): void {
     if (p < 0 || this.travado) return;
+    if (this.armado && this.fase.json.poder === 'giz') {
+      this.armado = false;
+      if (!this.agir({ t: 'poder', p })) this.som.negar();
+      this.atualizarPoder();
+      return;
+    }
     const emVaga = p === posVaga(this.estado);
     const acao: Acao = p === this.estado.nina || (emVaga && this.estado.vaga >= 0) ? { t: 'chamar' } : { t: 'vaga', p };
     const ok = this.agir(acao);
@@ -236,6 +295,7 @@ export class Jogo {
       else if (e.key === 'z') this.desfazer();
       else if (e.key === 'r') this.reiniciar();
       else if (e.key === ' ') this.agir({ t: 'esperar' });
+      else if (e.key === 'p') this.usarPoder();
     });
   }
 

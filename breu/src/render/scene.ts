@@ -6,7 +6,7 @@ import { olhar } from '../core/step.ts';
 import { brilho, desenharGuardada, desenharLampiao, Nina, Vaga } from './actors.ts';
 import { contornoOutra, pintarCamada } from './paint.ts';
 import { amortecer, canvas, sorteio } from './util.ts';
-import { desenharAlavanca, desenharCulpado, desenharEspelho, desenharFarol, desenharLanterna, desenharMariposa, desenharOlhar, desenharOlho, desenharQuieto } from './criaturas.ts';
+import { desenharBoi, desenharCera, desenharEco, desenharGiz, desenharAlavanca, desenharCulpado, desenharEspelho, desenharFarol, desenharLanterna, desenharMariposa, desenharOlhar, desenharOlho, desenharQuieto } from './criaturas.ts';
 import type { Estilo } from './estilos/base.ts';
 import { tinta } from './estilos/tinta.ts';
 import { Veu } from './veil.ts';
@@ -61,6 +61,10 @@ export class Cena {
   private espelhos: Graphics[] = [];
   private alavancas: Graphics[] = [];
   private feixes!: Graphics;
+  private bois: Graphics[] = [];
+  private ceras: Graphics[] = [];
+  private eco!: Graphics;
+  private giz!: Graphics;
   private culpado: { g: Graphics; t: number } | null = null;
   private lampioes: { g: Graphics; halo: Sprite }[] = [];
   private particulas: Particula[] = [];
@@ -256,7 +260,11 @@ export class Cena {
     this.quietos = estado.quietos.map((q) => criar(q.pos));
     this.olhos = estado.olhos.map(criar);
     this.mariposas = estado.mariposas.map(criar);
+    this.giz = criar(0);
     this.lanternas = estado.lanternas.map(criar);
+    this.bois = estado.bois.map((b) => criar(b.pos));
+    this.ceras = estado.ceras.map((c) => criar(c.pos));
+    this.eco = criar(estado.eco);
     this.espelhos = estado.espelhos.map(criar);
     const em = (p: [number, number]): number => p[1] * fase.w + p[0];
     this.alavancas = (fase.json.alavancas ?? []).map((l) => criar(em(l.em)));
@@ -326,6 +334,21 @@ export class Cena {
       const g = this.espelhos[i]!;
       if (mover(g, p)) desenharEspelho(g, s, this.fase.json.espelhos![i]!.tipo);
     });
+    e.bois.forEach((b, i) => {
+      const g = this.bois[i]!;
+      if (mover(g, b.pos)) desenharBoi(g, s, tempo, b.rumo, b.tonto);
+    });
+    e.ceras.forEach((c, i) => {
+      const g = this.ceras[i]!;
+      if (mover(g, c.pos)) desenharCera(g, s, tempo, c.gotas, !!this.lit[c.pos]);
+    });
+    if (mover(this.eco, e.eco)) desenharEco(this.eco, s, tempo);
+    this.giz.visible = e.giz >= 0;
+    if (e.giz >= 0) {
+      const c = this.centro(e.giz);
+      this.giz.position.set(c.x, c.y);
+      desenharGiz(this.giz, s);
+    }
     this.alavancas.forEach((g, i) => desenharAlavanca(g, s, e.alavancas[i]!));
     this.feixes.clear();
     for (const f of this.fase.json.fachos ?? []) {
@@ -410,6 +433,15 @@ export class Cena {
       this.pulo = 1;
     }
     for (const e of eventos) {
+      if (e.t === 'passou') {
+        const c = this.centro(e.para);
+        this.nina.position.set(c.x, c.y);
+        this.nina.assentar();
+        if (estado.vaga === -1) {
+          this.vaga.position.set(c.x + this.s * 0.3, c.y - this.s * 0.36);
+          this.vaga.assentar();
+        }
+      }
       if (e.t === 'voou') {
         const dist = Math.hypot(this.centro(e.para).x - this.vaga.x, this.centro(e.para).y - this.vaga.y) / this.s;
         this.voo = { de: { x: this.vaga.x, y: this.vaga.y }, k: 0, dur: 0.16 + dist * 0.04 };
@@ -556,6 +588,9 @@ export class Cena {
       this.vaga.x = amortecer(this.vaga.x, v.x, 16, dt);
       this.vaga.y = amortecer(this.vaga.y, v.y, 16, dt);
     }
+    this.vaga.visible = this.estado.vaga !== -2;
+    this.vaga.scale.set(this.estado.pavio ? 0.7 : 1);
+    this.nina.corpoAlpha(this.estado.sombra ? 0.45 : 1);
     this.vaga.desenhar(s, this.tempo, dt, this.movimento);
 
     this.criaturas(dt);
