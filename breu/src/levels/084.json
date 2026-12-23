@@ -1,0 +1,62 @@
+{
+ "id": 84,
+ "nome": {
+  "pt": "Quem ficou acordado",
+  "en": "Who stayed up"
+ },
+ "ideia": {
+  "pt": "A luz grande do vidro acorda o Olho: é preciso saber quando tirá-la de dentro.",
+  "en": "The big light in the glass wakes the Eye: you must know when to take her out."
+ },
+ "principal": [
+  "lanterna",
+  "vaga"
+ ],
+ "luz": [
+  "##>##",
+  "##.##",
+  ".._..",
+  "....#",
+  "..#..",
+  "....."
+ ],
+ "breu": [
+  "##>##",
+  "##.##",
+  "...._",
+  "._..#",
+  "_.#..",
+  "....."
+ ],
+ "nina": [
+  4,
+  5
+ ],
+ "vaga": "junto",
+ "lanternas": [
+  [
+   3,
+   5
+  ]
+ ],
+ "olhos": [
+  [
+   3,
+   4
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "Luz grande também acorda quem não devia.",
+   "en": "A big light also wakes what should sleep."
+  },
+  {
+   "pt": "Empurre o lampião para longe do Olho antes de encher o vidro de novo.",
+   "en": "Push the lamp away from the Eye before filling the glass again."
+  },
+  {
+   "pt": "Entre e saia do lampião, empurre-o até o canto esquerdo e suba no escuro dele.",
+   "en": "Move Vaga in and out of the lamp, push it to the left corner and climb."
+  }
+ ]
+}

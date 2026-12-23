@@ -1,69 +1,13 @@
 {
  "id": 28,
- "nome": {
-  "pt": "Peso emprestado",
-  "en": "Borrowed weight"
- },
- "ideia": {
-  "pt": "A caixa e o gato podem ser anteparo ou peso; a questão é quem fica com cada serviço.",
-  "en": "Box and cat can each be screen or weight; the question is who gets which job."
- },
- "principal": [
-  "caixa",
-  "placa",
-  "vaga"
- ],
- "luz": [
-  "##>##",
-  "##A##",
-  "#....",
-  ".....",
-  "a....",
-  "....."
- ],
- "breu": [
-  "##>##",
-  "##A##",
-  "#....",
-  ".....",
-  "a....",
-  "....."
- ],
- "nina": [
-  2,
-  5
- ],
+ "nome": {"pt": "A travessia do sapo", "en": "The toad crosses"},
+ "ideia": {"pt": "O vulto só atravessa a raiz de noite, e é o peso que falta deste lado.", "en": "The shape only crosses the root by night, and it is the weight missing on this side."},
+ "principal": ["quieto", "planta", "placa"],
+ "luz": ["##>##", "##A##", "#...#", "#a..#", "##_##", "##.##", "##.##"],
+ "breu": ["##>##", "##A##", "#...#", "#a..#", "##_##", "##.##", "##.##"],
+ "nina": [3, 2],
  "vaga": "junto",
- "mariposas": [
-  [
-   0,
-   5
-  ]
- ],
- "olhos": [
-  [
-   4,
-   4
-  ]
- ],
- "caixas": [
-  [
-   2,
-   2
-  ]
- ],
- "dicas": [
-  {
-   "pt": "O gato vai aonde a Vaga for.",
-   "en": "The cat goes wherever Vaga goes."
-  },
-  {
-   "pt": "Ele também pesa.",
-   "en": "It weighs something too."
-  },
-  {
-   "pt": "Ponha um deles na laje e o outro entre você e o Olho.",
-   "en": "Put one on the slab and the other between you and the Eye."
-  }
- ]
+ "quietos": [[2, 6]],
+ "plantas": [[2, 4]],
+ "dicas": [{"pt": "Falta um peso deste lado.", "en": "There is a weight missing on this side."}, {"pt": "O sapo só anda no escuro, e a ponte só existe no escuro.", "en": "The toad only walks in the dark, and the bridge only exists in the dark."}, {"pt": "Pise na laje, mande a luz para o alto e espere o sapo tomar o seu lugar.", "en": "Stand on the slab, send the light high and wait for the toad to take your place."}]
 }

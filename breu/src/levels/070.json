@@ -1,0 +1,56 @@
+{
+ "id": 70,
+ "nome": {
+  "pt": "A janela de baixo",
+  "en": "The downstairs window"
+ },
+ "ideia": {
+  "pt": "A laje só existe iluminada: o lampião solto acende o chão em que pousa e ainda pesa nele.",
+  "en": "The slab only exists when lit: the loose lamp lights the floor it sits on and weighs it down."
+ },
+ "principal": [
+  "placa",
+  "caixa"
+ ],
+ "luz": [
+  "##>##",
+  "##A##",
+  "#...#",
+  "#...#",
+  "#a.##",
+  "##.##"
+ ],
+ "breu": [
+  "##>##",
+  "##A##",
+  "#...#",
+  "#...#",
+  "#..##",
+  "##.##"
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": "nenhuma",
+ "lanternas": [
+  [
+   2,
+   3
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "Há uma laje que só aparece na claridade.",
+   "en": "A slab only shows in the light."
+  },
+  {
+   "pt": "O lampião se empurra. Ele pesa e ilumina ao mesmo tempo.",
+   "en": "The lamp can be pushed. It weighs and shines at once."
+  },
+  {
+   "pt": "Leve o lampião até a laje e deixe ele lá.",
+   "en": "Take the lamp to the slab and leave it there."
+  }
+ ]
+}

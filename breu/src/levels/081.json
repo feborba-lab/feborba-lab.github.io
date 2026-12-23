@@ -1,0 +1,15 @@
+{
+ "id": 81,
+ "nome": { "pt": "De volta", "en": "Back again" },
+ "ideia": { "pt": "Ela só vem em linha reta: ande até onde ela possa ver você.", "en": "She only comes in a straight line: walk to where she can see you." },
+ "principal": ["vaga"],
+ "luz": ["##>##", "##.##", "##.##", "##._.", "##.##", "##.##"],
+ "breu": ["##>##", "##.##", "##_##", "##._.", "##.##", "##.##"],
+ "nina": [2, 5],
+ "vaga": [4, 3],
+ "dicas": [
+  { "pt": "Ela está ali do lado, esperando.", "en": "She is just off to the side, waiting." },
+  { "pt": "Fique na mesma linha que ela.", "en": "Stand in the same row as her." },
+  { "pt": "Ande até o cruzamento e toque na Nina.", "en": "Walk to the crossing and tap Nina." }
+ ]
+}

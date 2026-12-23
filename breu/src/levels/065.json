@@ -1,0 +1,56 @@
+{
+ "id": 65,
+ "nome": {
+  "pt": "A rua de casa",
+  "en": "Our street"
+ },
+ "ideia": {
+  "pt": "Três palitos para quatro buracos: um deles só tem chão apagado.",
+  "en": "Three matches for four holes: one of them only has floor when dark."
+ },
+ "principal": [
+  "poder",
+  "duplas"
+ ],
+ "luz": [
+  "#>###",
+  "#.###",
+  "#...#",
+  "###.#",
+  "#_..#",
+  "#.###",
+  "#...#",
+  "###.#"
+ ],
+ "breu": [
+  "#>###",
+  "#.###",
+  "#_._#",
+  "###.#",
+  "#.._#",
+  "#.###",
+  "#...#",
+  "###.#"
+ ],
+ "nina": [
+  3,
+  7
+ ],
+ "vaga": "nenhuma",
+ "poder": "fosforo",
+ "palitos": 3,
+ "dicas": [
+  {
+   "pt": "São mais buracos do que palitos.",
+   "en": "There are more holes than matches."
+  },
+  {
+   "pt": "Um dos trechos se atravessa sem luz. Esperar também conta.",
+   "en": "One stretch is crossed with no light. Waiting counts too."
+  },
+  {
+   "pt": "Passe o primeiro no escuro. Depois risque um palito para cada buraco, deixando a chama morrer quando precisar.",
+   "en": "Cross the first in the dark. Then one match per hole, letting the flame die when you need."
+  }
+ ]
+}

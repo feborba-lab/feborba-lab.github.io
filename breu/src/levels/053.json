@@ -1,0 +1,78 @@
+{
+ "id": 53,
+ "nome": {
+  "pt": "A pedra que afundou",
+  "en": "The stone that sank"
+ },
+ "ideia": {
+  "pt": "Pedra não boia: a maré é o único jeito de tirar o sapo do caminho.",
+  "en": "Stone does not float: the tide is the only way to get the toad out of the way."
+ },
+ "principal": [
+  "mare",
+  "quieto"
+ ],
+ "luz": [
+  "##>##",
+  "##A##",
+  "##.##",
+  ".a...",
+  "c#._#",
+  "##.##"
+ ],
+ "breu": [
+  "##>##",
+  "##A##",
+  "##.##",
+  ".a...",
+  "c#..#",
+  "##.##"
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": [
+  4,
+  3
+ ],
+ "quietos": [
+  [
+   2,
+   2
+  ]
+ ],
+ "poco": [
+  [
+   0,
+   4
+  ],
+  [
+   2,
+   4
+  ]
+ ],
+ "alavancas": [
+  {
+   "em": [
+    0,
+    3
+   ],
+   "porta": "mare"
+  }
+ ],
+ "dicas": [
+  {
+   "pt": "O sapo não para de vir.",
+   "en": "The toad keeps coming."
+  },
+  {
+   "pt": "Caixa boia. Pedra afunda.",
+   "en": "A box floats. A stone sinks."
+  },
+  {
+   "pt": "Leve o sapo até um poço e suba a água com ele lá.",
+   "en": "Lead the toad onto a pool and raise the water while it is there."
+  }
+ ]
+}

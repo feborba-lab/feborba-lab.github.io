@@ -1,0 +1,13 @@
+{
+ "id": 32,
+ "nome": {"pt": "A caixa de brinquedos", "en": "The toy box"},
+ "ideia": {"pt": "A raiz aguenta a caixa: o peso também atravessa o vão.", "en": "The root can carry the box: weight crosses the gap too."},
+ "principal": ["planta", "caixa", "placa"],
+ "luz": ["##>##", "##A##", "#a..#", "##..#", "##_##", "##.##", "#..##"],
+ "breu": ["##>##", "##A##", "#a..#", "##..#", "##_##", "##.##", "#..##"],
+ "nina": [2, 6],
+ "vaga": "junto",
+ "caixas": [[2, 5]],
+ "plantas": [[2, 4]],
+ "dicas": [{"pt": "A laje está do outro lado do vão.", "en": "The slab is across the gap."}, {"pt": "A raiz leva a caixa, se a luz estiver longe.", "en": "The root carries the box, if the light is far."}, {"pt": "Deixe a Vaga no canto de baixo, empurre a caixa pela ponte e depois para o lado.", "en": "Leave Vaga in the lower corner, push the box over the bridge and then sideways."}]
+}

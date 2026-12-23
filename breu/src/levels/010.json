@@ -1,12 +1,12 @@
 {
  "id": 10,
  "nome": {
-  "pt": "Gato e olho",
-  "en": "Cat and eye"
+  "pt": "O gato na frente",
+  "en": "The cat in the way"
  },
  "ideia": {
-  "pt": "Sem caixa: o próprio gato, atraído pela luz, pode cegar o Olho.",
-  "en": "No box: the cat, lured by light, can blind the Eye."
+  "pt": "Não há caixa: o próprio gato, puxado pela luz, tapa a vista do Olho.",
+  "en": "There is no box: the cat itself, drawn by light, blocks the Eye."
  },
  "principal": [
   "vaga"
@@ -44,16 +44,16 @@
  ],
  "dicas": [
   {
-   "pt": "Ele também tapa a vista.",
-   "en": "It blocks sight too."
+   "pt": "O Olho não vê através de um gato.",
+   "en": "The Eye cannot see through a cat."
   },
   {
-   "pt": "Onde o gato precisa estar?",
-   "en": "Where does the cat need to be?"
+   "pt": "Onde o gato precisa ficar parado?",
+   "en": "Where does the cat need to stand?"
   },
   {
-   "pt": "Atraia o gato para junto do Olho e chame Vaga de volta.",
-   "en": "Lure the cat next to the Eye, then call Vaga back."
+   "pt": "Puxe o gato para junto do Olho e chame a Vaga de volta.",
+   "en": "Draw the cat next to the Eye, then call Vaga back."
   }
  ]
 }

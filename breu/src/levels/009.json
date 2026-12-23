@@ -1,12 +1,12 @@
 {
  "id": 9,
  "nome": {
-  "pt": "Caça-luz",
-  "en": "Light chaser"
+  "pt": "O gato do faroleiro",
+  "en": "The keeper's cat"
  },
  "ideia": {
-  "pt": "O gato barra a escada, mas vai para onde a luz for.",
-  "en": "The cat bars the stairs, but goes where the light goes."
+  "pt": "O gato tapa a escada, mas vai para onde a luz for.",
+  "en": "The cat blocks the stairs, but goes wherever the light goes."
  },
  "principal": [
   "vaga"
@@ -40,12 +40,12 @@
    "en": "It likes something."
   },
   {
-   "pt": "Leve a luz para o lado, e ele vai atrás.",
+   "pt": "Leve a luz para o lado e ele vai atrás.",
    "en": "Move the light aside and it follows."
   },
   {
-   "pt": "Suba um passo e mande Vaga para onde o gato possa ir.",
-   "en": "Step up and send Vaga where the cat can go."
+   "pt": "Suba um passo e mande a Vaga para onde o gato consiga ir.",
+   "en": "Step up and send Vaga somewhere the cat can reach."
   }
  ]
 }

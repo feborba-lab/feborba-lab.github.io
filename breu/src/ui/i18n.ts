@@ -32,8 +32,10 @@ const TEXTOS = {
   idioma: { pt: 'Idioma: português', en: 'Language: English' },
   sim: { pt: 'ligado', en: 'on' },
   nao: { pt: 'desligado', en: 'off' },
-  fimAmostra: { pt: 'A descida continua em breve.', en: 'The descent goes on soon.' },
-  fimAmostraSub: { pt: 'Você chegou ao fim dos andares prontos, de um total de 100.', en: 'You reached the last finished floor, out of 100.' },
+  fim: { pt: 'Fim', en: 'The end' },
+  reverFim: { pt: 'Rever o fim', en: 'Watch the ending' },
+  fimSub: { pt: 'Obrigado por descer até lá embaixo com ela.', en: 'Thank you for going all the way down with her.' },
+  creditos: { pt: 'Desenhos, sons e música deste jogo são feitos em código.', en: 'The drawings, sounds and music in this game are made in code.' },
   fechado: { pt: 'ainda fechado', en: 'still closed' },
   sala: { pt: 'Sala. Deslize para andar, toque para mandar a Vaga, segure para esperar.', en: 'Room. Swipe to walk, tap to send Vaga, hold to wait.' },
 } satisfies Record<string, Texto>;

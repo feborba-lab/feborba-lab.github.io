@@ -1,0 +1,67 @@
+{
+ "id": 91,
+ "nome": {
+  "pt": "Hora do jantar",
+  "en": "Supper bell"
+ },
+ "ideia": {
+  "pt": "O sino chama o sapo para o alcance do vidro; feito pedra, ele vira o chão que falta.",
+  "en": "The bell calls the frog within reach of the glass; turned to stone, it becomes the missing floor."
+ },
+ "principal": [
+  "sino"
+ ],
+ "luz": [
+  "##>#",
+  "##.#",
+  "#._.",
+  "#..#",
+  "#.._",
+  "#..."
+ ],
+ "breu": [
+  "##>#",
+  "##_#",
+  "#...",
+  "#._#",
+  "#...",
+  "#._."
+ ],
+ "nina": [
+  1,
+  3
+ ],
+ "vaga": "junto",
+ "lanternas": [
+  [
+   1,
+   2
+  ]
+ ],
+ "sinos": [
+  [
+   1,
+   4
+  ]
+ ],
+ "quietos": [
+  [
+   3,
+   4
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "O sapo atende quando chamam.",
+   "en": "The frog comes when called."
+  },
+  {
+   "pt": "Toque o sino e acenda o lampião quando ele chegar perto.",
+   "en": "Ring the bell and light the lamp when it comes close."
+  },
+  {
+   "pt": "Depois de pedra, empurre o sapo para o vão e passe por cima.",
+   "en": "Once it is stone, push the frog into the gap and walk over."
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "id": 33,
+ "nome": {"pt": "Pingos de vela", "en": "Drops of wax"},
+ "ideia": {"pt": "A boneca fecha o que é da luz; a raiz fecha o que é do escuro.", "en": "The doll closes what belongs to the light; the root closes what belongs to the dark."},
+ "principal": ["cera", "planta"],
+ "luz": ["##>##", "##_##", "#...#", "#___#", "#..##", "#..##"],
+ "breu": ["##>##", "##_##", "#...#", "#___#", "#..##", "#..##"],
+ "nina": [2, 5],
+ "vaga": "junto",
+ "ceras": [[3, 2], [1, 4]],
+ "plantas": [[2, 1]],
+ "dicas": [{"pt": "São dois buracos, e a raiz só resolve um.", "en": "There are two holes, and the root only solves one."}, {"pt": "A boneca anda para a Vaga e o último passo dela pode virar chão.", "en": "The doll walks to Vaga and its last step can become floor."}, {"pt": "Espere um turno, suba um passo e ponha a Vaga sobre o vão do meio.", "en": "Wait a turn, step up once and put Vaga over the middle gap."}]
+}

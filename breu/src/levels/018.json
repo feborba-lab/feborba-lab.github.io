@@ -1,67 +1,68 @@
 {
  "id": 18,
  "nome": {
-  "pt": "Cantiga",
-  "en": "Lullaby"
+  "pt": "A cantiga de dormir",
+  "en": "The bedtime song"
  },
  "ideia": {
-  "pt": "Cantando, os vultos dão um passo para onde se pede, até para dentro do vão.",
-  "en": "When you sing, the shapes step where asked, even into the gap."
+  "pt": "A mesma canção anda os dois sapos: um vira chão no buraco, o outro vira peso na pedra.",
+  "en": "One song moves both toads: one fills the hole, the other weighs on the stone."
  },
  "principal": [
-  "poder"
+  "poder",
+  "placa"
  ],
  "luz": [
   "##>##",
-  "##_##",
-  "#._.#",
+  "##A##",
+  "#a_.#",
   "#...#",
-  "##.##"
+  "#...#"
  ],
  "breu": [
   "##>##",
-  "##_##",
-  "#._.#",
+  "##A##",
+  "#a_.#",
   "#...#",
-  "##.##"
+  "#...#"
  ],
  "nina": [
   2,
   4
  ],
  "vaga": "nenhuma",
+ "poder": "cantiga",
  "quietos": [
   [
    1,
-   3
+   4
   ],
   [
-   3,
+   1,
    3
   ]
  ],
  "lampioes": [
   {
    "em": [
-    4,
-    3
+    0,
+    2
    ],
    "raio": 3
   }
  ],
- "poder": "cantiga",
  "dicas": [
   {
-   "pt": "O botão canta; deslize para escolher o lado.",
-   "en": "The button sings; swipe to choose the side."
+   "pt": "O botão canta. Depois deslize para o lado desejado.",
+   "en": "The button sings. Then swipe toward where you want."
   },
   {
-   "pt": "Todos andam juntos, até os de pedra.",
-   "en": "They all move together, even the stone ones."
+   "pt": "Os dois andam juntos, mesmo de pedra.",
+   "en": "Both move together, even as stone."
   },
   {
-   "pt": "São dois buracos para dois vultos.",
-   "en": "Two holes for two shapes."
+   "pt": "Um sapo vai para o buraco e o outro para a pedra da porta.",
+   "en": "One toad goes into the hole and the other onto the door stone."
   }
  ]
 }

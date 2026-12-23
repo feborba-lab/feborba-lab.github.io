@@ -1,12 +1,12 @@
 {
  "id": 13,
  "nome": {
-  "pt": "Trocar de lugar",
-  "en": "Trading places"
+  "pt": "Troca comigo",
+  "en": "Trade with me"
  },
  "ideia": {
-  "pt": "Trocar leva Nina até a Vaga e a Vaga até onde Nina estava; por isso importa onde se começa.",
-  "en": "Trading takes Nina to Vaga and Vaga to where Nina was, so where you start matters."
+  "pt": "Trocar leva Nina até a Vaga e deixa a Vaga onde Nina estava: importa de onde se sai.",
+  "en": "Trading takes Nina to Vaga and leaves Vaga behind: where you start matters."
  },
  "principal": [
   "poder"
@@ -47,16 +47,16 @@
  "poder": "troca",
  "dicas": [
   {
-   "pt": "O botão troca as duas de lugar.",
-   "en": "The button swaps you both."
+   "pt": "O botão novo faz as duas trocarem de lugar.",
+   "en": "The new button makes you two swap places."
   },
   {
-   "pt": "São dois vãos: serão duas trocas.",
-   "en": "Two gaps: two swaps."
+   "pt": "São dois buracos, então são duas trocas.",
+   "en": "Two gaps, so two swaps."
   },
   {
-   "pt": "Antes de trocar, pense onde a Vaga vai ficar depois.",
-   "en": "Before swapping, think about where Vaga will end up."
+   "pt": "Antes de trocar, pense onde a Vaga vai ficar.",
+   "en": "Before swapping, think about where Vaga will be left."
   }
  ]
 }

@@ -1,0 +1,79 @@
+{
+ "id": 51,
+ "nome": {
+  "pt": "Cada coisa no seu lugar",
+  "en": "Each thing in its place"
+ },
+ "ideia": {
+  "pt": "Só boia o que foi posto no poço enquanto ainda estava seco, e na casa certa.",
+  "en": "Only what was put in the pool while dry, on the right square, will float."
+ },
+ "principal": [
+  "mare",
+  "caixa"
+ ],
+ "luz": [
+  "##>##",
+  "##.##",
+  "##.##",
+  "##.##",
+  ".#...",
+  "....."
+ ],
+ "breu": [
+  "##>##",
+  "##.##",
+  "##.##",
+  "##.##",
+  ".#...",
+  "....."
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": "junto",
+ "poco": [
+  [
+   2,
+   2
+  ],
+  [
+   2,
+   3
+  ]
+ ],
+ "caixas": [
+  [
+   2,
+   4
+  ],
+  [
+   3,
+   4
+  ]
+ ],
+ "alavancas": [
+  {
+   "em": [
+    0,
+    4
+   ],
+   "porta": "mare"
+  }
+ ],
+ "dicas": [
+  {
+   "pt": "São dois poços, um depois do outro.",
+   "en": "There are two pools, one after the other."
+  },
+  {
+   "pt": "Encha só quando as duas caixas estiverem no lugar.",
+   "en": "Fill only when both boxes are in place."
+  },
+  {
+   "pt": "A primeira caixa vai até o poço de cima, a segunda fica no de baixo.",
+   "en": "The first box goes to the upper pool, the second stays in the lower one."
+  }
+ ]
+}

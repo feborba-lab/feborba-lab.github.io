@@ -1,0 +1,80 @@
+{
+ "id": 54,
+ "nome": {
+  "pt": "Fechar os olhos dele",
+  "en": "Closing its eyes"
+ },
+ "ideia": {
+  "pt": "A caixa posta na frente do farol põe o Olho na sombra.",
+  "en": "A box set in front of the beam puts the Eye in shadow."
+ },
+ "principal": [
+  "caixa",
+  "vaga"
+ ],
+ "luz": [
+  "##>##",
+  "##.##",
+  "#...#",
+  "##...",
+  "#...#",
+  "##.##"
+ ],
+ "breu": [
+  "##>##",
+  "##.##",
+  "#...#",
+  "##...",
+  "#...#",
+  "##.##"
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": "junto",
+ "olhos": [
+  [
+   4,
+   3
+  ]
+ ],
+ "caixas": [
+  [
+   2,
+   4
+  ]
+ ],
+ "fachos": [
+  {
+   "em": [
+    1,
+    5
+   ],
+   "d": 0
+  }
+ ],
+ "espelhos": [
+  {
+   "em": [
+    2,
+    2
+   ],
+   "tipo": "/"
+  }
+ ],
+ "dicas": [
+  {
+   "pt": "O farol mantém o Olho acordado.",
+   "en": "The beam keeps the Eye awake."
+  },
+  {
+   "pt": "A caixa também faz sombra para a luz.",
+   "en": "The box casts shadow on light too."
+  },
+  {
+   "pt": "Use a caixa e a Vaga para que nada acenda o Olho quando você estiver na linha dele.",
+   "en": "Use the box and Vaga so nothing lights the Eye while you are in its line."
+  }
+ ]
+}

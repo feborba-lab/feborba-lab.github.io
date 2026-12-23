@@ -1,0 +1,80 @@
+{
+ "id": 58,
+ "nome": {
+  "pt": "Uma luva na água",
+  "en": "A glove in the water"
+ },
+ "ideia": {
+  "pt": "A Vaga fraca não acorda o Olho: diminuir o pavio é o que deixa passar.",
+  "en": "A faint Vaga does not wake the Eye: lowering the wick is what lets you pass."
+ },
+ "principal": [
+  "mare",
+  "poder"
+ ],
+ "poder": "pavio",
+ "luz": [
+  "###>#",
+  "###.#",
+  "###.#",
+  "###.#",
+  "...c#",
+  "##.##",
+  "#..##"
+ ],
+ "breu": [
+  "###>#",
+  "###.#",
+  "###.#",
+  "###.#",
+  ".._c#",
+  "##.##",
+  "#..##"
+ ],
+ "nina": [
+  2,
+  6
+ ],
+ "vaga": "junto",
+ "olhos": [
+  [
+   0,
+   4
+  ]
+ ],
+ "caixas": [
+  [
+   3,
+   1
+  ]
+ ],
+ "poco": [
+  [
+   3,
+   1
+  ]
+ ],
+ "alavancas": [
+  {
+   "em": [
+    1,
+    6
+   ],
+   "porta": "mare"
+  }
+ ],
+ "dicas": [
+  {
+   "pt": "A luz dela alcança o Olho.",
+   "en": "Her light reaches the Eye."
+  },
+  {
+   "pt": "Ela pode brilhar menos.",
+   "en": "She can shine less."
+  },
+  {
+   "pt": "Suba a água e baixe o pavio antes de chegar ao vão.",
+   "en": "Raise the water and lower the wick before reaching the gap."
+  }
+ ]
+}

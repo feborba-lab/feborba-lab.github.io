@@ -1,0 +1,79 @@
+{
+ "id": 42,
+ "nome": {
+  "pt": "O gato no colo",
+  "en": "The cat on my lap"
+ },
+ "ideia": {
+  "pt": "O gato abafa a Vaga, mas não tem como deitar em cima do farol.",
+  "en": "The cat smothers Vaga, but it cannot lie down on the lighthouse beam."
+ },
+ "principal": [
+  "facho"
+ ],
+ "luz": [
+  "##>##",
+  "##A##",
+  "##.##",
+  "#._##",
+  "...a#",
+  "##.##"
+ ],
+ "breu": [
+  "##>##",
+  "##A##",
+  "##.##",
+  "#..##",
+  "....#",
+  "##.##"
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": "junto",
+ "caixas": [
+  [
+   3,
+   4
+  ]
+ ],
+ "mariposas": [
+  [
+   2,
+   3
+  ]
+ ],
+ "fachos": [
+  {
+   "em": [
+    1,
+    2
+   ],
+   "d": 2
+  }
+ ],
+ "espelhos": [
+  {
+   "em": [
+    1,
+    4
+   ],
+   "tipo": "\\"
+  }
+ ],
+ "dicas": [
+  {
+   "pt": "O gato apaga a Vaga quando a alcança.",
+   "en": "The cat puts Vaga out when it reaches her."
+  },
+  {
+   "pt": "A luz do farol o gato não apaga.",
+   "en": "The cat cannot put out the lighthouse beam."
+  },
+  {
+   "pt": "Use a Vaga para levar o gato embora e deixe o farol cuidar do resto.",
+   "en": "Use Vaga to lead the cat away and let the beam do the rest."
+  }
+ ]
+}

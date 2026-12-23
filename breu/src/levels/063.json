@@ -1,0 +1,49 @@
+{
+ "id": 63,
+ "nome": {
+  "pt": "Os fósforos da cozinha",
+  "en": "The kitchen matches"
+ },
+ "ideia": {
+  "pt": "O fósforo acende ao redor de Nina por três passos.",
+  "en": "A match lights around Nina for three steps."
+ },
+ "principal": [
+  "poder"
+ ],
+ "luz": [
+  "#>###",
+  "#.###",
+  "#..##",
+  "##.##",
+  "##.##"
+ ],
+ "breu": [
+  "#>###",
+  "#.###",
+  "#._##",
+  "##_##",
+  "##.##"
+ ],
+ "nina": [
+  2,
+  4
+ ],
+ "vaga": "nenhuma",
+ "poder": "fosforo",
+ "palitos": 2,
+ "dicas": [
+  {
+   "pt": "Há um botão novo.",
+   "en": "There is a new button."
+  },
+  {
+   "pt": "Risque perto do buraco. A chama dura três passos.",
+   "en": "Strike near the hole. The flame lasts three steps."
+  },
+  {
+   "pt": "Risque onde está, suba dois passos, vá para a esquerda e siga até a escada.",
+   "en": "Strike where you are, go up two, then left, and on to the stairs."
+  }
+ ]
+}

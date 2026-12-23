@@ -1,0 +1,58 @@
+{
+ "id": 61,
+ "nome": {
+  "pt": "Silêncio",
+  "en": "Quiet"
+ },
+ "ideia": {
+  "pt": "Sem a Vaga, cada trecho pede o seu estado: um só existe apagado, o outro só debaixo do lampião.",
+  "en": "Without Vaga, each stretch asks for its own state: one exists only dark, the other only under the lamp."
+ },
+ "principal": [
+  "duplas"
+ ],
+ "luz": [
+  "##>##",
+  "#...#",
+  "#.#_#",
+  "#...#",
+  "#___#",
+  "##.##"
+ ],
+ "breu": [
+  "##>##",
+  "#...#",
+  "#_#_#",
+  "#...#",
+  "#_._#",
+  "##.##"
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": "nenhuma",
+ "lampioes": [
+  {
+   "em": [
+    0,
+    1
+   ],
+   "raio": 2
+  }
+ ],
+ "dicas": [
+  {
+   "pt": "Ninguém vem quando você chama. A rua continua lá.",
+   "en": "No one comes when you call. The street is still there."
+  },
+  {
+   "pt": "Nem todo buraco é buraco no escuro. O lampião da parede mostra o contrário também.",
+   "en": "Not every hole is a hole in the dark. The wall lamp shows the opposite too."
+  },
+  {
+   "pt": "Suba pelo meio, contorne pela esquerda onde o lampião acende e volte ao meio.",
+   "en": "Go up the middle, round by the left where the lamp shines, then back to the middle."
+  }
+ ]
+}

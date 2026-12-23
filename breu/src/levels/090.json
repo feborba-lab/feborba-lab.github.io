@@ -1,0 +1,52 @@
+{
+ "id": 90,
+ "nome": {
+  "pt": "Degraus",
+  "en": "Steps"
+ },
+ "ideia": {
+  "pt": "Um degrau de cada vez: a Vaga vai à frente e depois volta para trás.",
+  "en": "One step at a time: Vaga goes ahead, then drops back behind."
+ },
+ "principal": [
+  "duplas"
+ ],
+ "luz": [
+  "##>#",
+  "##_#",
+  "#...",
+  "##.#",
+  "#___",
+  "##.#"
+ ],
+ "breu": [
+  "##>#",
+  "##.#",
+  "#___",
+  "##_#",
+  "#...",
+  "##.#"
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": [
+  3,
+  4
+ ],
+ "dicas": [
+  {
+   "pt": "Ela pode ir na frente.",
+   "en": "She can go ahead of you."
+  },
+  {
+   "pt": "Onde a luz some, aparece outro chão.",
+   "en": "Where the light leaves, another floor appears."
+  },
+  {
+   "pt": "Mande a Vaga ao alto, suba três passos, traga-a para baixo e siga.",
+   "en": "Send Vaga up, climb three steps, bring her down and go on."
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "id": 68,
+ "nome": {
+  "pt": "O sino da escola",
+  "en": "The school bell"
+ },
+ "ideia": {
+  "pt": "O sapo vem para quem faz barulho: faça o sino fazer.",
+  "en": "The toad goes to whatever makes noise: let the bell make it."
+ },
+ "principal": [
+  "sino"
+ ],
+ "luz": [
+  "##>##",
+  "##.##",
+  "##.##",
+  "##..#",
+  "##..."
+ ],
+ "breu": [
+  "##>##",
+  "##.##",
+  "##.##",
+  "##..#",
+  "##..."
+ ],
+ "nina": [
+  2,
+  4
+ ],
+ "vaga": "nenhuma",
+ "quietos": [
+  [
+   2,
+   1
+  ]
+ ],
+ "sinos": [
+  [
+   4,
+   4
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "Há um sino.",
+   "en": "There is a bell."
+  },
+  {
+   "pt": "Encoste no sino e ele toca. No escuro, o sapo vai até o som.",
+   "en": "Bump into the bell to ring it. In the dark the toad goes to the sound."
+  },
+  {
+   "pt": "Dê um passo para o lado, toque o sino, volte e suba enquanto o sapo atende.",
+   "en": "Take one step aside, ring, step back and climb while the toad answers."
+  }
+ ]
+}

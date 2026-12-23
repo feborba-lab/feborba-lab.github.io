@@ -1,12 +1,24 @@
 # Progresso
 
 ## Onde estamos
-**Noite longa de 23/12/2026: Ato 1 com 20 salas jogáveis. Ler `BOM_DIA.md`, depois `PLANO_NOITE.md` (fila).**
+**23/12/2026: as 100 salas existem e passam no solucionador, com cenas de fim de ato e o final. Falta gente jogando.**
 
-- [x] 1. Planejamento
-- [x] 2. Núcleo, testes, solucionador
-- [ ] 3. Amostra vertical — visual refinado em andamento, esperando o dono
-- [ ] 4. Produção — Ato 1 completo (20); Ato 2 começado (21–24) · [ ] 5. História · [ ] 6. Polimento · [ ] 7. Entrega
+- [x] 1. Planejamento · [x] 2. Núcleo, testes, solucionador
+- [x] 3. Amostra (o dono pediu para seguir até o fim sem parar por ato)
+- [x] 4. Produção: salas 1–100 (`src/levels/`, tabelas em `docs/fases/atoN.md`, que valem mais que o plano de `FASES.md`)
+- [x] 5. História: abertura, cenas do meio, fim de cada ato e final
+- [ ] 6. Polimento (ver "Fraco" abaixo) · [ ] 7. Entrega (Android, iOS, README)
+
+### Conferências
+`npm test` (solucionador nas 100), `npm run e2e` (primeiras 10 e a última, com gestos), `VITE_ATE=100 node scripts/single-file.mjs && node scripts/conferir-pagina.mjs 100` (as 100 na página).
+
+### Fraco (dito pelos agentes que construíram as salas)
+- Nenhuma das 100 foi testada com gente jogando; nomes, dicas e dificuldade são palpite.
+- Curva irregular dentro dos atos; várias salas têm casas sem uso (peças ajustadas por busca).
+- Muitos becos (dependem do desfazer): 22, 51, 53, 71, 74, 76, 99.
+- Curtas ou rasas: 25, 26, 30, 61, 75, 86. Ideias próximas: 64 e 65; 36 e 39.
+- 36–38 não usam a planta; 59 mostra o pavio sem precisar dele; 80 é longa (28 passos).
+- Em várias salas do ato 1 (1–7, 9, 10, 13, 14, 16, 17, 20) o tabuleiro continua quase o mesmo de antes.
 
 ## Modo de trabalho pedido pelo dono
 - Criação na conversa principal. Subagentes só para pesquisa e crítica.

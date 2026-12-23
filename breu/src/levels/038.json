@@ -1,0 +1,13 @@
+{
+ "id": 38,
+ "nome": {"pt": "A porteira velha", "en": "The old gate"},
+ "ideia": {"pt": "Uma investida não basta: a primeira serve para preparar a segunda.", "en": "One charge is not enough: the first one sets up the second."},
+ "principal": ["boi", "placa", "vaga"],
+ "luz": ["##>##", "##A##", "#....", ".....", ".a#..", "....."],
+ "breu": ["##>##", "##A##", "#....", ".....", ".a#..", "....."],
+ "nina": [2, 5],
+ "vaga": "junto",
+ "olhos": [[0, 3]],
+ "bois": [[4, 3]],
+ "dicas": [{"pt": "Não tente levar o boi direto.", "en": "Do not try to take the ox straight there."}, {"pt": "Primeiro ponha o boi numa fileira melhor.", "en": "First put the ox in a better row."}, {"pt": "Às vezes vale esperar um turno, ou mandar a Vaga para longe.", "en": "Sometimes it pays to wait a turn, or to send Vaga away."}]
+}

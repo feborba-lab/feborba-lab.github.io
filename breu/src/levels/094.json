@@ -1,0 +1,57 @@
+{
+ "id": 94,
+ "nome": {
+  "pt": "Pés de sombra",
+  "en": "Shadow feet"
+ },
+ "ideia": {
+  "pt": "Virada em sombra, Nina pisa o chão do escuro mesmo debaixo do lampião.",
+  "en": "Turned to shadow, Nina walks the dark floor even under the lamp."
+ },
+ "principal": [
+  "poder",
+  "lanterna"
+ ],
+ "luz": [
+  "##>##",
+  "##.##",
+  "#__.#",
+  "#.#.#",
+  "#__.#",
+  "#...#"
+ ],
+ "breu": [
+  "##>##",
+  "##.##",
+  "#.._#",
+  "#_#.#",
+  "#...#",
+  "#._.#"
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": "junto",
+ "poder": "sombra",
+ "lanternas": [
+  [
+   3,
+   4
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "Nem sempre dá para apagar a luz.",
+   "en": "You cannot always put the light out."
+  },
+  {
+   "pt": "Arrume o lampião primeiro; depois vire sombra com a Vaga longe.",
+   "en": "Set the lamp first; then turn to shadow with Vaga away."
+  },
+  {
+   "pt": "Empurre o lampião duas vezes para cima e use a sombra para as casas que a luz tirou.",
+   "en": "Push the lamp up twice and use the shadow on the tiles the light takes away."
+  }
+ ]
+}

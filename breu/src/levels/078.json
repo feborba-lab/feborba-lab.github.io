@@ -1,0 +1,68 @@
+{
+ "id": 78,
+ "nome": {
+  "pt": "Janela acesa",
+  "en": "A lit window"
+ },
+ "ideia": {
+  "pt": "Um só empurrão no espelho leva o facho da janela para onde falta chão.",
+  "en": "One push of the mirror takes the window's beam to where the floor is missing."
+ },
+ "principal": [
+  "facho",
+  "caixa"
+ ],
+ "luz": [
+  "##>##",
+  "##.##",
+  "#...#",
+  "#...#",
+  "#...#",
+  "##.##"
+ ],
+ "breu": [
+  "##>##",
+  "##_##",
+  "#._.#",
+  "#...#",
+  "#...#",
+  "##.##"
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": "nenhuma",
+ "fachos": [
+  {
+   "em": [
+    0,
+    3
+   ],
+   "d": 1
+  }
+ ],
+ "espelhos": [
+  {
+   "em": [
+    2,
+    4
+   ],
+   "tipo": "/"
+  }
+ ],
+ "dicas": [
+  {
+   "pt": "A luz da janela anda reta.",
+   "en": "The window light travels straight."
+  },
+  {
+   "pt": "O espelho dobra o facho e pode ser empurrado.",
+   "en": "The mirror bends the beam and can be pushed."
+  },
+  {
+   "pt": "Leve o espelho até o facho subir pelo meio da rua.",
+   "en": "Move the mirror until the beam climbs the middle of the street."
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "id": 92,
+ "nome": {
+  "pt": "O gato lá fora",
+  "en": "The cat outside"
+ },
+ "ideia": {
+  "pt": "Dentro do vidro o gato não a alcança, e onde ele parou o caminho fica livre.",
+  "en": "Inside the glass the cat cannot reach her, and where it stops the way is clear."
+ },
+ "principal": [
+  "lanterna"
+ ],
+ "luz": [
+  "##>#",
+  "##.#",
+  "#...",
+  "..._",
+  "....",
+  "#..."
+ ],
+ "breu": [
+  "##>#",
+  "##.#",
+  "#_..",
+  "_...",
+  "_...",
+  "#.._"
+ ],
+ "nina": [
+  0,
+  4
+ ],
+ "vaga": "junto",
+ "lanternas": [
+  [
+   0,
+   3
+  ]
+ ],
+ "mariposas": [
+  [
+   1,
+   4
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "O gato quer pousar nela.",
+   "en": "The cat wants to settle on her."
+  },
+  {
+   "pt": "No lampião ele não entra.",
+   "en": "It cannot get into the lamp."
+  },
+  {
+   "pt": "Guarde a Vaga no lampião, dê um passo, mande-a para baixo, chame e suba.",
+   "en": "Keep Vaga in the lamp, take a step, send her down, call her and climb."
+  }
+ ]
+}

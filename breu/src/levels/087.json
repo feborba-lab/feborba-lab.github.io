@@ -1,0 +1,61 @@
+{
+ "id": 87,
+ "nome": {
+  "pt": "Os vasos da varanda",
+  "en": "Pots on the porch"
+ },
+ "ideia": {
+  "pt": "A planta só vira ponte se a luz ficar longe; o lampião precisa sair de perto antes.",
+  "en": "The plant only becomes a bridge if light stays away; the lamp must be moved first."
+ },
+ "principal": [
+  "planta"
+ ],
+ "luz": [
+  "##>#",
+  "##.#",
+  "#._.",
+  "#...",
+  "#.#.",
+  "#.._"
+ ],
+ "breu": [
+  "##>#",
+  "##_#",
+  "#...",
+  "#.._",
+  "#.#.",
+  "#..."
+ ],
+ "nina": [
+  1,
+  5
+ ],
+ "vaga": "junto",
+ "lanternas": [
+  [
+   1,
+   4
+  ]
+ ],
+ "plantas": [
+  [
+   2,
+   1
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "A semente não cresce com luz por perto.",
+   "en": "The seed will not grow near light."
+  },
+  {
+   "pt": "Empurre o lampião um passo para cima e mande a Vaga para o lado.",
+   "en": "Push the lamp one step up and send Vaga aside."
+  },
+  {
+   "pt": "Com a Vaga no lampião, dê a volta pela direita; no fim, mude a Vaga de canto para atravessar.",
+   "en": "With Vaga in the lamp, go round by the right; then move her to the other corner to cross."
+  }
+ ]
+}

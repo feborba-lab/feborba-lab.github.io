@@ -1,0 +1,58 @@
+{
+ "id": 76,
+ "nome": {
+  "pt": "O boi da feira",
+  "en": "The market ox"
+ },
+ "ideia": {
+  "pt": "O boi só vê o que está aceso: acenda para ele vir e arrebentar o pilar.",
+  "en": "The ox only sees what is lit: strike so it comes and breaks the pillar."
+ },
+ "principal": [
+  "boi",
+  "poder"
+ ],
+ "luz": [
+  "##>##",
+  "#.p##",
+  "#...#",
+  "##..#",
+  "#...#",
+  "#...#"
+ ],
+ "breu": [
+  "##>##",
+  "#.p##",
+  "#...#",
+  "##..#",
+  "#...#",
+  "#...#"
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": "nenhuma",
+ "poder": "fosforo",
+ "palitos": 1,
+ "bois": [
+  [
+   2,
+   4
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "O pilar é velho e o boi é forte.",
+   "en": "The pillar is old and the ox is strong."
+  },
+  {
+   "pt": "Ele só enxerga você com luz, em linha reta.",
+   "en": "It only sees you in light, in a straight line."
+  },
+  {
+   "pt": "Fique entre ele e o pilar, acenda, saia da frente quando ele baixar a cabeça.",
+   "en": "Stand between it and the pillar, strike, and step aside when it lowers its head."
+  }
+ ]
+}

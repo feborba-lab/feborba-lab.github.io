@@ -1,0 +1,82 @@
+{
+ "id": 55,
+ "nome": {
+  "pt": "O recado pelo espelho",
+  "en": "A message by mirror"
+ },
+ "ideia": {
+  "pt": "A Vaga segura um lado e a luz que Nina precisa dá a volta por dois espelhos.",
+  "en": "Vaga holds one side and the light Nina needs goes round two mirrors."
+ },
+ "principal": [
+  "facho",
+  "vaga"
+ ],
+ "luz": [
+  "##>##",
+  "##A##",
+  "#...#",
+  "#..a#",
+  "##c##"
+ ],
+ "breu": [
+  "##>##",
+  "##A##",
+  "#.._#",
+  "#_._#",
+  "##c##"
+ ],
+ "nina": [
+  2,
+  4
+ ],
+ "vaga": [
+  2,
+  1
+ ],
+ "caixas": [
+  [
+   3,
+   3
+  ]
+ ],
+ "fachos": [
+  {
+   "em": [
+    0,
+    2
+   ],
+   "d": 1
+  }
+ ],
+ "espelhos": [
+  {
+   "em": [
+    2,
+    3
+   ],
+   "tipo": "/"
+  },
+  {
+   "em": [
+    3,
+    2
+   ],
+   "tipo": "\\"
+  }
+ ],
+ "dicas": [
+  {
+   "pt": "A Vaga não pode estar em dois lugares.",
+   "en": "Vaga cannot be in two places."
+  },
+  {
+   "pt": "Dois espelhos levam o farol bem longe.",
+   "en": "Two mirrors carry the beam a long way."
+  },
+  {
+   "pt": "Mande a Vaga para a esquerda e acerte o segundo espelho empurrando de baixo.",
+   "en": "Send Vaga left and set the second mirror by pushing from below."
+  }
+ ]
+}

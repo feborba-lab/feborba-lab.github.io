@@ -1,0 +1,53 @@
+{
+ "id": 82,
+ "nome": {
+  "pt": "Dentro do vidro",
+  "en": "Inside the glass"
+ },
+ "ideia": {
+  "pt": "O lampião é um lugar onde ela pousa, e de lá ela segue para onde não alcançava.",
+  "en": "The lamp is a place she can land in, and from there she reaches where she could not."
+ },
+ "principal": [
+  "lanterna"
+ ],
+ "luz": [
+  "##>#",
+  "##.#",
+  "#...",
+  "#_..",
+  "#._#"
+ ],
+ "breu": [
+  "##>#",
+  "##_#",
+  "#.._",
+  "#.._",
+  "#..#"
+ ],
+ "nina": [
+  1,
+  4
+ ],
+ "vaga": "junto",
+ "lanternas": [
+  [
+   1,
+   2
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "Daqui ela não alcança o alto.",
+   "en": "From here she cannot reach the top."
+  },
+  {
+   "pt": "Ela cabe dentro do lampião.",
+   "en": "She fits inside the lamp."
+  },
+  {
+   "pt": "Mande a Vaga para o lampião, depois para a direita dele e então até a escada.",
+   "en": "Send Vaga into the lamp, then to its right, then up to the stairs."
+  }
+ ]
+}

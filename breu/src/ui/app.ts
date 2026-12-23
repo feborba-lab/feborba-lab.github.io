@@ -74,6 +74,9 @@ export class Jogo {
   }
 
   abrir(id: number, anunciar = true): void {
+    // Uma vitória ou morte ainda pendente não pode trocar a sala escolhida depois.
+    window.clearTimeout(this.espera);
+    $('cortina').classList.remove('fechada');
     this.fase = FASES[Math.min(Math.max(id, 1), FASES.length) - 1]!;
     this.estado = estadoInicial(this.fase);
     this.historico = [];
@@ -601,9 +604,11 @@ export class Jogo {
     this.abrir(FASES.length, false);
     const el = this.tela(
       'folha',
-      `<h2>${t('fimAmostra')}</h2><p>${t('fimAmostraSub')}</p><nav>
+      `<h2>${t('fim')}</h2><p>${t('fimSub')}</p><p>${t('creditos')}</p><nav>
+       <button data-a="rever">${t('reverFim')}</button>
        <button class="principal" data-a="andares">${t('andares')}</button></nav>`,
     );
+    this.botao(el, '[data-a=rever]', () => this.filme('final', () => this.telaFim()));
     this.botao(el, '[data-a=andares]', () => this.telaAndares(() => this.telaTitulo()));
   }
 }

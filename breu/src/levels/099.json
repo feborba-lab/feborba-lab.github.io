@@ -1,0 +1,80 @@
+{
+ "id": 99,
+ "nome": {
+  "pt": "Não desce",
+  "en": "Don't go down"
+ },
+ "ideia": {
+  "pt": "Tudo acordado ao mesmo tempo, e o peso que falta é justamente o caçador da Vaga.",
+  "en": "Everything awake at once, and the missing weight is the very thing that hunts Vaga."
+ },
+ "principal": [
+  "lanterna",
+  "placa"
+ ],
+ "luz": [
+  "##>#",
+  "##A#",
+  "#._.",
+  "a...",
+  "....",
+  "_..."
+ ],
+ "breu": [
+  "##>#",
+  "##A#",
+  "#_..",
+  "a...",
+  ".._.",
+  "...."
+ ],
+ "nina": [
+  1,
+  5
+ ],
+ "vaga": "junto",
+ "lanternas": [
+  [
+   1,
+   4
+  ]
+ ],
+ "quietos": [
+  [
+   2,
+   5
+  ]
+ ],
+ "olhos": [
+  [
+   2,
+   3
+  ]
+ ],
+ "sinos": [
+  [
+   0,
+   5
+  ]
+ ],
+ "mariposas": [
+  [
+   3,
+   3
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "Quem pode pesar na laje se você não pode ficar lá?",
+   "en": "Who can weigh down the slab if you cannot stay there?"
+  },
+  {
+   "pt": "O gato vai aonde a Vaga estiver.",
+   "en": "The cat goes wherever Vaga is."
+  },
+  {
+   "pt": "Proteja-se do sapo e do Olho com o lampião e chame o gato para a esquerda, até a laje.",
+   "en": "Shield yourself from frog and Eye with the lamp and lure the cat left, onto the slab."
+  }
+ ]
+}

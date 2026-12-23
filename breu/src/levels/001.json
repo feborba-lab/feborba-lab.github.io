@@ -1,12 +1,12 @@
 {
  "id": 1,
  "nome": {
-  "pt": "Soleira",
-  "en": "Threshold"
+  "pt": "A porta do porão",
+  "en": "The cellar door"
  },
  "ideia": {
-  "pt": "A luz presa lá no fundo é o único chão do caminho: chame-a.",
-  "en": "The light held far away is the only floor: call it."
+  "pt": "A luz guardada no fundo é o único chão até a escada: chame-a.",
+  "en": "The light held far away is the only floor up to the stairs: call it."
  },
  "principal": [
   "vaga"
@@ -37,15 +37,15 @@
  ],
  "dicas": [
   {
-   "pt": "Falta chão no meio. Quem pode levar luz até lá?",
-   "en": "The middle has no floor. Who can bring light there?"
+   "pt": "No meio não tem chão. Falta luz ali.",
+   "en": "There is no floor in the middle. It needs light."
   },
   {
-   "pt": "Toque na Nina para chamar a Vaga.",
-   "en": "Tap Nina to call Vaga."
+   "pt": "A Vaga está lá em cima. Toque na Nina.",
+   "en": "Vaga is up there. Tap Nina."
   },
   {
-   "pt": "Chame Vaga e suba até a escada.",
+   "pt": "Chame a Vaga e suba até a escada.",
    "en": "Call Vaga and walk up to the stairs."
   }
  ]

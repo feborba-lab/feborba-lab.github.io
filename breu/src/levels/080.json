@@ -1,0 +1,75 @@
+{
+ "id": 80,
+ "nome": {
+  "pt": "A catedral",
+  "en": "The cathedral"
+ },
+ "ideia": {
+  "pt": "Sino para o sapo ir à laje, um só palito para o vitral, e o Olho sem ver.",
+  "en": "The bell sends the toad to the slab, one match for the window, and the Eye must not see."
+ },
+ "principal": [
+  "poder",
+  "sino",
+  "placa"
+ ],
+ "luz": [
+  "##>##",
+  "##A##",
+  "#..a#",
+  "#._..",
+  "#...#",
+  "##.##",
+  "#...#",
+  "#...#"
+ ],
+ "breu": [
+  "##>##",
+  "##A##",
+  "#..a#",
+  "#._..",
+  "#...#",
+  "##_##",
+  "#...#",
+  "#...#"
+ ],
+ "nina": [
+  2,
+  7
+ ],
+ "vaga": "nenhuma",
+ "poder": "fosforo",
+ "palitos": 1,
+ "quietos": [
+  [
+   3,
+   4
+  ]
+ ],
+ "sinos": [
+  [
+   4,
+   3
+  ]
+ ],
+ "olhos": [
+  [
+   1,
+   7
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "Comece pela porta: quem pode pesar na laje?",
+   "en": "Start with the door: who can weigh the slab down?"
+  },
+  {
+   "pt": "O palito é um só e serve para o trecho que só existe aceso. O sino cuida do sapo.",
+   "en": "The one match is for the stretch that only exists lit. The bell takes care of the toad."
+  },
+  {
+   "pt": "Atravesse logo com o palito, depois use o sino até o sapo parar sobre a laje.",
+   "en": "Cross early with the match, then work the bell until the toad rests on the slab."
+  }
+ ]
+}

@@ -1,5 +1,7 @@
 # BREU — As 100 fases
 
+**Plano antigo.** As salas construídas estão em `docs/fases/ato1.md` a `ato5.md`.
+
 Gerado na etapa 1. Dificuldade de 1 a 5 é previsão; o relatório do solucionador manda. **R** = respiro (isenta do teste de atalho).
 As linhas 1 a 10 são as salas que existem hoje (`python3 scripts/tabela.py`). Da 11 em diante são planos: podem mudar quando a sala for construída.
 

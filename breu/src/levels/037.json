@@ -1,0 +1,14 @@
+{
+ "id": 37,
+ "nome": {"pt": "Três coisas no escuro", "en": "Three things in the dark"},
+ "ideia": {"pt": "Um buraco, um Olho e um vão no escuro, e só uma caixa e um sapo para os três.", "en": "A hole, an Eye and a gap in the dark, with only a box and a toad for all three."},
+ "principal": ["quieto", "caixa", "vaga"],
+ "luz": ["##>##", "##_##", "....#", ".....", ".....", "....."],
+ "breu": ["##>##", "##_##", "_...#", ".....", ".....", "....."],
+ "nina": [2, 5],
+ "vaga": "junto",
+ "caixas": [[1, 5]],
+ "quietos": [[0, 5]],
+ "olhos": [[4, 3]],
+ "dicas": [{"pt": "Decida primeiro o que vai no buraco da escada.", "en": "First decide what goes into the hole by the stairs."}, {"pt": "O sapo anda atrás de você no escuro. Isso pode ser útil.", "en": "The toad follows you in the dark. That can help."}, {"pt": "A luz o transforma no que se empurra.", "en": "Light turns it into something you can push."}]
+}

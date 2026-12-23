@@ -22,7 +22,7 @@ describe('fases', () => {
 
   it.each(FASES.map((f) => [f.json.id, f] as const))('fase %i passa no solucionador', (_, fase) => {
     expect(verificar(fase).problemas).toEqual([]);
-  });
+  }, 60_000);
 
   it('jogando as soluções em sequência, todas são vencidas', () => {
     for (const fase of FASES) {
@@ -30,5 +30,5 @@ describe('fases', () => {
       const fim = solucao.reduce((e, a) => passo(fase, e, a).estado, estadoInicial(fase));
       expect(fim.status, `fase ${fase.json.id}`).toBe('venceu');
     }
-  }, 180_000);
+  }, 600_000);
 });

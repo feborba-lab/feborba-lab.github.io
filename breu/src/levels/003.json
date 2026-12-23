@@ -1,12 +1,12 @@
 {
  "id": 3,
  "nome": {
-  "pt": "Olhos no corredor",
-  "en": "Eyes in the hall"
+  "pt": "O sapo da cisterna",
+  "en": "The cistern toad"
  },
  "ideia": {
-  "pt": "O vulto que assusta no escuro vira pedra na luz; e a pedra tapa o buraco.",
-  "en": "The shape that scares in the dark turns to stone in light, and stone fills the hole."
+  "pt": "O bicho que persegue no escuro vira pedra na luz, e a pedra tapa o buraco.",
+  "en": "What chases in the dark turns to stone in light, and stone fills the hole."
  },
  "principal": [
   "caixa"
@@ -40,16 +40,16 @@
  ],
  "dicas": [
   {
-   "pt": "Chegue perto. A luz muda o que ele é.",
-   "en": "Get closer. Light changes what it is."
+   "pt": "Chegue perto com a luz e olhe o que acontece com ele.",
+   "en": "Bring the light close and watch what happens to it."
   },
   {
    "pt": "Pedra se empurra.",
    "en": "Stone can be pushed."
   },
   {
-   "pt": "Suba empurrando a pedra até o buraco.",
-   "en": "Walk up, pushing the stone into the hole."
+   "pt": "Suba empurrando o sapo de pedra até o buraco.",
+   "en": "Walk up, pushing the stone toad into the hole."
   }
  ]
 }

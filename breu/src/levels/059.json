@@ -1,0 +1,107 @@
+{
+ "id": 59,
+ "nome": {
+  "pt": "Luzinha cansada",
+  "en": "Tired little light"
+ },
+ "ideia": {
+  "pt": "A água, o farol e a Vaga precisam agir cada um numa hora.",
+  "en": "Water, beam and Vaga each have to act at their own moment."
+ },
+ "principal": [
+  "mare",
+  "facho"
+ ],
+ "luz": [
+  "##>##",
+  "##_##",
+  "##A##",
+  "#a.c#",
+  "....#",
+  "##.##"
+ ],
+ "breu": [
+  "##>##",
+  "##.##",
+  "##A##",
+  "#..c#",
+  "....#",
+  "##.##"
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": [
+  2,
+  1
+ ],
+ "poder": "pavio",
+ "poco": [
+  [
+   2,
+   3
+  ],
+  [
+   1,
+   4
+  ]
+ ],
+ "caixas": [
+  [
+   1,
+   3
+  ],
+  [
+   2,
+   4
+  ]
+ ],
+ "olhos": [
+  [
+   0,
+   4
+  ]
+ ],
+ "alavancas": [
+  {
+   "em": [
+    3,
+    3
+   ],
+   "porta": "mare"
+  }
+ ],
+ "fachos": [
+  {
+   "em": [
+    1,
+    5
+   ],
+   "d": 0
+  }
+ ],
+ "espelhos": [
+  {
+   "em": [
+    1,
+    4
+   ],
+   "tipo": "/"
+  }
+ ],
+ "dicas": [
+  {
+   "pt": "Olhe o que boia e o que o farol acende.",
+   "en": "Watch what floats and what the beam lights."
+  },
+  {
+   "pt": "Mexer no espelho muda quem o Olho vê.",
+   "en": "Moving the mirror changes what the Eye sees."
+  },
+  {
+   "pt": "Depois de atravessar, mande a Vaga para a escada e vá até ela.",
+   "en": "Once across, send Vaga to the stairs and go to her."
+  }
+ ]
+}

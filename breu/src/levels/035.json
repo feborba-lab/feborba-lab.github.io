@@ -1,0 +1,14 @@
+{
+ "id": 35,
+ "nome": {"pt": "O que a linha alcança", "en": "What the string can reach"},
+ "ideia": {"pt": "O fio arruma o peso e a raiz abre um segundo caminho para cima.", "en": "The thread places the weight and the root opens a second way up."},
+ "principal": ["poder", "planta", "placa"],
+ "luz": ["##>##", "##A##", "#..##", "#__##", "#..a#", "#...#"],
+ "breu": ["##>##", "##A##", "#..##", "#__##", "#..a#", "#...#"],
+ "nina": [2, 5],
+ "vaga": "junto",
+ "poder": "fio",
+ "caixas": [[1, 4]],
+ "plantas": [[1, 3]],
+ "dicas": [{"pt": "A caixa vai ficar segurando a porta.", "en": "The box will stay holding the door."}, {"pt": "Pise na laje e puxe a caixa para perto.", "en": "Stand on the slab and pull the box closer."}, {"pt": "Caixa na laje, Vaga no alto, e suba pela raiz da esquerda.", "en": "Box on the slab, Vaga up high, and climb the root on the left."}]
+}

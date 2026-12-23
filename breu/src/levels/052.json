@@ -1,0 +1,73 @@
+{
+ "id": 52,
+ "nome": {
+  "pt": "O boi na enchente",
+  "en": "The ox in the flood"
+ },
+ "ideia": {
+  "pt": "O boi corre para a luz sem saber que a maré tirou o chão.",
+  "en": "The ox runs at the light, not knowing the tide has taken the floor."
+ },
+ "principal": [
+  "mare",
+  "boi"
+ ],
+ "luz": [
+  "##>##",
+  "##.##",
+  "##.##",
+  "._.##",
+  "...#."
+ ],
+ "breu": [
+  "##>##",
+  "##.##",
+  "##.##",
+  "...##",
+  "...#."
+ ],
+ "nina": [
+  2,
+  4
+ ],
+ "vaga": "junto",
+ "bois": [
+  [
+   2,
+   1
+  ]
+ ],
+ "poco": [
+  [
+   4,
+   4
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "alavancas": [
+  {
+   "em": [
+    1,
+    3
+   ],
+   "porta": "mare"
+  }
+ ],
+ "dicas": [
+  {
+   "pt": "O boi não freia.",
+   "en": "The ox does not stop."
+  },
+  {
+   "pt": "Com a água alta, o poço é um buraco.",
+   "en": "With high water, the pool is a hole."
+  },
+  {
+   "pt": "Suba a água e chame a investida na direção do poço.",
+   "en": "Raise the water and draw the charge toward the pool."
+  }
+ ]
+}

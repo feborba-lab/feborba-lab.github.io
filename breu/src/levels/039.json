@@ -1,0 +1,15 @@
+{
+ "id": 39,
+ "nome": {"pt": "Debaixo da figueira", "en": "Under the fig tree"},
+ "ideia": {"pt": "Quem está na porta não a deixa fechar, e então o peso pode sair da laje e virar anteparo.", "en": "Whoever stands in the doorway keeps it open, so the weight can leave the slab and become a shield."},
+ "principal": ["planta", "caixa", "placa"],
+ "luz": ["##>##", "##A##", "#..a#", "#...#", "##_##", "#...#", "#...#"],
+ "breu": ["##>##", "##A##", "#..a#", "#...#", "##_##", "#...#", "#...#"],
+ "nina": [1, 6],
+ "vaga": "junto",
+ "caixas": [[2, 5]],
+ "olhos": [[1, 2]],
+ "mariposas": [[2, 3]],
+ "plantas": [[2, 4]],
+ "dicas": [{"pt": "O gato segue a luz, e a raiz foge dela.", "en": "The cat follows the light, and the root shies from it."}, {"pt": "Afaste a caixa e leve o gato até a laje com a Vaga.", "en": "Move the box aside and lead the cat onto the slab with Vaga."}, {"pt": "Já dentro da porta, chame o gato para ficar entre você e o Olho.", "en": "Once in the doorway, call the cat over to stand between you and the Eye."}]
+}

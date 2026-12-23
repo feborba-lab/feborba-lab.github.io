@@ -1,0 +1,79 @@
+{
+ "id": 46,
+ "nome": {
+  "pt": "Voltar para buscar",
+  "en": "Going back for it"
+ },
+ "ideia": {
+  "pt": "A mesma caixa é chão com a água alta e peso com a água baixa.",
+  "en": "The same box is floor in high water and weight in low water."
+ },
+ "principal": [
+  "mare",
+  "caixa",
+  "placa"
+ ],
+ "luz": [
+  "##>##",
+  "##A##",
+  "#..##",
+  "##.##",
+  "#..##",
+  "##a##"
+ ],
+ "breu": [
+  "##>##",
+  "##A##",
+  "#..##",
+  "##.##",
+  "#..##",
+  "##a##"
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": "junto",
+ "caixas": [
+  [
+   2,
+   3
+  ]
+ ],
+ "poco": [
+  [
+   2,
+   3
+  ]
+ ],
+ "alavancas": [
+  {
+   "em": [
+    1,
+    4
+   ],
+   "porta": "mare"
+  },
+  {
+   "em": [
+    1,
+    2
+   ],
+   "porta": "mare"
+  }
+ ],
+ "dicas": [
+  {
+   "pt": "A laje está embaixo e a caixa está no caminho.",
+   "en": "The slab is below and the box is in the way."
+  },
+  {
+   "pt": "Há uma alavanca de cada lado.",
+   "en": "There is a lever on each side."
+  },
+  {
+   "pt": "Passe por cima da caixa, baixe a água do outro lado e empurre a caixa para baixo.",
+   "en": "Cross over the box, lower the water from the other side and push the box down."
+  }
+ ]
+}

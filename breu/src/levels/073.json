@@ -1,0 +1,55 @@
+{
+ "id": 73,
+ "nome": {
+  "pt": "Lampião na calçada",
+  "en": "Lamp on the sidewalk"
+ },
+ "ideia": {
+  "pt": "Sem a Vaga, a luz se leva empurrando, e ela precisa chegar ao último buraco.",
+  "en": "Without Vaga you push the light along, and it has to reach the last hole."
+ },
+ "principal": [
+  "caixa"
+ ],
+ "luz": [
+  "##>##",
+  "#...#",
+  "#.#.#",
+  "#...#",
+  "#...#",
+  "#...#"
+ ],
+ "breu": [
+  "##>##",
+  "#._.#",
+  "#_#.#",
+  "#._.#",
+  "#...#",
+  "#...#"
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": "nenhuma",
+ "lanternas": [
+  [
+   2,
+   4
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "Há uma luz que ainda obedece às suas mãos.",
+   "en": "One light still obeys your hands."
+  },
+  {
+   "pt": "Empurre o lampião para perto de onde falta chão, sem deixar que ele apague outro caminho.",
+   "en": "Push the lamp near where floor is missing, without losing another path."
+  },
+  {
+   "pt": "Vá mudando o lampião de lado até ele acender o último passo antes da escada.",
+   "en": "Keep moving the lamp around until it lights the last step before the stairs."
+  }
+ ]
+}

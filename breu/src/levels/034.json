@@ -1,0 +1,13 @@
+{
+ "id": 34,
+ "nome": {"pt": "Vai você primeiro", "en": "You go first"},
+ "ideia": {"pt": "Nina sobe pela raiz enquanto o eco, lá embaixo, acha a laje sozinho.", "en": "Nina climbs the root while the echo, down below, finds the slab on its own."},
+ "principal": ["poder", "planta", "placa"],
+ "luz": ["##>##", "##A##", "#...#", "#_#_#", "#..##", "#a..#"],
+ "breu": ["##>##", "##A##", "#...#", "#_#_#", "#..##", "#a..#"],
+ "nina": [2, 5],
+ "vaga": "junto",
+ "poder": "eco",
+ "plantas": [[1, 3]],
+ "dicas": [{"pt": "A laje está embaixo e a porta está em cima.", "en": "The slab is below and the door is above."}, {"pt": "O eco só anda quando cabe. As paredes o separam de você.", "en": "The echo only walks when there is room. Walls set you apart."}, {"pt": "Solte o eco à direita, suba pela raiz à esquerda e use seus passos para levá-lo até a laje.", "en": "Release the echo to the right, climb the root on the left and use your steps to walk it onto the slab."}]
+}

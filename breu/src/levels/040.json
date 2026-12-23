@@ -1,0 +1,15 @@
+{
+ "id": 40,
+ "nome": {"pt": "Onde o boi deitou", "en": "Where the ox lay down"},
+ "ideia": {"pt": "A boneca, o boi e a raiz, cada um na sua hora, e a luz decide de quem é a vez.", "en": "The doll, the ox and the root, each in turn, and the light decides whose turn it is."},
+ "principal": ["boi", "planta", "placa", "vaga"],
+ "luz": ["##>##", "##A##", "##_##", "#...#", ".a...", "#.#.#", "#...#"],
+ "breu": ["##>##", "##A##", "##_##", "#...#", ".a...", "#.#.#", "#...#"],
+ "nina": [2, 6],
+ "vaga": "junto",
+ "caixas": [[1, 3]],
+ "bois": [[2, 3]],
+ "ceras": [[3, 5]],
+ "plantas": [[2, 2]],
+ "dicas": [{"pt": "Comece tirando a boneca do caminho: ela anda para a Vaga.", "en": "Start by getting the doll out of the way: it walks to Vaga."}, {"pt": "O boi é o peso. Ele só chega à laje dando uma volta.", "en": "The ox is the weight. It only reaches the slab the long way round."}, {"pt": "Faça o boi investir para a direita, para baixo, para a esquerda e por fim para cima.", "en": "Make the ox charge right, down, left and finally up."}]
+}

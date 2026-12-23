@@ -1,0 +1,68 @@
+{
+ "id": 74,
+ "nome": {
+  "pt": "A pedra do quintal",
+  "en": "The yard stone"
+ },
+ "ideia": {
+  "pt": "O poste ilumina o buraco para sempre; o fósforo faz do sapo a pedra que o tapa.",
+  "en": "The post keeps the hole lit; a match turns the toad into the stone that fills it."
+ },
+ "principal": [
+  "poder",
+  "quieto",
+  "caixa"
+ ],
+ "luz": [
+  "##>##",
+  "##.##",
+  "#._.#",
+  "##..#",
+  "##..#",
+  "#...#"
+ ],
+ "breu": [
+  "##>##",
+  "##.##",
+  "#._.#",
+  "##..#",
+  "##..#",
+  "#...#"
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": "nenhuma",
+ "poder": "fosforo",
+ "palitos": 1,
+ "lampioes": [
+  {
+   "em": [
+    3,
+    1
+   ],
+   "raio": 2
+  }
+ ],
+ "quietos": [
+  [
+   3,
+   5
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "Falta uma pedra no buraco.",
+   "en": "The hole needs a stone."
+  },
+  {
+   "pt": "Aceso, o sapo vira pedra e se empurra.",
+   "en": "Lit, the toad turns to stone and can be pushed."
+  },
+  {
+   "pt": "Traga o sapo para perto, risque e empurre antes de a chama acabar.",
+   "en": "Bring the toad close, strike, and push before the flame ends."
+  }
+ ]
+}

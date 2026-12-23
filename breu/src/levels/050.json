@@ -1,0 +1,75 @@
+{
+ "id": 50,
+ "nome": {
+  "pt": "Metade acordada",
+  "en": "Half awake"
+ },
+ "ideia": {
+  "pt": "O chão certo é metade da luz e metade do breu, e o gato decide onde fica a divisa.",
+  "en": "The right floor is half lit and half dark, and the cat decides where the line falls."
+ },
+ "principal": [
+  "duplas",
+  "vaga"
+ ],
+ "luz": [
+  "##>##",
+  "##_##",
+  "#._.#",
+  "##..#",
+  "##.##"
+ ],
+ "breu": [
+  "##>##",
+  "##.##",
+  "#...#",
+  "#...#",
+  "##.##"
+ ],
+ "nina": [
+  2,
+  4
+ ],
+ "vaga": [
+  1,
+  3
+ ],
+ "mariposas": [
+  [
+   2,
+   2
+  ]
+ ],
+ "fachos": [
+  {
+   "em": [
+    1,
+    4
+   ],
+   "d": 1
+  }
+ ],
+ "espelhos": [
+  {
+   "em": [
+    2,
+    1
+   ],
+   "tipo": "\\"
+  }
+ ],
+ "dicas": [
+  {
+   "pt": "Nem tudo deve ficar aceso.",
+   "en": "Not everything should be lit."
+  },
+  {
+   "pt": "O gato pode apagar a Vaga onde você quiser.",
+   "en": "The cat can put Vaga out where you want."
+  },
+  {
+   "pt": "Mova o espelho ao subir e deixe o gato pegar a Vaga na hora certa.",
+   "en": "Move the mirror on the way up and let the cat catch Vaga at the right moment."
+  }
+ ]
+}

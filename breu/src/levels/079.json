@@ -1,0 +1,67 @@
+{
+ "id": 79,
+ "nome": {
+  "pt": "Breu total",
+  "en": "Pitch dark"
+ },
+ "ideia": {
+  "pt": "Sem luz nenhuma, o que cresce é ponte e é muro: espere no lugar certo.",
+  "en": "With no light at all, what grows is bridge and wall: wait in the right place."
+ },
+ "principal": [
+  "planta"
+ ],
+ "luz": [
+  "##>##",
+  "##.##",
+  "#._.#",
+  "#...#",
+  "#._.#",
+  "#...#",
+  "##.##"
+ ],
+ "breu": [
+  "##>##",
+  "##.##",
+  "#._.#",
+  "#...#",
+  "#._.#",
+  "#...#",
+  "##.##"
+ ],
+ "nina": [
+  2,
+  6
+ ],
+ "vaga": "nenhuma",
+ "plantas": [
+  [
+   2,
+   5
+  ],
+  [
+   2,
+   2
+  ]
+ ],
+ "quietos": [
+  [
+   2,
+   1
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "Sem luz, as coisas crescem.",
+   "en": "Without light, things grow."
+  },
+  {
+   "pt": "Uma semente vira ponte sobre o buraco e parede no chão, se ninguém estiver em cima.",
+   "en": "A seed becomes a bridge over a hole and a wall on the floor, if no one stands on it."
+  },
+  {
+   "pt": "Suba um passo e espere. Depois deixe o que cresceu entre você e o sapo.",
+   "en": "Take one step and wait. Then leave what grew between you and the toad."
+  }
+ ]
+}

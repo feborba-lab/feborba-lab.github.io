@@ -1,0 +1,63 @@
+{
+ "id": 77,
+ "nome": {
+  "pt": "A praça",
+  "en": "The square"
+ },
+ "ideia": {
+  "pt": "O sapo segue você e passa pela laje: a luz empurrada até perto o faz pedra em cima dela.",
+  "en": "The toad follows you over the slab: push the light close and it turns to stone on top."
+ },
+ "principal": [
+  "quieto",
+  "placa",
+  "caixa"
+ ],
+ "luz": [
+  "##>##",
+  "##A##",
+  "#...#",
+  "#...#",
+  "#a#.#",
+  "#...#"
+ ],
+ "breu": [
+  "##>##",
+  "##A##",
+  "#...#",
+  "#...#",
+  "#a#.#",
+  "#...#"
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": "nenhuma",
+ "quietos": [
+  [
+   1,
+   3
+  ]
+ ],
+ "lanternas": [
+  [
+   2,
+   2
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "Ele vai aonde você for.",
+   "en": "It goes where you go."
+  },
+  {
+   "pt": "Na claridade ele para e fica pesado.",
+   "en": "In the light it stops and stays heavy."
+  },
+  {
+   "pt": "Deixe o lampião perto da laje e faça o sapo passar por ela.",
+   "en": "Leave the lamp near the slab and lead the toad across it."
+  }
+ ]
+}

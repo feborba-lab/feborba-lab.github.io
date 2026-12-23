@@ -1,12 +1,12 @@
 {
  "id": 5,
  "nome": {
-  "pt": "O que a laje ouve",
-  "en": "What the slab hears"
+  "pt": "A pedra que afunda",
+  "en": "The stone that sinks"
  },
  "ideia": {
-  "pt": "A laje abre a porta só enquanto houver peso nela: o seu passa, o da caixa fica.",
-  "en": "The slab opens only while weighed: your weight passes, the box stays."
+  "pt": "A porta só fica aberta com peso: o seu vai embora, o da caixa fica.",
+  "en": "The door stays open only under weight: yours leaves, the box stays."
  },
  "principal": [
   "placa"
@@ -40,12 +40,12 @@
  ],
  "dicas": [
   {
-   "pt": "Pise na laje e olhe a porta. Depois saia.",
-   "en": "Step on the slab and watch the door. Then step off."
+   "pt": "Pise na pedra do chão e olhe a porta. Depois saia.",
+   "en": "Step on the floor stone and watch the door. Then step off."
   },
   {
    "pt": "Alguma coisa precisa ficar no seu lugar.",
-   "en": "Something has to stay there in your place."
+   "en": "Something has to stay in your place."
   },
   {
    "pt": "Dê a volta pela direita e empurre a caixa para a esquerda.",

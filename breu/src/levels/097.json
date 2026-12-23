@@ -1,0 +1,63 @@
+{
+ "id": 97,
+ "nome": {
+  "pt": "A música dela",
+  "en": "Her song"
+ },
+ "ideia": {
+  "pt": "A cantiga leva o sapo passo a passo até a laje; pedra ou bicho, ele pesa igual.",
+  "en": "The song walks the frog step by step to the slab; stone or beast, it weighs the same."
+ },
+ "principal": [
+  "poder",
+  "placa"
+ ],
+ "luz": [
+  "##>#",
+  "##A#",
+  "....",
+  "#.#_",
+  "....",
+  "._.a"
+ ],
+ "breu": [
+  "##>#",
+  "##A#",
+  "....",
+  "#_#.",
+  "....",
+  "_..a"
+ ],
+ "nina": [
+  1,
+  4
+ ],
+ "vaga": "junto",
+ "poder": "cantiga",
+ "lanternas": [
+  [
+   3,
+   2
+  ]
+ ],
+ "quietos": [
+  [
+   1,
+   2
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "Cante, e ele obedece.",
+   "en": "Sing, and it obeys."
+  },
+  {
+   "pt": "A laje não se importa se ele está acordado.",
+   "en": "The slab does not care if it is awake."
+  },
+  {
+   "pt": "Desça o sapo com a cantiga, use o lampião com a Vaga para parar o bicho e cante até a laje.",
+   "en": "Sing the frog down, use the lamp with Vaga to stop it and sing it onto the slab."
+  }
+ ]
+}

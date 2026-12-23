@@ -1,0 +1,70 @@
+{
+ "id": 75,
+ "nome": {
+  "pt": "Primeiros passos",
+  "en": "First steps"
+ },
+ "ideia": {
+  "pt": "Lembrança e respiro: aprender a andar no escuro, onde o chão é inteiro.",
+  "en": "A memory and a breather: learning to walk in the dark, where the floor is whole."
+ },
+ "principal": [
+  "duplas"
+ ],
+ "respiro": true,
+ "luz": [
+  "##>##",
+  "#.._#",
+  "#.__#",
+  "#.._#",
+  "#_..#",
+  "#__.#",
+  "#_..#",
+  "##.##"
+ ],
+ "breu": [
+  "##>##",
+  "#...#",
+  "#...#",
+  "#...#",
+  "#...#",
+  "#...#",
+  "#...#",
+  "##.##"
+ ],
+ "nina": [
+  2,
+  7
+ ],
+ "vaga": "nenhuma",
+ "lampioes": [
+  {
+   "em": [
+    4,
+    2
+   ],
+   "raio": 2
+  },
+  {
+   "em": [
+    0,
+    5
+   ],
+   "raio": 2
+  }
+ ],
+ "dicas": [
+  {
+   "pt": "Ela dizia para não ter pressa.",
+   "en": "She used to say there was no hurry."
+  },
+  {
+   "pt": "Onde o lampião bate, o chão falha. Fora dele, não.",
+   "en": "Where the lamps shine, the floor gives way. Outside them it does not."
+  },
+  {
+   "pt": "Contorne os clarões.",
+   "en": "Walk around the bright patches."
+  }
+ ]
+}

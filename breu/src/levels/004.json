@@ -1,12 +1,12 @@
 {
  "id": 4,
  "nome": {
-  "pt": "Teimosa",
-  "en": "Stubborn"
+  "pt": "O caixote do pai",
+  "en": "Dad's crate"
  },
  "ideia": {
-  "pt": "A caixa que não dá para empurrar cai sozinha quando você tira o chão de baixo dela.",
-  "en": "The box you cannot push falls once you take the floor from under it."
+  "pt": "A caixa que não dá para empurrar cai sozinha quando o chão fica sem luz.",
+  "en": "The box you cannot push falls once its floor loses the light."
  },
  "principal": [
   "vaga"
@@ -34,16 +34,16 @@
  ],
  "dicas": [
   {
-   "pt": "Empurrar não adianta. Olhe o contorno embaixo da caixa.",
-   "en": "Pushing will not work. Look under the box."
+   "pt": "Empurrar não resolve. Olhe o que tem embaixo dela.",
+   "en": "Pushing will not work. Look under it."
   },
   {
-   "pt": "No escuro, ali não há chão.",
+   "pt": "No escuro, ali não existe chão.",
    "en": "In the dark there is no floor there."
   },
   {
-   "pt": "Mande Vaga para o vão da direita.",
-   "en": "Send Vaga over the gap on the right."
+   "pt": "Mande a Vaga para o buraco da direita e depois chame de volta.",
+   "en": "Send Vaga over the right gap, then call her back."
   }
  ]
 }

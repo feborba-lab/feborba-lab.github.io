@@ -1,63 +1,14 @@
 {
  "id": 26,
- "nome": {
-  "pt": "Duas vezes o mesmo caminho",
-  "en": "The same path twice"
- },
- "ideia": {
-  "pt": "Uma investida só não basta: a primeira serve para preparar a segunda.",
-  "en": "One charge is not enough: the first only sets up the second."
- },
- "principal": [
-  "boi",
-  "placa",
-  "vaga"
- ],
- "luz": [
-  "##>##",
-  "##A##",
-  "#....",
-  ".....",
-  ".a#..",
-  "....."
- ],
- "breu": [
-  "##>##",
-  "##A##",
-  "#....",
-  ".....",
-  ".a#..",
-  "....."
- ],
- "nina": [
-  2,
-  5
- ],
+ "nome": {"pt": "Atrás da moita", "en": "Behind the bush"},
+ "ideia": {"pt": "O broto crescido é uma parede: esconde Nina do Olho.", "en": "The grown sprout is a wall: it hides Nina from the Eye."},
+ "principal": ["planta", "vaga"],
+ "luz": ["##>##", "##.##", "....#", "##.##", "##.##"],
+ "breu": ["##>##", "##.##", "....#", "##.##", "##.##"],
+ "nina": [2, 4],
  "vaga": "junto",
- "bois": [
-  [
-   4,
-   3
-  ]
- ],
- "olhos": [
-  [
-   0,
-   3
-  ]
- ],
- "dicas": [
-  {
-   "pt": "Não tente levar o touro direto.",
-   "en": "Do not try to take the bull straight there."
-  },
-  {
-   "pt": "Primeiro ponha-o numa fileira melhor.",
-   "en": "First put it in a better row."
-  },
-  {
-   "pt": "Às vezes vale esperar um turno, ou mandar a Vaga para longe.",
-   "en": "Sometimes it pays to wait, or to send Vaga away."
-  }
- ]
+ "olhos": [[0, 2]],
+ "lampioes": [{"em": [0, 1], "raio": 1}],
+ "plantas": [[1, 2]],
+ "dicas": [{"pt": "O Olho está acordado o tempo todo.", "en": "The Eye is awake the whole time."}, {"pt": "O broto pode ficar entre vocês, se não pegar luz.", "en": "The sprout can stand between you, if it stays out of the light."}, {"pt": "Dê um passo e mande a Vaga lá para a escada.", "en": "Take one step and send Vaga up to the stairs."}]
 }

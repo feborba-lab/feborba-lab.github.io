@@ -1,12 +1,12 @@
 {
  "id": 14,
  "nome": {
-  "pt": "A alavanca",
-  "en": "The lever"
+  "pt": "Atrás da cortina",
+  "en": "Behind the curtain"
  },
  "ideia": {
-  "pt": "Há coisas que se usam esbarrando, e uma cortina que barra a luz sem barrar gente.",
-  "en": "Some things work by bumping them, and a curtain stops light but not people."
+  "pt": "A cortina barra a luz sem barrar gente, e serve de esconderijo para quem puxa a alavanca.",
+  "en": "The curtain stops light but not people: a hiding place on the way to the lever."
  },
  "principal": [
   "alavanca"
@@ -49,16 +49,16 @@
  ],
  "dicas": [
   {
-   "pt": "Ande contra a alavanca.",
-   "en": "Walk into the lever."
+   "pt": "Ande contra a alavanca para mexer nela.",
+   "en": "Walk into the lever to move it."
   },
   {
-   "pt": "O Olho vê longe, mas não através do pano.",
+   "pt": "O Olho vê longe, mas não atravessa o pano.",
    "en": "The Eye sees far, but not through cloth."
   },
   {
-   "pt": "Use a cortina como esconderijo.",
-   "en": "Use the curtain as cover."
+   "pt": "Leve a Vaga para onde a cortina segure a luz dela.",
+   "en": "Take Vaga to where the curtain holds her light back."
   }
  ]
 }

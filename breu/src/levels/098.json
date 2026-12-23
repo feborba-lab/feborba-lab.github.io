@@ -1,0 +1,63 @@
+{
+ "id": 98,
+ "nome": {
+  "pt": "Quando o boi deita",
+  "en": "When the ox lies down"
+ },
+ "ideia": {
+  "pt": "O boi só corre quando vê; são quatro corridas para ele acabar em cima da laje.",
+  "en": "The ox only runs when it sees; four charges leave it on the slab."
+ },
+ "principal": [
+  "boi",
+  "lanterna",
+  "placa"
+ ],
+ "luz": [
+  "##>##",
+  "##A##",
+  ".....",
+  "#.._a",
+  ".....",
+  "...._"
+ ],
+ "breu": [
+  "##>##",
+  "##A##",
+  ".....",
+  "#__.a",
+  ".....",
+  "....."
+ ],
+ "nina": [
+  3,
+  4
+ ],
+ "vaga": "junto",
+ "lanternas": [
+  [
+   0,
+   2
+  ]
+ ],
+ "bois": [
+  [
+   1,
+   2
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "Ele só enxerga o que está aceso.",
+   "en": "It only sees what is lit."
+  },
+  {
+   "pt": "Cada corrida o deixa num lugar melhor.",
+   "en": "Each charge leaves it in a better place."
+  },
+  {
+   "pt": "Use a Vaga para decidir quando Nina aparece, e espere o boi descansar.",
+   "en": "Use Vaga to decide when Nina shows, and wait for the ox to rest."
+  }
+ ]
+}

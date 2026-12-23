@@ -1,0 +1,84 @@
+{
+ "id": 56,
+ "nome": {
+  "pt": "Os dois sapos",
+  "en": "The two toads"
+ },
+ "ideia": {
+  "pt": "Um farol só e dois espelhos: um sapo de cada vez vira pedra.",
+  "en": "One beam and two mirrors: one toad at a time turns to stone."
+ },
+ "principal": [
+  "facho"
+ ],
+ "luz": [
+  "##>##",
+  "##A##",
+  "#...#",
+  "#...a",
+  "#a..#",
+  "##.##"
+ ],
+ "breu": [
+  "##>##",
+  "##A##",
+  "#...#",
+  "#...a",
+  "#a..#",
+  "##.##"
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": "junto",
+ "quietos": [
+  [
+   2,
+   3
+  ],
+  [
+   4,
+   3
+  ]
+ ],
+ "fachos": [
+  {
+   "em": [
+    4,
+    2
+   ],
+   "d": 3
+  }
+ ],
+ "espelhos": [
+  {
+   "em": [
+    3,
+    4
+   ],
+   "tipo": "\\"
+  },
+  {
+   "em": [
+    2,
+    2
+   ],
+   "tipo": "\\"
+  }
+ ],
+ "dicas": [
+  {
+   "pt": "São duas lajes e dois pesos.",
+   "en": "There are two slabs and two weights."
+  },
+  {
+   "pt": "Mexer num espelho solta um sapo e prende o outro.",
+   "en": "Moving a mirror frees one toad and holds the other."
+  },
+  {
+   "pt": "Ponha um sapo na laje, segure-o de pedra com o facho e só então busque o outro.",
+   "en": "Put one toad on a slab, hold it as stone with the beam, and only then go for the other."
+  }
+ ]
+}

@@ -1,61 +1,51 @@
 {
  "id": 11,
  "nome": {
-  "pt": "Lamparina",
-  "en": "Little lamp"
+  "pt": "Gato no colo",
+  "en": "Cat in her lap"
  },
  "ideia": {
-  "pt": "Uma luz voa, a outra se empurra; só as duas juntas passam pelo Olho.",
-  "en": "One light flies, the other is pushed; only both get past the Eye."
+  "pt": "O gato que se deita na Vaga apaga a luz, e é disso que Nina precisa.",
+  "en": "The cat that settles on Vaga smothers the light, and that is what Nina needs."
  },
  "principal": [
-  "caixa"
+  "vaga"
  ],
  "luz": [
   "##>##",
-  "##.##",
-  "#...#",
-  "#.._#",
-  "#...#",
+  "##_##",
+  "#..##",
   "##.##"
  ],
  "breu": [
   "##>##",
   "##.##",
-  "#...#",
-  "#...#",
-  "#...#",
+  "#..##",
   "##.##"
  ],
  "nina": [
   2,
-  5
+  3
  ],
  "vaga": "junto",
- "lanternas": [
-  [
-   2,
-   3
-  ]
- ],
- "olhos": [
+ "mariposas": [
   [
    1,
-   4
+   2
   ]
  ],
  "dicas": [
   {
-   "pt": "A lamparina anda se você empurrar.",
-   "en": "The lamp moves if you push it."
+   "pt": "A ponte lá de cima só aparece no escuro.",
+   "en": "The bridge up there only shows in the dark."
   },
   {
-   "pt": "Um dos vãos só existe na luz.",
-   "en": "One gap only exists in light."
+   "pt": "Onde o gato está, a Vaga não brilha.",
+   "en": "Where the cat is, Vaga does not shine."
   },
   {
-   "pt": "Decida o que deve ficar aceso antes de chegar ao Olho.",
-   "en": "Decide what should stay lit before you reach the Eye."
+   "pt": "Faça o gato deitar em cima da Vaga, longe da ponte, e atravesse.",
+   "en": "Let the cat lie down on Vaga, away from the bridge, and cross."
   }
  ]
 }

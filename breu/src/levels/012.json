@@ -1,54 +1,65 @@
 {
  "id": 12,
  "nome": {
-  "pt": "Pavio curto",
-  "en": "Short wick"
+  "pt": "O lampião da escada",
+  "en": "The lamp on the stairs"
  },
  "ideia": {
-  "pt": "Menos luz abre mais caminho, e deixa o Olho dormir.",
-  "en": "Less light opens more of the way, and lets the Eye sleep."
+  "pt": "A caixa não serve de ponte nem de peso: serve de sombra.",
+  "en": "The box is not a bridge or a weight: it is a shadow."
  },
  "principal": [
-  "poder"
+  "sombra",
+  "vaga"
  ],
  "luz": [
-  "##>##",
-  "#####",
-  "##.##",
-  "#...#",
-  "#...#"
+  "###>###",
+  "##...##",
+  "###.###",
+  "###_.##",
+  "#....##",
+  "#.....#"
  ],
  "breu": [
-  "##>##",
-  "##.##",
-  "##_##",
-  "#...#",
-  "#...#"
+  "###>###",
+  "##...##",
+  "###.###",
+  "###..##",
+  "#....##",
+  "#.....#"
  ],
  "nina": [
-  2,
-  4
+  3,
+  5
  ],
  "vaga": "junto",
- "olhos": [
+ "caixas": [
   [
-   1,
-   3
+   4,
+   4
   ]
  ],
- "poder": "pavio",
+ "lampioes": [
+  {
+   "em": [
+    5,
+    3
+   ],
+   "raio": 2
+  }
+ ],
  "dicas": [
   {
-   "pt": "Há um botão novo: a chama.",
-   "en": "There is a new button: the flame."
+   "pt": "O lampião da parede não apaga. O que faz sombra?",
+   "en": "The wall lamp never goes out. What makes a shadow?"
   },
   {
-   "pt": "Com o pavio curto, a Vaga ilumina um passo só.",
-   "en": "With a short wick Vaga lights one step only."
+   "pt": "Ponha a caixa entre o lampião e o buraco.",
+   "en": "Put the box between the lamp and the gap."
   },
   {
-   "pt": "Estacione a Vaga onde ela acende o chão e mais nada.",
-   "en": "Park Vaga where she lights the floor and nothing else."
+   "pt": "Empurre a caixa para cima e depois mande a Vaga para longe.",
+   "en": "Push the box up, then send Vaga far away."
   }
  ]
 }

@@ -1,0 +1,100 @@
+{
+ "id": 60,
+ "nome": {
+  "pt": "O farol no fundo do mar",
+  "en": "The lighthouse under the sea"
+ },
+ "ideia": {
+  "pt": "A maré tem de subir e descer enquanto o farol segura o que a Vaga não segura.",
+  "en": "The tide must rise and fall while the beam holds what Vaga cannot."
+ },
+ "principal": [
+  "mare",
+  "facho"
+ ],
+ "luz": [
+  "##>##",
+  "##A##",
+  "##.##",
+  "#....",
+  "#ac.#",
+  "##.##"
+ ],
+ "breu": [
+  "##>##",
+  "##A##",
+  "##.##",
+  "#....",
+  "#.c.#",
+  "##.##"
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": [
+  2,
+  2
+ ],
+ "poco": [
+  [
+   2,
+   2
+  ],
+  [
+   2,
+   4
+  ]
+ ],
+ "caixas": [
+  [
+   1,
+   4
+  ],
+  [
+   1,
+   3
+  ]
+ ],
+ "alavancas": [
+  {
+   "em": [
+    4,
+    3
+   ],
+   "porta": "mare"
+  }
+ ],
+ "fachos": [
+  {
+   "em": [
+    4,
+    4
+   ],
+   "d": 3
+  }
+ ],
+ "espelhos": [
+  {
+   "em": [
+    2,
+    3
+   ],
+   "tipo": "/"
+  }
+ ],
+ "dicas": [
+  {
+   "pt": "A água sobe e desce mais de uma vez.",
+   "en": "The water rises and falls more than once."
+  },
+  {
+   "pt": "Caixa no poço na hora certa vira chão.",
+   "en": "A box in a pool at the right time becomes floor."
+  },
+  {
+   "pt": "Arrume as caixas com a água baixa, mande a Vaga para a escada e use o farol para o último vão.",
+   "en": "Set the boxes in low water, send Vaga to the stairs and use the beam for the last gap."
+  }
+ ]
+}

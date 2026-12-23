@@ -57,8 +57,9 @@ async function tocar(page: Page, p: number): Promise<void> {
   await page.touchscreen.tap(c.x, c.y);
 }
 
-test('joga as fases em sequência, do título ao fim da amostra', async ({ page }) => {
-  test.setTimeout(720_000); // cresce com o número de salas
+// Aqui com gestos de verdade; as 100 salas inteiras são jogadas por scripts/conferir-pagina.mjs.
+test('joga as primeiras salas e a última com gestos, do título ao fim', async ({ page }) => {
+  test.setTimeout(420_000);
   const erros: string[] = [];
   page.on('pageerror', (e) => erros.push(String(e)));
   page.on('console', (m) => {
@@ -66,7 +67,8 @@ test('joga as fases em sequência, do título ao fim da amostra', async ({ page 
   });
   await page.goto('/');
   await page.getByRole('button', { name: 'Descer' }).tap();
-  for (const fase of FASES) {
+  for (const fase of [...FASES.slice(0, 10), FASES[FASES.length - 1]!]) {
+    if (fase.json.id === FASES.length) await page.evaluate((n) => (window.breu.jogo as unknown as { abrir(n: number): void }).abrir(n), fase.json.id);
     await page.waitForFunction((id) => window.breu.jogo.fase.json.id === id && window.breu.jogo.estado.turno === 0 && !window.breu.cena.raptando, fase.json.id);
     await entendi(page);
     for (const [i, a] of resolver(fase).solucao!.entries()) {
@@ -89,7 +91,7 @@ test('joga as fases em sequência, do título ao fim da amostra', async ({ page 
       await page.waitForTimeout(40);
     }
   }
-  await expect(page.getByText('A descida continua em breve.')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Fim' })).toBeVisible();
   expect(erros).toEqual([]);
 });
 

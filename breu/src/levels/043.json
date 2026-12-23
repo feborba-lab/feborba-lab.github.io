@@ -1,0 +1,73 @@
+{
+ "id": 43,
+ "nome": {
+  "pt": "O sapo na laje",
+  "en": "The toad on the slab"
+ },
+ "ideia": {
+  "pt": "O facho é uma cerca de luz: mudando a cerca, o sapo anda até onde pesa.",
+  "en": "The beam is a fence of light: move the fence and the toad walks to where it weighs."
+ },
+ "principal": [
+  "facho"
+ ],
+ "luz": [
+  "##>##",
+  "##A##",
+  "##_##",
+  "#a..#",
+  "#..##",
+  "##.##"
+ ],
+ "breu": [
+  "##>##",
+  "##A##",
+  "##.##",
+  "#a..#",
+  "#..##",
+  "##.##"
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": "junto",
+ "quietos": [
+  [
+   2,
+   3
+  ]
+ ],
+ "fachos": [
+  {
+   "em": [
+    0,
+    4
+   ],
+   "d": 1
+  }
+ ],
+ "espelhos": [
+  {
+   "em": [
+    2,
+    2
+   ],
+   "tipo": "\\"
+  }
+ ],
+ "dicas": [
+  {
+   "pt": "A porta quer um peso, e você não pode ficar lá.",
+   "en": "The door wants a weight, and you cannot stay there."
+  },
+  {
+   "pt": "O sapo não pisa na luz.",
+   "en": "The toad will not step into light."
+  },
+  {
+   "pt": "Use o facho e a Vaga para fechar os outros caminhos até ele subir na laje.",
+   "en": "Use the beam and Vaga to close the other paths until it climbs onto the slab."
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "id": 72,
+ "nome": {
+  "pt": "Varal",
+  "en": "Washing line"
+ },
+ "ideia": {
+  "pt": "Respiro: cada fósforo desenha um pedaço da rua.",
+  "en": "A breather: each match draws a piece of the street."
+ },
+ "principal": [
+  "poder"
+ ],
+ "respiro": true,
+ "luz": [
+  "###>#",
+  "###.#",
+  "#...#",
+  "#.###",
+  "#...#",
+  "###.#",
+  "#...#",
+  "#.###"
+ ],
+ "breu": [
+  "###>#",
+  "###.#",
+  "#._.#",
+  "#.###",
+  "#._.#",
+  "###.#",
+  "#._.#",
+  "#.###"
+ ],
+ "nina": [
+  1,
+  7
+ ],
+ "vaga": "nenhuma",
+ "poder": "fosforo",
+ "palitos": 5,
+ "dicas": [
+  {
+   "pt": "Sobram palitos. Ande sem pressa.",
+   "en": "There are matches to spare. Take your time."
+  },
+  {
+   "pt": "Acenda antes de cada buraco.",
+   "en": "Light before each hole."
+  },
+  {
+   "pt": "Risque quando o caminho acabar e siga a rua que aparecer.",
+   "en": "Strike where the path ends and follow the street that shows."
+  }
+ ]
+}

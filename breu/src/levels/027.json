@@ -1,69 +1,13 @@
 {
  "id": 27,
- "nome": {
-  "pt": "Três buracos, duas mãos",
-  "en": "Three gaps, two hands"
- },
- "ideia": {
-  "pt": "Há um buraco, um Olho e um vão no escuro, e só uma caixa e um sapo para resolver os três.",
-  "en": "A hole, an Eye and a gap in the dark, with only a box and a toad to solve all three."
- },
- "principal": [
-  "quieto",
-  "caixa",
-  "vaga"
- ],
- "luz": [
-  "##>##",
-  "##_##",
-  "....#",
-  ".....",
-  ".....",
-  "....."
- ],
- "breu": [
-  "##>##",
-  "##_##",
-  "_...#",
-  ".....",
-  ".....",
-  "....."
- ],
- "nina": [
-  2,
-  5
- ],
+ "nome": {"pt": "O toco no pasto", "en": "The stump in the field"},
+ "ideia": {"pt": "O broto segura o boi no meio do caminho, de onde ele pode mirar a laje.", "en": "The sprout stops the ox halfway, from where it can aim at the slab."},
+ "principal": ["boi", "placa", "planta"],
+ "luz": ["##>##", "##A##", "#a..#", ".....", "#...#"],
+ "breu": ["##>##", "##A##", "#a..#", ".....", "#...#"],
+ "nina": [2, 4],
  "vaga": "junto",
- "quietos": [
-  [
-   0,
-   5
-  ]
- ],
- "olhos": [
-  [
-   4,
-   3
-  ]
- ],
- "caixas": [
-  [
-   1,
-   5
-  ]
- ],
- "dicas": [
-  {
-   "pt": "Decida primeiro o que vai no buraco da escada.",
-   "en": "First decide what goes into the hole by the stairs."
-  },
-  {
-   "pt": "O sapo anda atrás de você no escuro. Isso pode ser útil.",
-   "en": "The toad follows you in the dark. That can help."
-  },
-  {
-   "pt": "A luz o transforma no que se empurra.",
-   "en": "Light turns it into something you can push."
-  }
- ]
+ "bois": [[0, 3]],
+ "plantas": [[1, 3]],
+ "dicas": [{"pt": "O boi precisa terminar em cima da laje.", "en": "The ox has to end up on the slab."}, {"pt": "Um broto crescido para a investida antes do fim da fileira.", "en": "A grown sprout stops the charge before the row ends."}, {"pt": "Pare o boi no meio, faça-o subir e depois investir para a esquerda.", "en": "Stop the ox in the middle, bring it up, then have it charge left."}]
 }

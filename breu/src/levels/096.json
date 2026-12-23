@@ -1,0 +1,82 @@
+{
+ "id": 96,
+ "nome": {
+  "pt": "O sótão",
+  "en": "The attic"
+ },
+ "ideia": {
+  "pt": "Lá em cima o lampião tapa um buraco; a caixa desce por outro até a laje de baixo.",
+  "en": "Upstairs the lamp fills a hole; the crate drops through another onto the slab below."
+ },
+ "principal": [
+  "placa"
+ ],
+ "luz": [
+  "####",
+  "#._#",
+  "#..#",
+  "#..#",
+  "####",
+  "##>#",
+  "##A#",
+  "#a..",
+  "#...",
+  "#..."
+ ],
+ "breu": [
+  "####",
+  "#..#",
+  "#..#",
+  "#__#",
+  "####",
+  "##>#",
+  "##A#",
+  "#a..",
+  "#...",
+  "#_.."
+ ],
+ "nina": [
+  3,
+  8
+ ],
+ "vaga": "junto",
+ "andares": 2,
+ "passagens": [
+  [
+   [
+    3,
+    8
+   ],
+   [
+    2,
+    3
+   ]
+  ]
+ ],
+ "lanternas": [
+  [
+   2,
+   2
+  ]
+ ],
+ "caixas": [
+  [
+   1,
+   2
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "O que cai em cima aparece embaixo.",
+   "en": "What falls upstairs shows up downstairs."
+  },
+  {
+   "pt": "O lampião serve de chão; a caixa serve de peso.",
+   "en": "The lamp is good as floor; the crate as weight."
+  },
+  {
+   "pt": "Derrube o lampião, leve a caixa até o buraco e, embaixo, empurre-a para a laje.",
+   "en": "Drop the lamp, take the crate to the hole and, downstairs, push it onto the slab."
+  }
+ ]
+}

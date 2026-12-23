@@ -1,0 +1,56 @@
+{
+ "id": 83,
+ "nome": {
+  "pt": "No colo",
+  "en": "Carried"
+ },
+ "ideia": {
+  "pt": "Empurrado, o lampião leva a Vaga junto e a põe onde o voo dela não vai.",
+  "en": "A pushed lamp carries Vaga and puts her where she cannot fly."
+ },
+ "principal": [
+  "lanterna",
+  "placa"
+ ],
+ "luz": [
+  "##>##",
+  "##A##",
+  "#._.#",
+  "#.###",
+  "#...#",
+  "#a_.#"
+ ],
+ "breu": [
+  "##>##",
+  "##A##",
+  "#_..#",
+  "#.###",
+  "#.._#",
+  "#a..#"
+ ],
+ "nina": [
+  3,
+  2
+ ],
+ "vaga": "junto",
+ "lanternas": [
+  [
+   1,
+   3
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "Quando o lampião anda, quem está dentro anda junto.",
+   "en": "When the lamp moves, whoever is inside moves too."
+  },
+  {
+   "pt": "Ponha a Vaga no vidro e empurre para baixo.",
+   "en": "Put Vaga in the glass and push down."
+  },
+  {
+   "pt": "Fique em cima do lampião, ponha a Vaga nele, empurre duas vezes e depois suba.",
+   "en": "Stand above the lamp, put Vaga in it, push twice and then climb."
+  }
+ ]
+}

@@ -5,45 +5,46 @@
   "en": "Where she stayed"
  },
  "ideia": {
-  "pt": "Voltar um andar: ela esperava lá em cima.",
-  "en": "Go back up a floor: she was waiting there."
+  "pt": "Ela ficou em cima, acesa ao lado do Olho: quando sai dali, o chão dele some e ele cai na pedra de baixo.",
+  "en": "She stayed upstairs, lit beside the Eye: when she leaves, its floor goes and it falls onto the stone below."
  },
  "principal": [
-  "vaga"
+  "vaga",
+  "placa"
  ],
  "luz": [
   "#####",
   "#...#",
-  "#._.#",
+  "#..##",
   "#...#",
   "#####",
   "##>##",
-  "##_##",
-  "#...#",
+  "##A##",
+  "#a..#",
   "#...#",
   "#####"
  ],
  "breu": [
   "#####",
   "#...#",
-  "#...#",
+  "#_.##",
   "#...#",
   "#####",
   "##>##",
-  "##.##",
-  "#...#",
+  "##A##",
+  "#a..#",
   "#...#",
   "#####"
  ],
+ "andares": 2,
  "nina": [
-  2,
+  3,
   8
  ],
  "vaga": [
-  3,
+  2,
   1
  ],
- "andares": 2,
  "passagens": [
   [
    [
@@ -51,35 +52,29 @@
     8
    ],
    [
-    3,
+    1,
     3
    ]
   ]
  ],
  "olhos": [
   [
-   3,
+   1,
    2
-  ]
- ],
- "lanternas": [
-  [
-   2,
-   7
   ]
  ],
  "dicas": [
   {
-   "pt": "Suba pela espiral.",
-   "en": "Take the spiral up."
+   "pt": "Ela ainda obedece, mesmo de longe.",
+   "en": "She still obeys, even from far away."
   },
   {
-   "pt": "Ela ainda obedece ao toque.",
-   "en": "She still answers to your tap."
+   "pt": "O Olho lá em cima está em cima de um chão que precisa de luz.",
+   "en": "The Eye upstairs stands on a floor that needs light."
   },
   {
-   "pt": "Traga a Vaga e desça com ela: a escada só leva as duas.",
-   "en": "Fetch Vaga and go down together: the stairs take only both."
+   "pt": "Mande a Vaga para a direita, suba, busque por ela e desça juntas.",
+   "en": "Send Vaga to the right, go up, fetch her and come down together."
   }
  ]
 }

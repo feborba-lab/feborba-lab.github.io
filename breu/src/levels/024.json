@@ -1,51 +1,12 @@
 {
  "id": 24,
- "nome": {
-  "pt": "Eco",
-  "en": "Echo"
- },
- "ideia": {
-  "pt": "A sombra que repete os passos segura a placa enquanto Nina sai.",
-  "en": "The shadow that repeats her steps holds the plate while Nina leaves."
- },
- "principal": [
-  "poder",
-  "placa"
- ],
- "luz": [
-  "##>##",
-  "##A##",
-  "#...#",
-  "#.#.#",
-  "#...#",
-  "#.a.#"
- ],
- "breu": [
-  "##>##",
-  "##A##",
-  "#...#",
-  "#_#.#",
-  "#...#",
-  "#.a.#"
- ],
- "nina": [
-  2,
-  5
- ],
+ "nome": {"pt": "Quem ficou segurando", "en": "The one who held on"},
+ "ideia": {"pt": "O eco que repete os passos segura a laje enquanto Nina sai.", "en": "The echo that copies her steps holds the slab while Nina leaves."},
+ "principal": ["poder", "placa"],
+ "luz": ["##>##", "##A##", "#...#", "#.#.#", "#...#", "#.a.#"],
+ "breu": ["##>##", "##A##", "#...#", "#_#.#", "#...#", "#.a.#"],
+ "nina": [2, 5],
  "vaga": "junto",
  "poder": "eco",
- "dicas": [
-  {
-   "pt": "O botão solta um eco; deslize para escolher o lado.",
-   "en": "The button lets out an echo; swipe to pick a side."
-  },
-  {
-   "pt": "O eco anda como você anda, quando consegue.",
-   "en": "The echo walks as you walk, when it can."
-  },
-  {
-   "pt": "Uma parede para o eco sem parar Nina.",
-   "en": "A wall can stop the echo without stopping Nina."
-  }
- ]
+ "dicas": [{"pt": "O eco anda como você anda, quando consegue.", "en": "The echo walks as you walk, when it can."}, {"pt": "Uma parede pode parar o eco sem parar você.", "en": "A wall can stop the echo without stopping you."}, {"pt": "Deixe o eco em cima da laje e volte sozinha pela porta.", "en": "Leave the echo on the slab and go back to the door alone."}]
 }

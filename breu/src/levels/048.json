@@ -1,0 +1,78 @@
+{
+ "id": 48,
+ "nome": {
+  "pt": "Luz no teto do quarto",
+  "en": "Light on the bedroom ceiling"
+ },
+ "ideia": {
+  "pt": "Uma sala quieta em que o farol dá a volta pelo espelho.",
+  "en": "A quiet room where the beam goes round by the mirror."
+ },
+ "principal": [
+  "facho"
+ ],
+ "luz": [
+  "##>##",
+  "##A##",
+  "#...#",
+  "#.a.a",
+  "##...",
+  "##.##"
+ ],
+ "breu": [
+  "##>##",
+  "##A##",
+  "#...#",
+  "#....",
+  "##...",
+  "##.##"
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": "junto",
+ "respiro": true,
+ "caixas": [
+  [
+   4,
+   3
+  ],
+  [
+   2,
+   3
+  ]
+ ],
+ "fachos": [
+  {
+   "em": [
+    4,
+    5
+   ],
+   "d": 0
+  }
+ ],
+ "espelhos": [
+  {
+   "em": [
+    3,
+    2
+   ],
+   "tipo": "/"
+  }
+ ],
+ "dicas": [
+  {
+   "pt": "O farol começa em baixo, virado para cima.",
+   "en": "The beam starts below, pointing up."
+  },
+  {
+   "pt": "O espelho pode levar a luz para o lado.",
+   "en": "The mirror can carry the light sideways."
+  },
+  {
+   "pt": "Empurre o espelho e depois leve a Vaga até o alto.",
+   "en": "Push the mirror, then take Vaga to the top."
+  }
+ ]
+}

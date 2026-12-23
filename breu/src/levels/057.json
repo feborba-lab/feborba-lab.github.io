@@ -1,0 +1,75 @@
+{
+ "id": 57,
+ "nome": {
+  "pt": "Ela ficou lá longe",
+  "en": "She stayed far off"
+ },
+ "ideia": {
+  "pt": "Com a Vaga longe, o farol decide quando o sapo anda e quando pesa.",
+  "en": "With Vaga far away, the beam decides when the toad walks and when it weighs."
+ },
+ "principal": [
+  "facho",
+  "quieto"
+ ],
+ "luz": [
+  "##>##",
+  "##A##",
+  "##.##",
+  "#c_.#",
+  "....a"
+ ],
+ "breu": [
+  "##>##",
+  "##A##",
+  "##.##",
+  "#c..#",
+  "....a"
+ ],
+ "nina": [
+  2,
+  4
+ ],
+ "vaga": [
+  3,
+  3
+ ],
+ "quietos": [
+  [
+   0,
+   4
+  ]
+ ],
+ "fachos": [
+  {
+   "em": [
+    4,
+    3
+   ],
+   "d": 2
+  }
+ ],
+ "espelhos": [
+  {
+   "em": [
+    1,
+    3
+   ],
+   "tipo": "/"
+  }
+ ],
+ "dicas": [
+  {
+   "pt": "A Vaga começa do outro lado.",
+   "en": "Vaga starts on the other side."
+  },
+  {
+   "pt": "O sapo pode pesar por você.",
+   "en": "The toad can be the weight for you."
+  },
+  {
+   "pt": "Leve o sapo até a laje da direita usando a Vaga e o farol como cercas.",
+   "en": "Walk the toad to the right hand slab, fencing it with Vaga and the beam."
+  }
+ ]
+}

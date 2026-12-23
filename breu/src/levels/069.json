@@ -1,0 +1,66 @@
+{
+ "id": 69,
+ "nome": {
+  "pt": "Duas igrejas",
+  "en": "Two churches"
+ },
+ "ideia": {
+  "pt": "Dois sinos conduzem o sapo até a laje, onde o peso dele segura a porta.",
+  "en": "Two bells walk the toad onto the slab, where its weight holds the door."
+ },
+ "principal": [
+  "sino",
+  "placa"
+ ],
+ "luz": [
+  "##>##",
+  "##A##",
+  "#...#",
+  "#.#.#",
+  "#a..#",
+  "....."
+ ],
+ "breu": [
+  "##>##",
+  "##A##",
+  "#...#",
+  "#.#.#",
+  "#a..#",
+  "....."
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": "nenhuma",
+ "quietos": [
+  [
+   3,
+   3
+  ]
+ ],
+ "sinos": [
+  [
+   4,
+   5
+  ],
+  [
+   0,
+   5
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "A porta pede um peso que não pode ser o seu.",
+   "en": "The door needs a weight that cannot be yours."
+  },
+  {
+   "pt": "Um sino só leva o sapo até a metade.",
+   "en": "One bell only takes the toad halfway."
+  },
+  {
+   "pt": "Toque um sino, depois o outro, até o sapo parar sobre a laje.",
+   "en": "Ring one, then the other, until the toad rests on the slab."
+  }
+ ]
+}

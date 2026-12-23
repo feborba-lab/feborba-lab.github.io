@@ -1,0 +1,62 @@
+{
+ "id": 85,
+ "nome": {
+  "pt": "Atrás da porta",
+  "en": "Behind the door"
+ },
+ "ideia": {
+  "pt": "A Vaga está do outro lado, e quem abre a porta é o peso do lampião que ela ajuda a alcançar.",
+  "en": "Vaga is on the other side, and the door opens with the weight of the lamp she helps you reach."
+ },
+ "principal": [
+  "lanterna",
+  "placa",
+  "vaga"
+ ],
+ "luz": [
+  "##>##",
+  "#...#",
+  "#...#",
+  "##A##",
+  "#.._#",
+  "#._.#",
+  "#a#.#"
+ ],
+ "breu": [
+  "##>##",
+  "#...#",
+  "#.._#",
+  "##A##",
+  "#_..#",
+  "#.._#",
+  "#a#.#"
+ ],
+ "nina": [
+  3,
+  6
+ ],
+ "vaga": [
+  3,
+  2
+ ],
+ "lanternas": [
+  [
+   2,
+   3
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "Ela pode ajudar mesmo do outro lado.",
+   "en": "She can help even from the other side."
+  },
+  {
+   "pt": "O lampião também pesa.",
+   "en": "The lamp has weight too."
+  },
+  {
+   "pt": "Traga a Vaga, abra caminho até ficar embaixo do lampião e empurre-o duas vezes para cima.",
+   "en": "Bring Vaga over, get under the lamp and push it up twice."
+  }
+ ]
+}

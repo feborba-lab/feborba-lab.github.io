@@ -1,0 +1,66 @@
+{
+ "id": 45,
+ "nome": {
+  "pt": "A caixa no tanque",
+  "en": "The box in the tank"
+ },
+ "ideia": {
+  "pt": "A caixa que não sai do lugar vira chão quando boia.",
+  "en": "The box that will not move becomes a floor when it floats."
+ },
+ "principal": [
+  "mare"
+ ],
+ "luz": [
+  "##>##",
+  "##.##",
+  "##.##",
+  "#..##"
+ ],
+ "breu": [
+  "##>##",
+  "##.##",
+  "##.##",
+  "#..##"
+ ],
+ "nina": [
+  2,
+  3
+ ],
+ "vaga": "junto",
+ "caixas": [
+  [
+   2,
+   1
+  ]
+ ],
+ "poco": [
+  [
+   2,
+   1
+  ]
+ ],
+ "alavancas": [
+  {
+   "em": [
+    1,
+    3
+   ],
+   "porta": "mare"
+  }
+ ],
+ "dicas": [
+  {
+   "pt": "A caixa não tem para onde ser empurrada.",
+   "en": "There is nowhere to push the box."
+  },
+  {
+   "pt": "A alavanca traz a água.",
+   "en": "The lever brings the water."
+  },
+  {
+   "pt": "Suba a água e ande por cima da caixa.",
+   "en": "Raise the water and walk over the box."
+  }
+ ]
+}

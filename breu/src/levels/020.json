@@ -5,8 +5,8 @@
   "en": "The lighthouse ox"
  },
  "ideia": {
-  "pt": "O guardião só investe no que vê aceso; quem manda na luz manda nele, até ele virar o peso da porta.",
-  "en": "The keeper only charges what it sees lit; whoever rules the light rules it, until it becomes the weight on the door."
+  "pt": "O guardião só corre atrás do que vê aceso: quem manda na luz manda nele, até ele virar o peso da porta.",
+  "en": "The keeper only charges what it sees lit: who rules the light rules it, until it is the weight on the door."
  },
  "principal": [
   "boi",
@@ -44,16 +44,16 @@
  ],
  "dicas": [
   {
-   "pt": "Só a corrida dele quebra o pilar, e a porta pede peso na placa.",
-   "en": "Only its charge breaks the pillar, and the door wants weight on the plate."
+   "pt": "Só a corrida dele quebra o pilar, e a porta pede peso na pedra.",
+   "en": "Only its charge breaks the pillar, and the door wants weight on the stone."
   },
   {
-   "pt": "No escuro ele não vê Nina. Mande a Vaga embora para pensar.",
-   "en": "In the dark it cannot see Nina. Send Vaga away to think."
+   "pt": "No escuro ele não vê você. Mande a Vaga embora para pensar.",
+   "en": "In the dark it cannot see you. Send Vaga away to think."
   },
   {
-   "pt": "Escolha de onde ele vai ver Nina: é para lá que ele corre.",
-   "en": "Choose where it will see her from: that is where it runs."
+   "pt": "Escolha de onde ele vai te ver, porque é para lá que ele corre.",
+   "en": "Choose where it will see you from, because that is where it runs."
   }
  ]
 }

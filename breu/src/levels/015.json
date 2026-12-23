@@ -1,46 +1,47 @@
 {
  "id": 15,
  "nome": {
-  "pt": "O andar de cima",
-  "en": "The floor above"
+  "pt": "O quarto de cima",
+  "en": "The room upstairs"
  },
  "ideia": {
-  "pt": "O que cai em cima aparece embaixo, onde faz falta.",
-  "en": "What falls upstairs shows up below, where it is needed."
+  "pt": "O chão do andar de cima só aguenta a caixa enquanto é visto: ao descer, ela cai atrás e pesa lá embaixo.",
+  "en": "The upstairs floor holds the box only while seen: go down and it falls after you, weighing below."
  },
  "principal": [
+  "placa",
   "caixa"
  ],
  "luz": [
   "#####",
-  "#._.#",
   "#...#",
   "#...#",
+  "##..#",
   "#####",
   "##>##",
-  "##_##",
-  "#...#",
-  "#...#",
+  "##A##",
+  "#a..#",
+  "##..#",
   "#####"
  ],
  "breu": [
   "#####",
-  "#._.#",
   "#...#",
-  "#...#",
+  "#_..#",
+  "##..#",
   "#####",
   "##>##",
-  "##_##",
-  "#...#",
-  "#...#",
+  "##A##",
+  "#a..#",
+  "##..#",
   "#####"
  ],
+ "andares": 2,
  "nina": [
-  1,
+  2,
   3
  ],
  "vaga": "junto",
- "andares": 2,
  "passagens": [
   [
    [
@@ -48,7 +49,7 @@
     3
    ],
    [
-    1,
+    3,
     8
    ]
   ]
@@ -61,16 +62,16 @@
  ],
  "dicas": [
   {
-   "pt": "Há uma escada em espiral ligando os dois andares.",
-   "en": "A spiral stair joins the two floors."
+   "pt": "A porta de baixo quer peso, e a caixa está em cima.",
+   "en": "The door below wants weight, and the box is upstairs."
   },
   {
-   "pt": "Para onde vai o que cai?",
-   "en": "Where do falling things go?"
+   "pt": "Um pedaço do chão de cima some quando a luz vai embora.",
+   "en": "Part of the upstairs floor vanishes when the light leaves."
   },
   {
-   "pt": "Empurre a caixa para o buraco de cima e desça atrás.",
-   "en": "Push the box into the hole upstairs and follow it down."
+   "pt": "Empurre a caixa para o canto esquerdo, volte e desça pela escada.",
+   "en": "Push the box into the left corner, go back and take the stairs down."
   }
  ]
 }

@@ -1,0 +1,52 @@
+{
+ "id": 64,
+ "nome": {
+  "pt": "Um palito só",
+  "en": "Just one match"
+ },
+ "ideia": {
+  "pt": "Há chão que só existe no escuro antes do chão que precisa de luz: acender cedo mata o primeiro.",
+  "en": "Dark-only floor comes before the floor that needs light: striking early loses the first."
+ },
+ "principal": [
+  "poder",
+  "duplas"
+ ],
+ "luz": [
+  "##>##",
+  "#...#",
+  "#_###",
+  "#...#",
+  "###.#",
+  "#...#"
+ ],
+ "breu": [
+  "##>##",
+  "#._.#",
+  "#.###",
+  "#...#",
+  "###.#",
+  "#...#"
+ ],
+ "nina": [
+  1,
+  5
+ ],
+ "vaga": "nenhuma",
+ "poder": "fosforo",
+ "palitos": 1,
+ "dicas": [
+  {
+   "pt": "Guarde o palito.",
+   "en": "Keep the match."
+  },
+  {
+   "pt": "O começo se atravessa no escuro.",
+   "en": "Cross the beginning in the dark."
+  },
+  {
+   "pt": "Ande sem riscar até passar o primeiro trecho. Só então acenda.",
+   "en": "Walk without striking until the first stretch is behind you. Then light it."
+  }
+ ]
+}

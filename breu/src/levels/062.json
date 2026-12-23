@@ -1,0 +1,65 @@
+{
+ "id": 62,
+ "nome": {
+  "pt": "O poste da esquina",
+  "en": "The corner lamp post"
+ },
+ "ideia": {
+  "pt": "O poste apaga o chão da saída; a caixa posta no caminho da luz devolve.",
+  "en": "The post erases the floor by the exit; a box in the light's way gives it back."
+ },
+ "principal": [
+  "sombra",
+  "caixa"
+ ],
+ "luz": [
+  "##>##",
+  "##_##",
+  "##..#",
+  "#...#",
+  "#...#",
+  "##.##"
+ ],
+ "breu": [
+  "##>##",
+  "##.##",
+  "##..#",
+  "#...#",
+  "#...#",
+  "##.##"
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": "nenhuma",
+ "lampioes": [
+  {
+   "em": [
+    4,
+    2
+   ],
+   "raio": 3
+  }
+ ],
+ "caixas": [
+  [
+   3,
+   3
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "Aqui a luz tira o chão que falta.",
+   "en": "Here the light takes away the floor you need."
+  },
+  {
+   "pt": "A caixa faz sombra.",
+   "en": "The box casts a shadow."
+  },
+  {
+   "pt": "Empurre a caixa até ela ficar entre o poste e o buraco.",
+   "en": "Push the box until it stands between the post and the hole."
+  }
+ ]
+}

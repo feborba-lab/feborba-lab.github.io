@@ -1,56 +1,13 @@
 {
  "id": 23,
- "nome": {
-  "pt": "Fio de luz",
-  "en": "Thread of light"
- },
- "ideia": {
-  "pt": "O fio puxa de longe: a caixa pode vir até onde os braços não alcançam.",
-  "en": "The thread pulls from afar: the box can come where arms cannot take it."
- },
- "principal": [
-  "poder"
- ],
- "luz": [
-  "##>##",
-  "##A##",
-  "#...#",
-  "#...#",
-  "#..a#",
-  "#...#"
- ],
- "breu": [
-  "##>##",
-  "##A##",
-  "#...#",
-  "#___#",
-  "#..a#",
-  "#...#"
- ],
- "nina": [
-  2,
-  5
- ],
+ "nome": {"pt": "A linha da pipa", "en": "The kite string"},
+ "ideia": {"pt": "O fio puxa de longe: a caixa vem até onde os braços não alcançam.", "en": "The thread pulls from afar: the box comes where arms cannot reach."},
+ "principal": ["poder"],
+ "luz": ["##>##", "##A##", "#...#", "#...#", "#..a#", "#...#"],
+ "breu": ["##>##", "##A##", "#...#", "#___#", "#..a#", "#...#"],
+ "nina": [2, 5],
  "vaga": "junto",
- "caixas": [
-  [
-   1,
-   2
-  ]
- ],
  "poder": "fio",
- "dicas": [
-  {
-   "pt": "O botão lança um fio; deslize para o lado da caixa.",
-   "en": "The button casts a thread; swipe toward the box."
-  },
-  {
-   "pt": "O fio traz a caixa um passo de cada vez.",
-   "en": "The thread brings the box one step at a time."
-  },
-  {
-   "pt": "Puxar e empurrar levam a lugares diferentes.",
-   "en": "Pulling and pushing lead to different places."
-  }
- ]
+ "caixas": [[1, 2]],
+ "dicas": [{"pt": "A linha alcança o que você não alcança.", "en": "The string reaches what you cannot."}, {"pt": "Cada puxão traz a caixa um passo.", "en": "Each pull brings the box one step."}, {"pt": "Primeiro puxe para cima duas vezes, depois dê a volta e empurre.", "en": "First pull up twice, then go around and push."}]
 }

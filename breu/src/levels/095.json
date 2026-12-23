@@ -1,0 +1,89 @@
+{
+ "id": 95,
+ "nome": {
+  "pt": "A bacia cheia",
+  "en": "The full basin"
+ },
+ "ideia": {
+  "pt": "A caixa só ajuda boiando no lugar certo, e a ordem entre ela e a água é tudo.",
+  "en": "The crate only helps floating in the right place, and the order between it and the water is everything."
+ },
+ "principal": [
+  "mare",
+  "caixa"
+ ],
+ "luz": [
+  "##>#",
+  "##.#",
+  "..#.",
+  "....",
+  "....",
+  "...."
+ ],
+ "breu": [
+  "##>#",
+  "##.#",
+  "..#.",
+  "._..",
+  "....",
+  "...."
+ ],
+ "nina": [
+  0,
+  5
+ ],
+ "vaga": "junto",
+ "lanternas": [
+  [
+   2,
+   3
+  ]
+ ],
+ "caixas": [
+  [
+   2,
+   4
+  ]
+ ],
+ "poco": [
+  [
+   0,
+   2
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   2,
+   2
+  ],
+  [
+   3,
+   2
+  ]
+ ],
+ "alavancas": [
+  {
+   "em": [
+    3,
+    5
+   ],
+   "porta": "mare"
+  }
+ ],
+ "dicas": [
+  {
+   "pt": "A água carrega a caixa.",
+   "en": "Water carries the crate."
+  },
+  {
+   "pt": "Encha o poço antes de empurrar a caixa.",
+   "en": "Fill the pool before pushing the crate."
+  },
+  {
+   "pt": "Tire o lampião do caminho, puxe a alavanca e empurre a caixa para a água à frente.",
+   "en": "Move the lamp aside, pull the lever and push the crate into the water ahead."
+  }
+ ]
+}

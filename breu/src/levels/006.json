@@ -1,12 +1,12 @@
 {
  "id": 6,
  "nome": {
-  "pt": "O peso já estava lá",
-  "en": "The weight was already there"
+  "pt": "O barulho na parede",
+  "en": "The noise in the wall"
  },
  "ideia": {
-  "pt": "A sua própria luz mantém a porta fechada: atrás da parede já há um peso sobre a placa.",
-  "en": "Your own light keeps the door shut: behind the wall a weight already sits on the plate."
+  "pt": "A própria luz fecha a porta: dentro da parede já existe um peso.",
+  "en": "Your own light keeps the door shut: a weight already waits inside the wall."
  },
  "principal": [
   "placa",
@@ -41,15 +41,15 @@
  ],
  "dicas": [
   {
-   "pt": "Há uma caixa dentro daquela parede.",
+   "pt": "Tem uma caixa dentro daquela parede.",
    "en": "There is a box inside that wall."
   },
   {
-   "pt": "A parede só existe iluminada. O que há embaixo dela no escuro?",
-   "en": "The wall only exists when lit. What lies under it in the dark?"
+   "pt": "A parede só existe na luz. No escuro, o que tem embaixo da caixa?",
+   "en": "The wall only exists in light. In the dark, what is under the box?"
   },
   {
-   "pt": "Mande Vaga para baixo, longe da parede, e passe pela porta.",
+   "pt": "Mande a Vaga para baixo, longe da parede, e passe pela porta.",
    "en": "Send Vaga down, away from the wall, and go through the door."
   }
  ]

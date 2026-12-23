@@ -1,0 +1,60 @@
+{
+ "id": 71,
+ "nome": {
+  "pt": "Os dois buracos",
+  "en": "Two holes"
+ },
+ "ideia": {
+  "pt": "A caixa tapa o buraco só no estado em que cai: apagado ou aceso.",
+  "en": "A box only fills the hole in the state it falls in: dark or lit."
+ },
+ "principal": [
+  "poder",
+  "caixa"
+ ],
+ "luz": [
+  "#>###",
+  "#.###",
+  "#_..#",
+  "#...#",
+  "##_.#",
+  "##..#",
+  "##.##"
+ ],
+ "breu": [
+  "#>###",
+  "#.###",
+  "#._.#",
+  "#...#",
+  "##_.#",
+  "##..#",
+  "##.##"
+ ],
+ "nina": [
+  2,
+  6
+ ],
+ "vaga": "nenhuma",
+ "poder": "fosforo",
+ "palitos": 1,
+ "caixas": [
+  [
+   2,
+   3
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "A caixa caiu, mas olhe de novo com outra luz.",
+   "en": "The box fell, but look again in another light."
+  },
+  {
+   "pt": "O buraco aceso e o apagado são tapados separadamente.",
+   "en": "The lit hole and the dark hole are filled separately."
+  },
+  {
+   "pt": "Você vai atravessar com luz. Risque primeiro e empurre a caixa antes de a chama acabar.",
+   "en": "You will cross in light. Strike first and push the box before the flame ends."
+  }
+ ]
+}

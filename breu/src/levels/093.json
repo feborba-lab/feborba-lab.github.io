@@ -1,0 +1,61 @@
+{
+ "id": 93,
+ "nome": {
+  "pt": "Cera no pires",
+  "en": "Wax in the saucer"
+ },
+ "ideia": {
+  "pt": "A boneca segue a chama até a laje e segura a porta com o próprio peso.",
+  "en": "The doll follows the flame to the slab and holds the door with her own weight."
+ },
+ "principal": [
+  "cera"
+ ],
+ "luz": [
+  "##>#",
+  "##A#",
+  ".._#",
+  "..a.",
+  "....",
+  "#..."
+ ],
+ "breu": [
+  "##>#",
+  "##A#",
+  "...#",
+  "__a.",
+  "....",
+  "#..."
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": "junto",
+ "lanternas": [
+  [
+   3,
+   3
+  ]
+ ],
+ "ceras": [
+  [
+   3,
+   4
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "A boneca anda para onde a chama está.",
+   "en": "The doll walks toward the flame."
+  },
+  {
+   "pt": "A laje quer o peso dela.",
+   "en": "The slab wants her weight."
+  },
+  {
+   "pt": "Chame a boneca até a laje, passe pela porta e só então gaste o último passo dela.",
+   "en": "Draw the doll onto the slab, pass the door and only then spend her last step."
+  }
+ ]
+}

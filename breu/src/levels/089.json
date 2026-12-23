@@ -1,0 +1,63 @@
+{
+ "id": 89,
+ "nome": {
+  "pt": "O palito guardado",
+  "en": "The saved match"
+ },
+ "ideia": {
+  "pt": "O lampião precisa sumir no vão; para parar o sapo resta um fósforo, no momento certo.",
+  "en": "The lamp has to drop into the gap; to stop the frog there is one match, at the right moment."
+ },
+ "principal": [
+  "poder"
+ ],
+ "luz": [
+  "##>#",
+  "##_#",
+  "#...",
+  "#_..",
+  "#...",
+  "#.._"
+ ],
+ "breu": [
+  "##>#",
+  "##.#",
+  "#.__",
+  "#...",
+  "#._.",
+  "#..."
+ ],
+ "nina": [
+  3,
+  4
+ ],
+ "vaga": "nenhuma",
+ "poder": "fosforo",
+ "palitos": 1,
+ "lanternas": [
+  [
+   1,
+   4
+  ]
+ ],
+ "quietos": [
+  [
+   1,
+   2
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "A luz que ajuda no começo atrapalha depois.",
+   "en": "The light that helps at first gets in the way later."
+  },
+  {
+   "pt": "Guarde o fósforo para quando o sapo estiver abaixo do vão.",
+   "en": "Keep the match for when the frog is below the gap."
+  },
+  {
+   "pt": "Jogue o lampião no vão, dê a volta, risque na esquerda e empurre o sapo de pedra para cima.",
+   "en": "Drop the lamp into the gap, circle round, strike on the left and push the stone frog up."
+  }
+ ]
+}

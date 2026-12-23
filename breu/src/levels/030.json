@@ -1,0 +1,13 @@
+{
+ "id": 30,
+ "nome": {"pt": "A horta esquecida", "en": "The forgotten garden"},
+ "ideia": {"pt": "Um lugar sem perigo para ver o mato crescer longe e secar perto.", "en": "A safe place to watch the weeds grow far away and dry up close."},
+ "principal": ["planta"],
+ "respiro": true,
+ "luz": ["##>##", "##.##", "#...#", "#.#.#", "#...#", "##.##"],
+ "breu": ["##>##", "##.##", "#...#", "#.#.#", "#...#", "##.##"],
+ "nina": [2, 5],
+ "vaga": "junto",
+ "plantas": [[2, 1], [2, 2], [1, 3], [3, 3]],
+ "dicas": [{"pt": "Aqui ninguém tem pressa.", "en": "Nobody is in a hurry here."}, {"pt": "O que cresceu no escuro seca quando você chega perto.", "en": "What grew in the dark dries when you come near."}, {"pt": "Contorne pela direita e siga até a escada.", "en": "Go around by the right and on to the stairs."}]
+}

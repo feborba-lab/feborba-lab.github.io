@@ -1,0 +1,93 @@
+{
+ "id": 49,
+ "nome": {
+  "pt": "Atrás da caixa",
+  "en": "Behind the box"
+ },
+ "ideia": {
+  "pt": "A caixa esconde você do Olho até boiar; boiando, é chão e não esconde mais.",
+  "en": "The box hides you from the Eye until it floats; floating, it is floor and hides nothing."
+ },
+ "principal": [
+  "mare",
+  "caixa"
+ ],
+ "luz": [
+  "##>##",
+  "##.##",
+  ".....",
+  "..#.#",
+  "#...#",
+  "##.##"
+ ],
+ "breu": [
+  "##>##",
+  "##.##",
+  ".....",
+  "..#.#",
+  "#...#",
+  "##.##"
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": "junto",
+ "olhos": [
+  [
+   0,
+   2
+  ]
+ ],
+ "caixas": [
+  [
+   1,
+   2
+  ]
+ ],
+ "poco": [
+  [
+   0,
+   2
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   2,
+   2
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   4,
+   2
+  ]
+ ],
+ "alavancas": [
+  {
+   "em": [
+    3,
+    3
+   ],
+   "porta": "mare"
+  }
+ ],
+ "dicas": [
+  {
+   "pt": "O Olho enxerga por cima da água.",
+   "en": "The Eye sees over the water."
+  },
+  {
+   "pt": "A caixa boiando não tapa nada.",
+   "en": "A floating box blocks nothing."
+  },
+  {
+   "pt": "Use a água para passar e depois ponha a caixa entre você e o Olho.",
+   "en": "Use the water to get by, then put the box between you and the Eye."
+  }
+ ]
+}

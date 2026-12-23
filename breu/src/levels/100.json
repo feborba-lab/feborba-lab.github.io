@@ -1,0 +1,16 @@
+{
+ "id": 100,
+ "nome": { "pt": "Boa noite", "en": "Good night" },
+ "ideia": { "pt": "A primeira sala ao contrário: o chão só existe no breu, então é preciso deixá-la ir e depois chamá-la.", "en": "The first room reversed: the floor exists only in the dark, so let her go and then call her back." },
+ "principal": ["vaga"],
+ "respiro": true,
+ "luz": ["##>##", "....#", "_#_##", "_#_##", "_#_##", "....#"],
+ "breu": ["##>##", "....#", "_#.##", "_#.##", "_#.##", "....#"],
+ "nina": [2, 5],
+ "vaga": "junto",
+ "dicas": [
+  { "pt": "Desta vez o chão está no escuro.", "en": "This time the floor is in the dark." },
+  { "pt": "Mande a Vaga para o canto, longe do meio.", "en": "Send Vaga to the corner, away from the middle." },
+  { "pt": "Suba no escuro até a escada, traga a Vaga para debaixo de você e toque na Nina.", "en": "Climb to the stairs in the dark, bring Vaga under you and tap Nina." }
+ ]
+}

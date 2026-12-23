@@ -1,0 +1,13 @@
+{
+ "id": 31,
+ "nome": {"pt": "Miado no mato", "en": "A meow in the weeds"},
+ "ideia": {"pt": "A luz que leva o gato embora é a mesma que não pode chegar perto da ponte.", "en": "The light that leads the cat away is the same one that must stay off the bridge."},
+ "principal": ["planta", "vaga"],
+ "luz": ["##>##", "##_##", "##..#", "##..#", "##..#"],
+ "breu": ["##>##", "##_##", "##..#", "##..#", "##..#"],
+ "nina": [2, 4],
+ "vaga": "junto",
+ "mariposas": [[2, 3]],
+ "plantas": [[2, 1], [2, 2]],
+ "dicas": [{"pt": "O gato vai atrás da luz.", "en": "The cat goes after the light."}, {"pt": "O gato precisa sair do caminho e a semente do vão precisa de escuro.", "en": "The cat must get out of the way and the seed in the gap needs dark."}, {"pt": "Puxe o gato para o lado com a Vaga, suba, e só no alto chame.", "en": "Draw the cat aside with Vaga, go up, and call only at the top."}]
+}

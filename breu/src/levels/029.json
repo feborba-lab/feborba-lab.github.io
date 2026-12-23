@@ -1,0 +1,13 @@
+{
+ "id": 29,
+ "nome": {"pt": "Duas sementes", "en": "Two seeds"},
+ "ideia": {"pt": "Uma semente precisa dormir e a outra precisa continuar acordada.", "en": "One seed has to sleep and the other has to stay awake."},
+ "principal": ["planta", "vaga"],
+ "luz": ["##>##", "##_##", "#..##", "#..##", "##.##", "##.##"],
+ "breu": ["##>##", "##_##", "#..##", "#..##", "##.##", "##.##"],
+ "nina": [2, 5],
+ "vaga": "junto",
+ "olhos": [[1, 3]],
+ "plantas": [[2, 1], [2, 2]],
+ "dicas": [{"pt": "Só uma das sementes ajuda se crescer.", "en": "Only one seed helps if it grows."}, {"pt": "Passe pelo Olho com a Vaga lá na frente.", "en": "Get past the Eye with Vaga far ahead."}, {"pt": "Depois deixe a Vaga embaixo: ela alcança uma semente e não alcança a outra.", "en": "Then leave Vaga below: she reaches one seed and not the other."}]
+}

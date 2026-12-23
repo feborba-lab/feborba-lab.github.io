@@ -1,12 +1,12 @@
 {
  "id": 17,
  "nome": {
-  "pt": "O sino",
-  "en": "The bell"
+  "pt": "O boi no corredor",
+  "en": "The ox in the passage"
  },
  "ideia": {
-  "pt": "Quem guarda a porta também pode ser o peso dela: é preciso levá-lo até a placa.",
-  "en": "What guards the door can also be its weight: you have to bring it onto the plate."
+  "pt": "Quem guarda a porta também pode ser o peso dela: é preciso fazê-lo correr até a pedra.",
+  "en": "What guards the door can also be its weight: make it run onto the stone."
  },
  "principal": [
   "boi",
@@ -48,16 +48,16 @@
  ],
  "dicas": [
   {
-   "pt": "A porta abre enquanto algo pesado estiver na placa.",
-   "en": "The door stays open while something heavy sits on the plate."
+   "pt": "A porta fica aberta com algo pesado na pedra.",
+   "en": "The door stays open with something heavy on the stone."
   },
   {
-   "pt": "Aqui só há uma coisa pesada além de Nina.",
-   "en": "Only one thing here is heavy besides Nina."
+   "pt": "Aqui só o boi é pesado, além de você.",
+   "en": "Only the ox is heavy here, besides you."
   },
   {
-   "pt": "Ele corre até bater: escolha de onde ele vai ver Nina.",
-   "en": "It runs until it hits something: choose where it sees you from."
+   "pt": "Ele corre até bater. Escolha de onde ele vai te ver.",
+   "en": "It runs until it hits something. Choose where it sees you from."
   }
  ]
 }

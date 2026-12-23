@@ -1,0 +1,74 @@
+{
+ "id": 47,
+ "nome": {
+  "pt": "O olho no fundo",
+  "en": "The eye at the bottom"
+ },
+ "ideia": {
+  "pt": "A maré leva o Olho para o fundo, e o caminho dele vira passagem.",
+  "en": "The tide takes the Eye down, and its place becomes a way through."
+ },
+ "principal": [
+  "mare"
+ ],
+ "luz": [
+  "##>##",
+  "##_##",
+  "##..#",
+  "##...",
+  "##..#",
+  "##..#"
+ ],
+ "breu": [
+  "##>##",
+  "##.##",
+  "##..#",
+  "##...",
+  "##..#",
+  "##..#"
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": "junto",
+ "olhos": [
+  [
+   2,
+   2
+  ]
+ ],
+ "poco": [
+  [
+   2,
+   2
+  ],
+  [
+   2,
+   4
+  ]
+ ],
+ "alavancas": [
+  {
+   "em": [
+    4,
+    3
+   ],
+   "porta": "mare"
+  }
+ ],
+ "dicas": [
+  {
+   "pt": "O Olho está num poço seco.",
+   "en": "The Eye sits in a dry pool."
+  },
+  {
+   "pt": "Ele não boia.",
+   "en": "It does not float."
+  },
+  {
+   "pt": "Suba a água, depois mande a Vaga para trás antes do último vão.",
+   "en": "Raise the water, then send Vaga back before the last gap."
+  }
+ ]
+}

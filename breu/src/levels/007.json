@@ -1,12 +1,12 @@
 {
  "id": 7,
  "nome": {
-  "pt": "Não olhe",
-  "en": "Do not look"
+  "pt": "O olho na fresta",
+  "en": "The eye in the crack"
  },
  "ideia": {
-  "pt": "O Olho só enxerga o que você ilumina: atravesse a linha dele no escuro.",
-  "en": "The Eye only sees what you light: cross its line in the dark."
+  "pt": "O Olho só vê o que está aceso: passe pela frente dele no escuro.",
+  "en": "The Eye only sees what is lit: cross in front of it in the dark."
  },
  "principal": [
   "vaga"
@@ -38,15 +38,15 @@
  ],
  "dicas": [
   {
-   "pt": "Quando ele abre?",
-   "en": "When does it open?"
+   "pt": "Repare quando ele abre.",
+   "en": "Notice when it opens."
   },
   {
    "pt": "No escuro ele dorme.",
    "en": "It sleeps in the dark."
   },
   {
-   "pt": "Mande Vaga para o alto, longe do Olho, e suba.",
+   "pt": "Mande a Vaga para o alto, longe do Olho, e suba.",
    "en": "Send Vaga up, away from the Eye, and walk."
   }
  ]

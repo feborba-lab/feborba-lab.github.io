@@ -1,0 +1,55 @@
+{
+ "id": 67,
+ "nome": {
+  "pt": "A porta da vizinha",
+  "en": "The neighbour's door"
+ },
+ "ideia": {
+  "pt": "A porta só é porta quando alguém a ilumina: depois do fósforo, é preciso esperar a chama morrer.",
+  "en": "The door is only a door while lit: after the match you wait for the flame to die."
+ },
+ "principal": [
+  "poder"
+ ],
+ "luz": [
+  "#>###",
+  "#A###",
+  "#.###",
+  "#.._#",
+  "###.#",
+  "#...#",
+  "#.###",
+  "#.###"
+ ],
+ "breu": [
+  "#>###",
+  "#.###",
+  "#.###",
+  "#_..#",
+  "###.#",
+  "#...#",
+  "#.###",
+  "#.###"
+ ],
+ "nina": [
+  1,
+  7
+ ],
+ "vaga": "nenhuma",
+ "poder": "fosforo",
+ "palitos": 1,
+ "dicas": [
+  {
+   "pt": "Veja o que aparece quando você acende.",
+   "en": "Look at what appears when you strike."
+  },
+  {
+   "pt": "A porta que fecha com a luz abre sozinha quando ela acaba.",
+   "en": "A door that shuts with light opens again when it ends."
+  },
+  {
+   "pt": "Acenda para vencer o buraco, pare antes da porta e espere.",
+   "en": "Light up to cross the hole, stop before the door and wait."
+  }
+ ]
+}

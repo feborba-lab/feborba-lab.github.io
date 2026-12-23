@@ -1,12 +1,12 @@
 {
  "id": 16,
  "nome": {
-  "pt": "Sozinha",
-  "en": "Alone"
+  "pt": "Sem ela",
+  "en": "Without her"
  },
  "ideia": {
   "pt": "Sem a Vaga, resta empurrar a luz que houver.",
-  "en": "Without Vaga, all that is left is pushing whatever light there is."
+  "en": "Without Vaga, all that is left is pushing what light there is."
  },
  "principal": [
   "caixa"
@@ -50,8 +50,8 @@
    "en": "The lamp is your light now."
   },
   {
-   "pt": "Há chão onde a lamparina não olha.",
-   "en": "There is floor where the lamp is not looking."
+   "pt": "Há chão onde a lamparina não alcança.",
+   "en": "There is floor where the lamp does not reach."
   }
  ]
 }

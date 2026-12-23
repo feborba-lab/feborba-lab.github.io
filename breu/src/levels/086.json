@@ -1,0 +1,76 @@
+{
+ "id": 86,
+ "nome": {
+  "pt": "A janela do corredor",
+  "en": "The hallway window"
+ },
+ "ideia": {
+  "pt": "O lampião está no meio do facho: tirá-lo dali é o que põe chão adiante.",
+  "en": "The lamp stands in the beam: moving it is what puts floor ahead."
+ },
+ "principal": [
+  "facho"
+ ],
+ "luz": [
+  "##>#",
+  "##.#",
+  "#...",
+  "#...",
+  "#...",
+  "#..."
+ ],
+ "breu": [
+  "##>#",
+  "##_#",
+  "#.__",
+  "#...",
+  "#...",
+  "#_.."
+ ],
+ "nina": [
+  1,
+  5
+ ],
+ "vaga": [
+  1,
+  2
+ ],
+ "lanternas": [
+  [
+   2,
+   2
+  ]
+ ],
+ "fachos": [
+  {
+   "em": [
+    0,
+    5
+   ],
+   "d": 1
+  }
+ ],
+ "espelhos": [
+  {
+   "em": [
+    1,
+    4
+   ],
+   "tipo": "\\"
+  }
+ ],
+ "dicas": [
+  {
+   "pt": "Veja onde a luz da parede para.",
+   "en": "Look where the light from the wall stops."
+  },
+  {
+   "pt": "Alguma coisa está fazendo sombra.",
+   "en": "Something is casting a shadow."
+  },
+  {
+   "pt": "Pegue a Vaga e, na altura dela, empurre o lampião para a direita.",
+   "en": "Fetch Vaga and, in her row, push the lamp to the right."
+  }
+ ]
+}

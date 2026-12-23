@@ -1,0 +1,70 @@
+{
+ "id": 41,
+ "nome": {
+  "pt": "O espelho do corredor",
+  "en": "The hallway mirror"
+ },
+ "ideia": {
+  "pt": "O espelho leva o farol até o vão onde a Vaga não chega.",
+  "en": "The mirror takes the beam to the gap Vaga cannot reach."
+ },
+ "principal": [
+  "facho"
+ ],
+ "luz": [
+  "#>###",
+  "#.c.#",
+  "###.#",
+  "###.#",
+  "#...#",
+  "#...#"
+ ],
+ "breu": [
+  "#>###",
+  "#.c.#",
+  "###.#",
+  "###_#",
+  "#...#",
+  "#...#"
+ ],
+ "nina": [
+  2,
+  4
+ ],
+ "vaga": [
+  1,
+  1
+ ],
+ "fachos": [
+  {
+   "em": [
+    0,
+    5
+   ],
+   "d": 1
+  }
+ ],
+ "espelhos": [
+  {
+   "em": [
+    2,
+    5
+   ],
+   "tipo": "/"
+  }
+ ],
+ "dicas": [
+  {
+   "pt": "A Vaga está atrás da cortina e não pode vir.",
+   "en": "Vaga is behind the curtain and cannot come."
+  },
+  {
+   "pt": "O vão só tem chão quando há luz nele.",
+   "en": "The gap only has a floor when light is on it."
+  },
+  {
+   "pt": "Empurre o espelho uma casa para a direita.",
+   "en": "Push the mirror one square to the right."
+  }
+ ]
+}
