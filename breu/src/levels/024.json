@@ -1,0 +1,55 @@
+{
+ "id": 24,
+ "nome": {
+  "pt": "Chão que cede",
+  "en": "Failing floor"
+ },
+ "ideia": {
+  "pt": "Cada tábua rachada aguenta uma passada: o caminho é também o que se gasta.",
+  "en": "Each cracked board bears one step: the path is also what you use up."
+ },
+ "principal": [
+  "placa"
+ ],
+ "luz": [
+  "##>##",
+  "#.A.#",
+  "#rrr#",
+  "#r.r#",
+  "#r.r#",
+  "#a..#"
+ ],
+ "breu": [
+  "##>##",
+  "#.A.#",
+  "#rrr#",
+  "#r.r#",
+  "#r.r#",
+  "#a..#"
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": "junto",
+ "caixas": [
+  [
+   2,
+   3
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "O chão rachado some depois que você sai dele.",
+   "en": "Cracked floor is gone once you step off."
+  },
+  {
+   "pt": "A caixa precisa chegar à placa.",
+   "en": "The box must reach the plate."
+  },
+  {
+   "pt": "Planeje a volta antes de ir.",
+   "en": "Plan the way back before you go."
+  }
+ ]
+}

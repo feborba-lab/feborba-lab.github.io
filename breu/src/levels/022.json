@@ -1,0 +1,51 @@
+{
+ "id": 22,
+ "nome": {
+  "pt": "Eco",
+  "en": "Echo"
+ },
+ "ideia": {
+  "pt": "A sombra que repete os passos segura a placa enquanto Nina sai.",
+  "en": "The shadow that repeats her steps holds the plate while Nina leaves."
+ },
+ "principal": [
+  "poder",
+  "placa"
+ ],
+ "luz": [
+  "##>##",
+  "##A##",
+  "#...#",
+  "#.#.#",
+  "#...#",
+  "#.a.#"
+ ],
+ "breu": [
+  "##>##",
+  "##A##",
+  "#...#",
+  "#_#.#",
+  "#...#",
+  "#.a.#"
+ ],
+ "nina": [
+  2,
+  5
+ ],
+ "vaga": "junto",
+ "poder": "eco",
+ "dicas": [
+  {
+   "pt": "O botão solta um eco; deslize para escolher o lado.",
+   "en": "The button lets out an echo; swipe to pick a side."
+  },
+  {
+   "pt": "O eco anda como você anda, quando consegue.",
+   "en": "The echo walks as you walk, when it can."
+  },
+  {
+   "pt": "Uma parede para o eco sem parar Nina.",
+   "en": "A wall can stop the echo without stopping Nina."
+  }
+ ]
+}

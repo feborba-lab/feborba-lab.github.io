@@ -1,0 +1,53 @@
+{
+ "id": 21,
+ "nome": {
+  "pt": "Cera",
+  "en": "Wax"
+ },
+ "ideia": {
+  "pt": "A boneca segue a Vaga enquanto está acesa, e onde derrete por último vira chão.",
+  "en": "The doll follows Vaga while lit, and where it melts at last becomes floor."
+ },
+ "principal": [
+  "cera"
+ ],
+ "luz": [
+  "##>##",
+  "#...#",
+  "#___#",
+  "#...#",
+  "#...#"
+ ],
+ "breu": [
+  "##>##",
+  "#...#",
+  "#___#",
+  "#...#",
+  "#...#"
+ ],
+ "nina": [
+  2,
+  4
+ ],
+ "vaga": "junto",
+ "ceras": [
+  [
+   2,
+   3
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "A boneca quer chegar perto da Vaga.",
+   "en": "The doll wants to get close to Vaga."
+  },
+  {
+   "pt": "Ela aguenta três passos, e derrete.",
+   "en": "It lasts three steps, then melts."
+  },
+  {
+   "pt": "Faça o terceiro passo ser sobre o vão.",
+   "en": "Make its third step land on the gap."
+  }
+ ]
+}
