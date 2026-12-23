@@ -14,3 +14,12 @@ export function livres(f: FaseJSON): Ponto[] {
   }));
   return r;
 }
+
+/** Põe um terreno na casa, nas duas versões. */
+export const ponha = (f: FaseJSON, [x, y]: Ponto, c: string): void => {
+  for (const l of [f.luz, f.breu]) l[y] = l[y]!.slice(0, x) + c + l[y]!.slice(x + 1);
+};
+/** Abre um vão só na versão do breu. */
+export const vaoNoBreu = (f: FaseJSON, [x, y]: Ponto): void => {
+  if (f.breu[y]![x] === '.') f.breu[y] = f.breu[y]!.slice(0, x) + '_' + f.breu[y]!.slice(x + 1);
+};
