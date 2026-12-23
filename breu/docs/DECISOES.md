@@ -18,5 +18,5 @@
 | Vaga 35% maior em todos os estilos | o crítico de arte achou pequena | `render/actors.ts` |
 | Solucionador aponta peças sem função (aviso, não reprova) | enxugar salas | — |
 
-## Deixadas para o dono
+## Rascunhos (crítico, 23/12)\n11 boa (fácil); 13 e 14 óbvias: falta um custo para a luz. Refazer antes de entrarem no jogo. A 15 (três caixas) saiu: duas não faziam nada. 12, 17 e 20 pedem regras que o núcleo ainda não tem (Vaga que hesita, terceira placa, farol que pisca).\n\n## Deixadas para o dono
 (ver `BOM_DIA.md`)

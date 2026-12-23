@@ -6,7 +6,10 @@ import type { Acao, Estado, Fase } from '../src/core/types.ts';
 import { mundo, posVaga, versao } from '../src/core/world.ts';
 
 const [num, ...jogadas] = process.argv.slice(2);
-const arquivo = new URL(`../src/levels/${String(Number(num)).padStart(3, '0')}.json`, import.meta.url);
+// `r11` abre um rascunho, que ainda não está no jogo.
+const n = String(num);
+const pasta = n.startsWith('r') ? '../rascunhos' : '../src/levels';
+const arquivo = new URL(`${pasta}/${n.replace('r', '').padStart(3, '0')}.json`, import.meta.url);
 const fase = lerFase(JSON.parse(readFileSync(arquivo, 'utf8')));
 
 function lerJogada(j: string): Acao {

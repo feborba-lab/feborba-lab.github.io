@@ -99,7 +99,8 @@ export class Cena {
   private medir(): void {
     const W = this.app.screen.width;
     const H = this.app.screen.height;
-    const topo = 92;
+    // A página de comparação tem um botão a mais no alto.
+    const topo = document.getElementById('visual') ? 140 : 92;
     const base = 92;
     this.s = Math.floor(Math.min((W - 8) / this.fase.w, (H - topo - base) / this.fase.h, 88));
     this.origem = { x: Math.round((W - this.s * this.fase.w) / 2), y: Math.round(topo + (H - topo - base - this.s * this.fase.h) / 2) };
