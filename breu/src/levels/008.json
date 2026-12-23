@@ -1,0 +1,54 @@
+{
+ "id": 8,
+ "nome": {
+  "pt": "Claraboia",
+  "en": "Skylight"
+ },
+ "ideia": {
+  "pt": "Quando a luz vai embora, o caminho inteiro se desenha.",
+  "en": "When the light leaves, the whole path draws itself."
+ },
+ "principal": [
+  "vaga"
+ ],
+ "luz": [
+  "#######",
+  "#_____#",
+  "#_____#",
+  "#__>__#",
+  "#_____#",
+  "#_____#",
+  "#.____#",
+  "#..___#"
+ ],
+ "breu": [
+  "#######",
+  "#.....#",
+  "#.___.#",
+  "#._>_.#",
+  "#._._.#",
+  "#._...#",
+  "#.____#",
+  "#..___#"
+ ],
+ "nina": [
+  1,
+  7
+ ],
+ "vaga": "junto",
+ "respiro": true,
+ "dicas": [
+  {
+   "pt": "Olhe os contornos: há um desenho no chão.",
+   "en": "Look at the outlines: there is a drawing."
+  },
+  {
+   "pt": "Vaga precisa ficar longe de todo o desenho.",
+   "en": "Vaga must stay away from the whole drawing."
+  },
+  {
+   "pt": "Mande Vaga para a direita na linha de baixo, uma casa antes da parede.",
+   "en": "Send Vaga right along the bottom row, one tile short of the wall."
+  }
+ ]
+}

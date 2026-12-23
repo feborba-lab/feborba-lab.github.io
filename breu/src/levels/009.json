@@ -1,0 +1,56 @@
+{
+ "id": 9,
+ "nome": {
+  "pt": "Peso",
+  "en": "Weight"
+ },
+ "ideia": {
+  "pt": "A porta só fica aberta enquanto algo pesa; você precisa sair, a caixa não.",
+  "en": "The door stays open only under weight; you must leave, the box need not."
+ },
+ "principal": [
+  "placa",
+  "caixa"
+ ],
+ "luz": [
+  "###>###",
+  "###A###",
+  "##...##",
+  "##a..##",
+  "##...##",
+  "##...##"
+ ],
+ "breu": [
+  "###>###",
+  "###A###",
+  "##...##",
+  "##a..##",
+  "##...##",
+  "##...##"
+ ],
+ "nina": [
+  3,
+  5
+ ],
+ "vaga": "junto",
+ "caixas": [
+  [
+   3,
+   4
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "Pise na placa e olhe a porta.",
+   "en": "Step on the plate and watch the door."
+  },
+  {
+   "pt": "Alguma coisa precisa ficar na placa no seu lugar.",
+   "en": "Something has to stay on the plate for you."
+  },
+  {
+   "pt": "Empurre a caixa para cima e depois, pelo lado direito, para a placa.",
+   "en": "Push the box up, then from its right side onto the plate."
+  }
+ ]
+}

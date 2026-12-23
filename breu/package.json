@@ -1,0 +1,27 @@
+{
+  "name": "breu",
+  "private": true,
+  "version": "0.3.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4175",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "solve": "node src/solver/cli.ts",
+    "e2e": "playwright test --trace off",
+    "shots": "node scripts/shots.mjs",
+    "single": "node scripts/single-file.mjs"
+  },
+  "dependencies": {
+    "pixi.js": "^8.24.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^22.20.8",
+    "typescript": "7.1",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

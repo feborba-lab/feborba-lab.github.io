@@ -1,0 +1,58 @@
+{
+ "id": 7,
+ "nome": {
+  "pt": "Duas metades",
+  "en": "Two halves"
+ },
+ "ideia": {
+  "pt": "A caixa só preenche a versão em que caiu: derrube-a no escuro.",
+  "en": "A box only fills the version it fell into: drop it in the dark."
+ },
+ "principal": [
+  "caixa",
+  "vaga"
+ ],
+ "luz": [
+  "###>###",
+  "##...##",
+  "###_###",
+  "###_###",
+  "###_###",
+  "#.....#",
+  "#.....#"
+ ],
+ "breu": [
+  "###>###",
+  "##...##",
+  "###.###",
+  "###_###",
+  "###.###",
+  "#.....#",
+  "#.....#"
+ ],
+ "nina": [
+  3,
+  6
+ ],
+ "vaga": "junto",
+ "caixas": [
+  [
+   3,
+   5
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "A caixa preenche só o mundo em que ela caiu.",
+   "en": "The box only fills the world it fell into."
+  },
+  {
+   "pt": "Se o vão estiver aceso, você enche o mundo errado.",
+   "en": "If the gap is lit, you fill the wrong world."
+  },
+  {
+   "pt": "Mande Vaga para um canto antes de empurrar a caixa duas vezes para cima.",
+   "en": "Send Vaga to a corner before pushing the box up."
+  }
+ ]
+}

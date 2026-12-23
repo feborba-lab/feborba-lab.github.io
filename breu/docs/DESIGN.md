@@ -49,7 +49,7 @@ Se uma placa muda uma porta ou fonte de luz no passo 6, os passos 2–4 rodam ma
 - **Caixa e vazio:** cai e preenche **só aquela versão** da célula, que vira chão para sempre; a caixa some. A outra versão não muda.
 - **Caixa e vazio que surge:** mesma regra, no passo 4.
 - **Vaga:** nunca morre. Se uma parede surgir onde ela está, fica embutida e segue iluminando.
-- **Quietos:** só andam no breu, um passo em direção a Nina: eixo de maior distância primeiro (empate: vertical); se bloqueado, o outro eixo; senão, fica. Não entram em célula iluminada, parede ou vazio. O que acabou de cair no breu gasta um turno **acordando** (abre os olhos). Iluminado, é estátua: empurrável, pesa, faz sombra.
+- **Quietos:** não sobem na escada; só andam no breu, um passo em direção a Nina: eixo de maior distância primeiro (empate: vertical); se bloqueado, o outro eixo; senão, fica. Não entram em célula iluminada, parede ou vazio. O que acabou de cair no breu gasta um turno **acordando** (abre os olhos). Iluminado, é estátua: empurrável, pesa, faz sombra.
 - **Plantas:** no breu, um estágio por turno: broto (pisável) → moita (opaca, bloqueia). Cipó cresce sobre o vazio, um passo por turno, formando ponte. Na luz, secam na hora.
 - **Espelhos (Ato 3):** bloco diagonal empurrável. Quando a luz de Vaga o atinge em linha reta, lança um facho a 90° que segue até o primeiro opaco (pode passar por outro espelho).
 - **Maré:** alavancas-concha mudam o nível. Com água alta, leitos ficam intransponíveis para Nina e caixas **flutuam**, virando piso.

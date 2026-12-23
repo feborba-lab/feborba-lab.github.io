@@ -1,0 +1,54 @@
+{
+ "id": 5,
+ "nome": {
+  "pt": "Meio a meio",
+  "en": "Half and half"
+ },
+ "ideia": {
+  "pt": "Uma ponte pede luz, a outra pede escuro, e Vaga precisa ir e voltar.",
+  "en": "One bridge needs light, the next needs dark, and Vaga must go and come back."
+ },
+ "principal": [
+  "duplas",
+  "vaga"
+ ],
+ "luz": [
+  "##>####",
+  "##.####",
+  "##...##",
+  "####_##",
+  "##...##",
+  "##.####",
+  "##...##",
+  "##...##"
+ ],
+ "breu": [
+  "##>####",
+  "##_####",
+  "##...##",
+  "####.##",
+  "##...##",
+  "##_####",
+  "##...##",
+  "##...##"
+ ],
+ "nina": [
+  2,
+  7
+ ],
+ "vaga": "junto",
+ "dicas": [
+  {
+   "pt": "Cada ponte quer uma coisa diferente.",
+   "en": "Each bridge wants something different."
+  },
+  {
+   "pt": "Para a ponte escura, Vaga precisa esperar em outro lugar. Que tal mais à frente?",
+   "en": "For the dark bridge Vaga must wait elsewhere. Perhaps further ahead?"
+  },
+  {
+   "pt": "Vá à direita, mande Vaga para a ilha do alto e depois para a esquerda.",
+   "en": "Go right, send Vaga to the upper island, then left."
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "id": 10,
+ "nome": {
+  "pt": "Sombra da caixa",
+  "en": "The box's shadow"
+ },
+ "ideia": {
+  "pt": "A caixa não serve de ponte nem de peso: serve de sombra.",
+  "en": "The box is not a bridge or a weight: it is a shadow."
+ },
+ "principal": [
+  "sombra",
+  "vaga"
+ ],
+ "luz": [
+  "###>###",
+  "##...##",
+  "###.###",
+  "###_.##",
+  "#....##",
+  "#.....#"
+ ],
+ "breu": [
+  "###>###",
+  "##...##",
+  "###.###",
+  "###..##",
+  "#....##",
+  "#.....#"
+ ],
+ "nina": [
+  3,
+  5
+ ],
+ "vaga": "junto",
+ "caixas": [
+  [
+   4,
+   4
+  ]
+ ],
+ "lampioes": [
+  {
+   "em": [
+    5,
+    3
+   ],
+   "raio": 2
+  }
+ ],
+ "dicas": [
+  {
+   "pt": "O lampião da parede apaga a ponte. O que faz sombra?",
+   "en": "The wall lamp erases the bridge. What casts a shadow?"
+  },
+  {
+   "pt": "Ponha a caixa entre o lampião e a ponte.",
+   "en": "Put the box between the lamp and the bridge."
+  },
+  {
+   "pt": "Empurre a caixa para cima e depois mande Vaga para longe.",
+   "en": "Push the box up, then send Vaga far away."
+  }
+ ]
+}

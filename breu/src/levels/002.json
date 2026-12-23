@@ -1,0 +1,56 @@
+{
+ "id": 2,
+ "nome": {
+  "pt": "Vá na frente",
+  "en": "Go ahead"
+ },
+ "ideia": {
+  "pt": "Vaga não vem até você: é você quem precisa mandá-la para onde quer chão.",
+  "en": "Vaga will not come to you: you send her where you want floor."
+ },
+ "principal": [
+  "vaga"
+ ],
+ "luz": [
+  "####>##",
+  "####..#",
+  "#.....#",
+  "#.#####",
+  "#.#####",
+  "#.#####",
+  "#...###",
+  "#...###"
+ ],
+ "breu": [
+  "####>##",
+  "####..#",
+  "#.....#",
+  "#_#####",
+  "#_#####",
+  "#_#####",
+  "#...###",
+  "#...###"
+ ],
+ "nina": [
+  3,
+  7
+ ],
+ "vaga": [
+  5,
+  1
+ ],
+ "dicas": [
+  {
+   "pt": "Toque numa casa na mesma linha ou coluna de Vaga.",
+   "en": "Tap a tile in line with Vaga."
+  },
+  {
+   "pt": "Traga Vaga para a coluna da ponte.",
+   "en": "Bring Vaga to the column of the bridge."
+  },
+  {
+   "pt": "Desça Vaga uma casa, mande-a para a esquerda até a coluna da ponte e depois para baixo.",
+   "en": "Send Vaga one tile down, then left to the bridge column, then down."
+  }
+ ]
+}

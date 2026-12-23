@@ -1,0 +1,55 @@
+{
+ "id": 6,
+ "nome": {
+  "pt": "A caixa",
+  "en": "The box"
+ },
+ "ideia": {
+  "pt": "Onde nenhuma luz cria chão, uma caixa caída cria.",
+  "en": "Where no light makes floor, a fallen box does."
+ },
+ "principal": [
+  "caixa"
+ ],
+ "luz": [
+  "###>###",
+  "##...##",
+  "###_###",
+  "#.....#",
+  "#.....#",
+  "##...##"
+ ],
+ "breu": [
+  "###>###",
+  "##...##",
+  "###_###",
+  "#.....#",
+  "#.....#",
+  "##...##"
+ ],
+ "nina": [
+  3,
+  5
+ ],
+ "vaga": "junto",
+ "caixas": [
+  [
+   2,
+   4
+  ]
+ ],
+ "dicas": [
+  {
+   "pt": "Nada preenche esse vão, a não ser que algo caia nele.",
+   "en": "Nothing fills this gap unless something falls in."
+  },
+  {
+   "pt": "Leve a caixa para a frente do vão.",
+   "en": "Bring the box in front of the gap."
+  },
+  {
+   "pt": "Empurre a caixa para a direita e depois para cima até ela cair.",
+   "en": "Push the box right, then up until it falls."
+  }
+ ]
+}
