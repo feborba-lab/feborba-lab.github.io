@@ -1,9 +1,10 @@
 # CLAUDE.md
 
-Este repositório tem **dois projetos independentes**:
+Este repositório tem **três projetos independentes**:
 
 1. **Portfólio** (raiz, `src/`, `tests/`, `e2e/`): site pessoal de Fernando Borba. Não é o Bora. Não mexer nele ao trabalhar no Bora.
 2. **Bora** (pasta `bora/`): app pessoal de treino e dieta. Publicado em `https://feborba-lab.github.io/bora/`.
+3. **BREU** (pasta `breu/`): jogo mobile de puzzle. Regras próprias em `breu/CLAUDE.md`.
 
 O restante deste arquivo é sobre o **Bora**.
 
