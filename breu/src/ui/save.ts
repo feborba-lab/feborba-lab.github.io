@@ -6,6 +6,8 @@ export interface Salvo {
   vencidas: number[];
   /** Salas cujo aviso já apareceu. */
   avisos: number[];
+  /** Cenas já vistas. */
+  cenas: string[];
   som: boolean;
   vibracao: boolean;
   menosMovimento: boolean;
@@ -20,6 +22,7 @@ export function carregar(): Salvo {
     atual: 1,
     vencidas: [],
     avisos: [],
+    cenas: [],
     som: true,
     vibracao: true,
     menosMovimento: matchMedia('(prefers-reduced-motion: reduce)').matches,

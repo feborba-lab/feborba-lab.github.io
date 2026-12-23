@@ -1,5 +1,6 @@
 /** Liga o núcleo à cena, ao som, aos gestos e às telas. */
 import { AVISOS } from './avisos.ts';
+import { CENAS, tocarCena } from './cenas.ts';
 import { acoes, estadoInicial, passo } from '../core/step.ts';
 import type { Acao, Direcao, Estado, Fase } from '../core/types.ts';
 import { mundo, vizinho } from '../core/world.ts';
@@ -98,7 +99,26 @@ export class Jogo {
     this.botao(el, '[data-a=ok]', () => this.fecharTela());
   }
 
+  /** Toca uma cena uma única vez e depois segue; a sala fica parada enquanto isso. */
+  private cenar(nome: keyof typeof CENAS, depois: () => void): void {
+    if (this.salvo.cenas.includes(nome)) return depois();
+    this.salvo.cenas.push(nome);
+    gravar(this.salvo);
+    this.travado = true;
+    this.som.cancao(nome === 'reencontro' ? 3 : 2, 0.4);
+    tocarCena(CENAS[nome]!, this.salvo.idioma, this.salvo.menosMovimento, () => {
+      this.travado = false;
+      depois();
+    });
+  }
+
   private anunciar(): void {
+    const cena = ({ 1: 'promessa', 3: 'voz', 9: 'cacador' } as const)[this.fase.json.id as 1 | 3 | 9];
+    if (cena) return this.cenar(cena, () => this.apresentar());
+    this.apresentar();
+  }
+
+  private apresentar(): void {
     this.avisar();
     const frase = HISTORIA[this.fase.json.id];
     const el = $('frase');
@@ -221,6 +241,7 @@ export class Jogo {
     if (estado.bois.some((b, i) => b.rumo >= 0 && antes.bois[i]!.rumo < 0)) this.som.sino();
     // O reencontro do andar 19: a canção volta e a Vaga se acende.
     if (this.fase.json.id === 19 && antes.vaga >= 0 && estado.vaga === -1) {
+      this.cenar('reencontro', () => {});
       this.som.cancao(4, 0.1);
       this.cena.emocionar();
       this.cena.marcar(estado.nina, true);
@@ -271,7 +292,8 @@ export class Jogo {
     this.salvo.atual = Math.min(id + 1, FASES.length);
     gravar(this.salvo);
     this.som.cancao(id === 10 ? 4 : 2 + (id % 2), 0.15);
-    this.espera = window.setTimeout(() => {
+    const seguir = (): void => {
+      this.travado = true;
       const cortina = $('cortina');
       cortina.classList.add('fechada');
       this.espera = window.setTimeout(
@@ -282,7 +304,9 @@ export class Jogo {
         },
         this.salvo.menosMovimento ? 60 : 420,
       );
-    }, 620);
+    };
+    const cena = ({ 20: 'sino', 24: 'estrela' } as const)[id as 20 | 24];
+    this.espera = window.setTimeout(() => (cena ? this.cenar(cena, seguir) : seguir()), 620);
   }
 
   desfazer(): void {

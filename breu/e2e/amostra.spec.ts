@@ -35,6 +35,22 @@ async function entendi(page: Page): Promise<void> {
   if (await ok.isVisible()) await ok.tap();
 }
 
+const VISTAS = { cenas: ['promessa', 'voz', 'cacador', 'reencontro', 'sino', 'estrela'] };
+test.beforeEach(async ({ page }, info) => {
+  if (info.title.startsWith('cena')) return;
+  await page.addInitScript((v) => localStorage.getItem('breu') ?? localStorage.setItem('breu', v), JSON.stringify(VISTAS));
+});
+
+test('cena de abertura toca uma vez e um toque pula', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Descer' }).tap();
+  await expect(page.locator('#cena')).toBeVisible();
+  await page.waitForTimeout(800);
+  await page.locator('#cena').tap();
+  await expect(page.locator('#cena')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Entendi' })).toBeVisible();
+});
+
 async function tocar(page: Page, p: number): Promise<void> {
   const c = await page.evaluate((p) => window.breu.cena.pontoNaTela(p), p);
   await page.touchscreen.tap(c.x, c.y);
